@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>皮倫特星球探究式對話彩頁漫畫｜115 國中自然第一冊（第 1～2 章）</title>
+<style>
+  :root {
+    --bg: #fdfaf4;
+    --card: #ffffff;
+    --navy: #143642;
+    --teal: #1d5b68;
+    --gold: #d4a024;
+    --gold-soft: #fef5dc;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #e5dfd3;
+    --maple: #c96009;
+    --lotus: #d87a98;
+    --guoguo: #5f8220;
+    --manman: #676285;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #102a36 0%, #1d5b68 62%, #297373 100%);
+    color: #fff;
+    padding: 36px 20px 30px;
+    border-bottom: 5px solid var(--gold);
+  }
+  .hero-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(212, 160, 36, 0.22);
+    border: 1px solid #f5cf6b;
+    color: #fde68a;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3vw, 32px);
+    letter-spacing: 0.5px;
+  }
+  .hero p {
+    margin: 0;
+    color: #dbeafe;
+    font-size: 15px;
+    max-width: 720px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    padding: 10px 16px;
+    text-align: center;
+    min-width: 112px;
+  }
+  .stat-pill strong { display: block; font-size: 20px; color: #fde68a; }
+  .stat-pill span { font-size: 12px; color: #e2e8f0; }
+
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+  }
+
+  /* Character Strip */
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 6px 0 14px;
+  }
+  .section-title h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--navy);
+    border-left: 5px solid var(--gold);
+    padding-left: 10px;
+  }
+  .chars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .char-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(16, 42, 54, 0.05);
+    border-top: 4px solid var(--accent, var(--teal));
+  }
+  .char-card img {
+    width: 68px;
+    height: 112px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .char-card h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    color: var(--accent, var(--navy));
+  }
+  .char-role {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    margin-bottom: 6px;
+  }
+  .char-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* Unit Navigation */
+  .chapter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .chapter-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    flex: 1 1 420px;
+    box-shadow: 0 2px 8px rgba(16, 42, 54, 0.04);
+  }
+  .chapter-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--teal);
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+  .unit-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .unit-btn {
+    border: 1.5px solid var(--border);
+    background: #faf7f0;
+    color: var(--navy);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+  .unit-btn:hover { border-color: var(--teal); background: #eff8f9; }
+  .unit-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    box-shadow: 0 3px 10px rgba(20, 54, 66, 0.25);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-done { background: #22c55e; }
+  .dot-part { background: #f59e0b; }
+  .dot-wait { background: #94a3b8; }
+
+  /* Active Unit Stage */
+  .unit-header-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 3px 12px rgba(16, 42, 54, 0.06);
+  }
+  .unit-header-card h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .meta-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #eef6f7;
+    color: var(--teal);
+    border: 1px solid #cbe2e6;
+  }
+  .tag-gold {
+    background: var(--gold-soft);
+    color: #8a5a00;
+    border-color: #f3d58d;
+  }
+  .view-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: var(--navy);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .ctrl-btn.active {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+
+  /* Comic Grid */
+  .comic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .comic-grid.single {
+    grid-template-columns: minmax(0, 820px);
+    justify-content: center;
+  }
+  @media (max-width: 860px) {
+    .comic-grid { grid-template-columns: 1fr; }
+  }
+  .page-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(16, 42, 54, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+  .page-bar {
+    background: #f8f5ee;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .page-actions { display: flex; gap: 8px; }
+  .mini-link {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--teal);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mini-link:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .comic-img-wrap {
+    position: relative;
+    background: #f5f2eb;
+    cursor: zoom-in;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .comic-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Storyboard Fallback for Pending Pages */
+  .storyboard-fallback {
+    padding: 18px;
+    width: 100%;
+    background: linear-gradient(180deg, #fffdf8 0%, #f7f3e8 100%);
+    cursor: default;
+  }
+  .sb-notice {
+    background: #fffbeb;
+    border: 1px dashed #d97706;
+    color: #92400e;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .sb-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 600px) { .sb-panels { grid-template-columns: 1fr; } }
+  .sb-panel {
+    background: #fff;
+    border: 1.5px solid #dfd7c5;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .sb-panel h4 {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    color: var(--teal);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 4px;
+  }
+  .sb-line { margin: 5px 0; font-size: 12.5px; }
+  .spk { font-weight: 800; }
+  .spk-楓公爵 { color: var(--maple); }
+  .spk-蓮 { color: var(--lotus); }
+  .spk-果果 { color: var(--guoguo); }
+  .spk-蔓蔓 { color: var(--manman); }
+
+  /* Script & Literacy Quiz Panel */
+  .script-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 3px 12px rgba(16, 42, 54, 0.05);
+  }
+  .script-card h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: var(--navy);
+  }
+  .quiz-box {
+    margin-top: 16px;
+    background: #f0f9fa;
+    border: 1.5px solid #bae6fd;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .quiz-q { font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .quiz-ans {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #7dd3fc;
+    color: #0f5132;
+    font-weight: 700;
+  }
+  .quiz-ans.show { display: block; }
+  .summary-list {
+    margin: 12px 0 0;
+    padding-left: 20px;
+  }
+  .summary-list li { margin-bottom: 5px; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 20, 28, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 18px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 95vw;
+    max-height: 92vh;
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  }
+  .lb-close {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    background: #fff;
+    color: var(--navy);
+    border: none;
+    border-radius: 999px;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">108 課綱 × 115 國中自然第一冊｜因材網探究式對話漫畫</div>
+      <h1>皮倫特星球・探究式對話彩頁漫畫館</h1>
+      <p>鎖定皮倫特星球四大官方角色（楓公爵、蓮、果果、蔓蔓），以「階段一情境導入 → 階段二探究提問與原理圖解 → 階段三素養評量與歸納」打造每單元 2 頁 A4 全彩素養漫畫。</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-pill"><strong>8 單元</strong><span>第 1～2 章</span></div>
+      <div class="stat-pill"><strong id="readyCount">6 / 16</strong><span>彩頁已完成</span></div>
+      <a class="stat-pill" href="./自然1上_前兩章_皮倫特星球探究式對話彩頁漫畫合輯.pdf" download style="text-decoration:none;background:rgba(212,160,36,0.28);border-color:#f5cf6b;cursor:pointer;">
+        <strong>📥 下載 PDF</strong><span>A4 全彩合輯</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="section-title">
+    <h2>皮倫特星球官方角色設定（平等互動・無反派原則）</h2>
+  </div>
+  <section class="chars-grid">
+    <div class="char-card" style="--accent: var(--maple);">
+      <img src="./00_角色設定基準/1_楓公爵.png" alt="楓公爵" />
+      <div>
+        <h3>楓公爵（楓族）</h3>
+        <span class="char-role">教學引導者／先知</span>
+        <p>積極堅強、耐心解惑；頭戴橘楓葉與單片眼鏡，以科學圖解引導探究核心觀念。</p>
+      </div>
+    </div>
+    <div class="char-card" style="--accent: var(--lotus);">
+      <img src="./00_角色設定基準/2_蓮.png" alt="蓮" />
+      <div>
+        <h3>蓮（蓮族）</h3>
+        <span class="char-role">學習者／正直騎士</span>
+        <p>直腦筋、求知慾強；善於進行實驗觀察、變因分析與邏輯推論。</p>
+      </div>
+    </div>
+    <div class="char-card" style="--accent: var(--guoguo);">
+      <img src="./00_角色設定基準/3_果果.png" alt="果果" />
+      <div>
+        <h3>果果（果族）</h3>
+        <span class="char-role">學習者／熱情關懷</span>
+        <p>充滿活力與生活經驗，常從日常飲食與自然觀察提出素養靈感。</p>
+      </div>
+    </div>
+    <div class="char-card" style="--accent: var(--manman);">
+      <img src="./00_角色設定基準/4_蔓蔓.png" alt="蔓蔓" />
+      <div>
+        <h3>蔓蔓（蔓族）</h3>
+        <span class="char-role">學習者／浪漫好奇</span>
+        <p>想法天馬行空，常拋出學生最常見的可愛迷思，啟動全隊探究思考。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>選擇章節與單元（點選切換 A4 雙頁彩漫與素養腳本）</h2>
+  </div>
+  <nav class="chapter-bar" id="chapterNav"></nav>
+
+  <section id="unitStage"></section>
+</main>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="關閉">×</button>
+  <img id="lbImg" src="" alt="彩頁放大檢視" onclick="event.stopPropagation()" />
+</div>
+
+<script>
+const UNITS = [
+  {
+    id: "1-1", ch: 1, title: "1-1 生命現象",
+    nodes: "Da-Ⅳ-2-1・Da-Ⅳ-2-3", category: "定義性概念",
+    pages: [
+      {
+        label: "第 1 頁（階段一～二：情境導入與四大生命現象）",
+        file: "./01_彩頁漫畫PNG/Ch1-1_生命現象_P1.png",
+        panels: [
+          { t: "格 1｜階段一：情境導入", lines: [["蔓蔓","快看！鐘乳石每年都會越長越大，牠一定是活的生物！"],["蓮","等等！旁邊還有會跑會叫的機器狗，難道也是生物嗎？"]] },
+          { t: "格 2｜階段二：探究提問", lines: [["楓公爵","外型會動或變大不一定就是生物，關鍵要看「四大生命現象」！"],["果果","是哪四大生命現象呢？"]] },
+          { t: "格 3｜階段二：核心圖解", lines: [["楓公爵","代謝、生長與發育、感應與運動、繁殖，缺一不可喔！"]] },
+          { t: "格 4｜階段二：迷思破除", lines: [["蓮","鐘乳石只是礦物質堆積，不會代謝也不會繁殖，是非生物！"],["蔓蔓","機器狗靠電池運作，不能自己生長繁殖，也不是生物！"]] }
+        ]
+      },
+      {
+        label: "第 2 頁（階段二～三：環境資源、代謝與素養評量）",
+        file: "./01_彩頁漫畫PNG/Ch1-1_生命現象_P2.png",
+        panels: [
+          { t: "格 5｜非生物環境資源", lines: [["果果","既然陽光、空氣和水是非生物，那它們重要嗎？"],["楓公爵","非常重要！非生物提供生物維持生命必需的環境資源！"]] },
+          { t: "格 6｜代謝＝分解＋合成", lines: [["蓮","懂了！「新陳代謝」不只分解食物產能，也包含合成身體物質！"],["蔓蔓","毛毛蟲變蝴蝶就是形態變成熟的「發育」吧！"]] },
+          { t: "格 7｜階段三：素養評量", lines: [["楓公爵","①乾燥綠豆種子、②腐爛枯木、③發芽馬鈴薯，哪些是生物？"],["果果","①乾燥種子和③馬鈴薯是生物；枯木已死亡無生命現象！"]] },
+          { t: "格 8｜總結歸納＋延伸", lines: [["楓公爵","下回預告：用顯微鏡揭開「細胞」的祕密！"]] }
+        ]
+      }
+    ],
+    quizQ: "素養挑戰：乾燥綠豆種子、腐爛的枯木、發芽的馬鈴薯，哪些屬於「生物」？為什麼？",
+    quizA: "「乾燥綠豆種子」與「發芽的馬鈴薯」屬於生物！乾燥種子遇水與適溫仍可萌芽展現生命現象；腐爛枯木已死亡不再表現生命現象，屬於非生物（曾為生物的遺骸）。",
+    summary: [
+      "四大生命現象：代謝（分解＋合成）、生長與發育、感應與運動、繁殖。",
+      "非生物（陽光、空氣、水、土壤）雖無生命現象，但提供生物生存必需環境資源。",
+      "會動（機器狗）或體積變大（鐘乳石）不等於生物，需以四大生命現象綜合判斷。"
+    ]
+  },
+  {
+    id: "1-2", ch: 1, title: "1-2 細胞",
+    nodes: "Da-Ⅳ-1-1～1-7・Da-Ⅳ-2-4～2-11", category: "描述性概念",
+    pages: [
+      {
+        label: "第 1 頁（階段一～二：虎克、顯微鏡與細胞基本構造）",
+        file: "./01_彩頁漫畫PNG/Ch1-2_細胞_P1.png",
+        panels: [
+          { t: "格 1｜科學史導入", lines: [["楓公爵","1665年虎克觀察軟木塞，發現蜂窩小格子，命名為「細胞」！"],["蔓蔓","他看到的是活細胞嗎？還是只有細胞壁呢？"]] },
+          { t: "格 2｜細胞學說與倒立像", lines: [["楓公爵","軟木塞是死細胞，虎克只看到細胞壁！細胞學說指出細胞是生物體基本單位！"],["蓮","複式顯微鏡下的「b」上下左右相反變成「q」了！"]] },
+          { t: "格 3｜複式 vs 解剖顯微鏡", lines: [["果果","視野裡的細胞偏右上角，玻片要往哪裡移？"],["蓮","因為成像相反，玻片也要往「右上角」移！"]] },
+          { t: "格 4｜細胞三大基本構造", lines: [["楓公爵","不論動植物，細胞基本都具備細胞膜、細胞質與細胞核喔！"]] }
+        ]
+      },
+      {
+        label: "第 2 頁（階段二～三：動植物細胞差異與細胞多樣性）",
+        file: "./01_彩頁漫畫PNG/Ch1-2_細胞_P2.png",
+        panels: [
+          { t: "格 5｜動植物細胞大對比", lines: [["蔓蔓","植物細胞多了細胞壁、葉綠體和大型液胞！難怪大樹站得直挺挺！"]] },
+          { t: "格 6｜迷思破除：洋蔥表皮", lines: [["果果","洋蔥表皮細胞明明是植物，怎麼沒有葉綠體？"],["楓公爵","洋蔥表皮與根部不見光不含葉綠體，葉肉與保衛細胞才有喔！"]] },
+          { t: "格 7｜形態功能＋素養評量", lines: [["楓公爵","觀察口腔皮膜細胞加亞甲藍液是為了看清哪個構造？"],["蓮","是「細胞核」！染色能讓細胞核更清楚！"]] },
+          { t: "格 8｜總結歸納＋延伸", lines: [["楓公爵","下回預告：水與養分如何進出細胞膜？"]] }
+        ]
+      }
+    ],
+    quizQ: "素養挑戰：在複式顯微鏡下觀察口腔皮膜細胞時，滴加「亞甲藍液」的目的是什麼？若細胞偏向左下方，玻片應往哪個方向移動？",
+    quizA: "滴加亞甲藍液是為了將「細胞核」染色使其更清晰好觀察；因複式顯微鏡成上下左右相反像，細胞偏左下時，玻片應往「左下方」移動才能回到視野中央。",
+    summary: [
+      "動植物細胞共有：細胞膜（控制物質進出）、細胞質（代謝場所）、細胞核（遺傳中樞）、粒線體。",
+      "植物細胞多了細胞壁（支持保護）與大型液胞；綠色行光合作用部位（如葉肉、保衛細胞）才含葉綠體。",
+      "細胞形態配合功能：神經細胞（長突起傳訊）、紅血球（雙凹圓盤運氧）、肌肉細胞（細長收縮）。"
+    ]
+  },
+  {
+    id: "1-3", ch: 1, title: "1-3 細胞所需的物質",
+    nodes: "Fc-Ⅳ-2-1～2-4", category: "解釋性概念",
+    pages: [
+      {
+        label: "第 1 頁（階段一～二：擴散作用、選擇通透性與滲透）",
+        file: "./01_彩頁漫畫PNG/Ch1-3_細胞所需的物質_P1.png",
+        panels: [
+          { t: "格 1｜階段一：情境導入", lines: [["蔓蔓","剛噴的香水一下就飄滿教室，怎麼會自己擴散呢？"],["果果","細胞吸收養分和氧氣，也是靠擴散嗎？"]] },
+          { t: "格 2｜階段二：擴散作用", lines: [["楓公爵","物質由高濃度自然移往低濃度直到均勻，稱為「擴散作用」！"]] },
+          { t: "格 3｜階段二：細胞膜選擇性", lines: [["蓮","氣體和水直接通過、葡萄糖靠運輸蛋白，澱粉與蛋白質大分子無法直接通過！"]] },
+          { t: "格 4｜階段二：滲透作用", lines: [["果果","那「滲透作用」是什麼？"],["楓公爵","就是「水分子」通過細胞膜的擴散作用喔！"]] }
+        ]
+      },
+      {
+        label: "第 2 頁（階段二～三：滲透實驗、生活應用與點滴評量）",
+        file: "./01_彩頁漫畫PNG/Ch1-3_細胞所需的物質_P2.png",
+        panels: [
+          { t: "格 5｜紅血球 vs 植物細胞", lines: [["蓮","植物有細胞壁保護，泡清水只膨脹不破裂！紅血球會膨脹破裂！"]] },
+          { t: "格 6｜生活素養應用", lines: [["果果","醃小黃瓜撒鹽會出水變軟，青菜泡清水會吸水變脆！"],["蔓蔓","全都是水分滲透作用的結果呢！"]] },
+          { t: "格 7｜階段三：素養評量", lines: [["楓公爵","打點滴為何用生理食鹽水，不能用純水？"],["蔓蔓","純水會讓紅血球吸水破裂！生理食鹽水能維持水分進出平衡！"]] },
+          { t: "格 8｜總結歸納＋延伸", lines: [["楓公爵","下回預告：一顆細胞如何組成完整個體？"]] }
+        ]
+      }
+    ],
+    quizQ: "素養挑戰：醫院幫病人注射點滴時，為什麼必須使用「生理食鹽水」，而不能直接注射純水？",
+    quizA: "若注射純水，紅血球外部水分濃度遠高於細胞內部，水會大量滲透進入紅血球導致膨脹破裂；生理食鹽水濃度與血液細胞相當，可維持水分進出平衡。",
+    summary: [
+      "擴散作用：粒子自然由高濃度區移往低濃度區，不需消耗能量。",
+      "細胞膜選擇性：O₂/CO₂/水可直接通過；葡萄糖/胺基酸需運輸蛋白；澱粉/蛋白質等大分子無法直接通過。",
+      "滲透作用：水通過細胞膜的擴散；放清水時紅血球會脹破，植物因有細胞壁只膨脹不破裂。"
+    ]
+  },
+  {
+    id: "1-4", ch: 1, title: "1-4 從細胞到個體",
+    nodes: "Da-Ⅳ-3-1～3-3・Da-Ⅳ-1-9", category: "描述性概念",
+    pages: [
+      {
+        label: "第 1 頁（階段一～二：單細胞 vs 多細胞分工與層次）",
+        file: "./01_彩頁漫畫PNG/Ch1-4_從細胞到個體_P1.png",
+        panels: [
+          { t: "格 1｜階段一：水滴導入", lines: [["蔓蔓","草履蟲只有一顆細胞，竟會游泳、吃東西又排水！"],["蓮","一顆細胞就能自己活嗎？"]] },
+          { t: "格 2｜單細胞生物獨立全能", lines: [["楓公爵","草履蟲、變形蟲、新月藻都是單細胞生物，單一細胞就能完成所有生命現象！"]] },
+          { t: "格 3｜多細胞生物分工合作", lines: [["果果","人體一顆皮膜細胞丟進水裡能獨活嗎？"],["蓮","不行！多細胞生物已專化分工，必須團隊合作才能存活！"]] },
+          { t: "格 4｜組成層次階梯", lines: [["楓公爵","細胞 → 組織 → 器官 →（器官系統）→ 個體！動植物有個大差別喔！"]] }
+        ]
+      },
+      {
+        label: "第 2 頁（階段二～三：動植物層次差異與器官分類）",
+        file: "./01_彩頁漫畫PNG/Ch1-4_從細胞到個體_P2.png",
+        panels: [
+          { t: "格 5｜核心考點：無器官系統", lines: [["蔓蔓","植物沒有「器官系統」，動物才有消化系統等器官系統！"]] },
+          { t: "格 6｜植物六大器官分類", lines: [["蓮","胡蘿蔔是根、馬鈴薯是莖、花生仁是種子，都屬於「器官」！"]] },
+          { t: "格 7｜階段三：素養評量", lines: [["楓公爵","蘋果、肌肉、榕樹各屬於哪個層次？"],["果果","蘋果是器官、肌肉是組織、整株榕樹是個體！"]] },
+          { t: "格 8｜總結歸納＋延伸", lines: [["楓公爵","下章預告：揭開食物「養分」的祕密！"]] }
+        ]
+      }
+    ],
+    quizQ: "素養挑戰：我們常吃的「胡蘿蔔」、「馬鈴薯」、「蘋果」、「花生仁」在生物組成層次中都屬於哪一層次？植物缺少哪一個層次？",
+    quizA: "這四者分別是根、莖、果實、種子，全屬於「器官」層次（根莖葉為營養器官；花果實種子為生殖器官）。植物缺少「器官系統」層次。",
+    summary: [
+      "單細胞生物（草履蟲、變形蟲）一顆細胞即完成所有生命現象；多細胞生物則需細胞分工合作。",
+      "動物層次：細胞 → 組織 → 器官 → 器官系統 → 個體；植物無「器官系統」。",
+      "植物六大器官：營養器官（根、莖、葉）與生殖器官（花、果實、種子）。"
+    ]
+  },
+  {
+    id: "2-1", ch: 2, title: "2-1 食物中的養分",
+    nodes: "Fc-Ⅳ-2-5～2-8", category: "描述性概念",
+    pages: [
+      {
+        label: "第 1 頁（階段一～二：六大養分分類與熱量素養計算）",
+        file: "./01_彩頁漫畫PNG/Ch2-1_食物中的養分_P1.png",
+        panels: [
+          { t: "格 1｜階段一：營養標示導入", lines: [["果果","瓶身上的熱量、碳水化合物和蛋白質數字是怎麼來的？"],["蔓蔓","喝水和吃維他命也會產生熱量變胖嗎？"]] },
+          { t: "格 2｜六大養分兩大分類", lines: [["楓公爵","產能：醣類(4)、蛋白質(4)、脂質(9大卡/克)；不產能：水、礦物質、維生素！"]] },
+          { t: "格 3｜不產能卻不可或缺", lines: [["蓮","缺鈣骨質疏鬆、缺鐵貧血、缺水無法代謝，六大養分缺一不可！"]] },
+          { t: "格 4｜熱量素養計算", lines: [["楓公爵","醣類10g＋蛋白質5g＋脂質2g共幾大卡？"],["蔓蔓","10×4 + 5×4 + 2×9 = 78 大卡！脂質單位熱量最高！"]] }
+        ]
+      },
+      {
+        label: "第 2 頁（階段二～三：碘液與本氏液檢測實驗＋評量）",
+        file: "./01_彩頁漫畫PNG/Ch2-1_食物中的養分_P2.png",
+        panels: [
+          { t: "格 5｜碘液測澱粉", lines: [["楓公爵","黃褐色碘液遇澱粉會立刻變成藍黑色！"],["蓮","吐司和馬鈴薯變藍黑色，清水維持黃褐色！"]] },
+          { t: "格 6｜本氏液隔水加熱測葡萄糖", lines: [["果果","淡藍色本氏液一定要隔水加熱！"],["楓公爵","葡萄糖濃度由低到高：藍(無) → 綠 → 黃 → 橙 → 紅！"]] },
+          { t: "格 7｜階段三：素養評量", lines: [["楓公爵","無糖豆漿加碘液黃褐、本氏液加熱淡藍，代表什麼？"],["蓮","代表不含澱粉也不含葡萄糖，但仍含有豐富蛋白質喔！"]] },
+          { t: "格 8｜總結歸納＋延伸", lines: [["楓公爵","下回預告：加速代謝的魔法師「酵素」！"]] }
+        ]
+      }
+    ],
+    quizQ: "素養挑戰：一瓶無糖豆漿滴加碘液呈黃褐色，加入本氏液隔水加熱呈淡藍色，這代表豆漿沒有任何養分嗎？",
+    quizA: "不是！這只代表它「不含澱粉，也不含葡萄糖（還原糖）」，但豆漿仍富含能產生能量的「蛋白質」以及水分等重要養分。",
+    summary: [
+      "產能養分：醣類 4 大卡/g、蛋白質 4 大卡/g、脂質 9 大卡/g（單位重量脂質熱量最高）。",
+      "不產能但維持生理機能：水、礦物質、維生素。",
+      "醣類測定：碘液測澱粉（黃褐→藍黑）；本氏液須「隔水加熱」測葡萄糖（藍→綠→黃→橙→紅）。"
+    ]
+  },
+  {
+    id: "2-2", ch: 2, title: "2-2 酵素",
+    nodes: "Bc-Ⅳ-1-1～1-5", category: "解釋性概念",
+    pages: [
+      {
+        label: "第 1 頁（階段一～二：酵素專一性、重複性與酸鹼度）",
+        file: "./01_彩頁漫畫PNG/Ch2-2_酵素_P1.png",
+        panels: [
+          { t: "格 1｜階段一：生活經驗導入", lines: [["蔓蔓","白米飯多嚼幾口竟然越嚼越甜！"],["果果","鮮奶放室溫很快就變質，放冰箱卻能保存好幾天！"]] },
+          { t: "格 2｜酵素＝蛋白質催化劑", lines: [["楓公爵","酵素（酶）主要成分是蛋白質，能加速體內的分解與合成反應！"]] },
+          { t: "格 3｜專一性與重複使用", lines: [["楓公爵","酵素像鑰匙配鎖頭具有專一性，且反應後可重複使用！"],["蓮","難怪唾液酵素只把澱粉分解成甜的糖！"]] },
+          { t: "格 4｜酸鹼度影響活性", lines: [["楓公爵","唾液酵素適中性、胃蛋白酶適強酸、小腸酵素適微鹼！"]] }
+        ]
+      },
+      {
+        label: "第 2 頁（階段二～三：溫度實驗、變性迷思與鳳梨評量）",
+        file: "./01_彩頁漫畫PNG/Ch2-2_酵素_P2.png",
+        panels: [
+          { t: "格 5｜唾液溫度對照實驗", lines: [["蓮","比較0℃、37℃、100℃三組唾液＋澱粉！"],["果果","本氏液加熱後只有37℃組變橘紅色，成功分解澱粉！"]] },
+          { t: "格 6｜低溫抑活 vs 高溫變性", lines: [["蔓蔓","把0℃和100℃放回37℃，都會恢復活性嗎？"],["楓公爵","0℃低溫僅暫時抑制可恢復；100℃高溫破壞結構永久失活！"]] },
+          { t: "格 7｜階段三：素養評量", lines: [["楓公爵","新鮮鳳梨汁能嫩肉，煮熟的鳳梨罐頭卻沒效，為何？"],["蓮","罐頭經高溫殺菌，蛋白質分解酵素已變性永久失去活性！"]] },
+          { t: "格 8｜總結歸納＋延伸", lines: [["楓公爵","下回預告：植物不用吃飯，怎麼自己製造養分？"]] }
+        ]
+      }
+    ],
+    quizQ: "素養挑戰：把 0℃ 冰水組與 100℃ 煮沸組的唾液酵素同時移回 37℃ 溫水中，哪一組能重新分解澱粉？為什麼？",
+    quizA: "只有「0℃ 冰水組」能恢復活性！因為低溫僅暫時降低酵素活性、未破壞蛋白質結構；100℃ 高溫會使酵素蛋白質變性，永久失去活性無法恢復。",
+    summary: [
+      "酵素（酶）主要成分為蛋白質，是生物體內的催化劑，具「專一性」與「重複使用性」。",
+      "酸鹼度影響：唾液澱粉酶（中性）、胃蛋白酶（強酸）、小腸酵素（微鹼）。",
+      "溫度影響：低溫暫緩活性（回溫可恢復，如冷藏保鮮）；高溫破壞結構（永久失活，不可逆）。"
+    ]
+  },
+  {
+    id: "2-3", ch: 2, title: "2-3 植物如何獲得養分",
+    nodes: "Bc-Ⅳ-3-1～3-4・Bc-Ⅳ-4-1", category: "解釋性概念",
+    pages: [
+      {
+        label: "第 1 頁（階段一～二：葉片構造與光合作用兩階段）",
+        file: "./01_彩頁漫畫PNG/Ch2-3_植物如何獲得養分_P1.png",
+        panels: [
+          { t: "格 1｜階段一：情境導入", lines: [["蔓蔓","大樹每天站在原地曬太陽喝水，怎麼越長越高大？"],["果果","葉子就像植物的太陽能營養工廠，能行光合作用！"]] },
+          { t: "格 2｜葉片剖面構造圖解", lines: [["楓公爵","表皮＋角質層保護、保衛細胞控氣孔、葉肉含大量葉綠體、葉脈運輸水與養分！"]] },
+          { t: "格 3｜光反應 vs 暗反應", lines: [["楓公爵","光反應拆解水產氧與能量；碳反應固定CO₂合成葡萄糖與水！"],["蓮","水＋CO₂ → 葡萄糖＋O₂＋水！"]] },
+          { t: "格 4｜光合作用效益", lines: [["果果","多餘葡萄糖轉成澱粉儲存！"],["楓公爵","同時釋放氧氣、穩定大氣，是生態系能量源頭！"]] }
+        ]
+      },
+      {
+        label: "第 2 頁（階段二～三：光照探究實驗、酒精隔水加熱與評量）",
+        file: "./01_彩頁漫畫PNG/Ch2-3_植物如何獲得養分_P2.png",
+        panels: [
+          { t: "格 5｜控制變因實驗設計", lines: [["蓮","用鋁箔紙遮住同片葉子一半（遮光組），另一半照光，其餘條件全相同！"]] },
+          { t: "格 6｜為何酒精隔水加熱？", lines: [["蔓蔓","為什麼葉片煮軟後要放進酒精隔水加熱？"],["楓公爵","酒精溶解葉綠素避免干擾判色；酒精易燃須隔水加熱才安全！"]] },
+          { t: "格 7｜階段三：實驗結果評量", lines: [["楓公爵","滴碘液後照光處藍黑、遮光處黃褐，證明什麼？"],["果果","證明照光處行光合作用產生澱粉，光是必要條件！"]] },
+          { t: "格 8｜總結歸納＋延伸", lines: [["楓公爵","下回預告：食物進肚子後的人體消化大冒險！"]] }
+        ]
+      }
+    ],
+    quizQ: "素養挑戰：在探討光合作用實驗中，為什麼必須先將葉片放入「酒精中隔水加熱」，才能滴加碘液觀察？",
+    quizA: "酒精能溶解葉片中的葉綠素（去色），避免原本的綠色干擾碘液遇澱粉變藍黑色的判讀；且因酒精易燃不可直接火烤，必須採用隔水加熱確保安全。",
+    summary: [
+      "葉片構造：上下表皮與角質層防水保護、保衛細胞控制氣孔進出氣體、葉肉細胞含葉綠體為主場所。",
+      "光合作用：光反應（需光，拆解水釋放 O₂ 與能量）→ 碳反應（固定 CO₂ 合成葡萄糖與水）。",
+      "探究實驗：照光組滴碘液呈藍黑色（含澱粉）、遮光組呈黃褐色，證實光照為光合作用必要條件。"
+    ]
+  },
+  {
+    id: "2-4", ch: 2, title: "2-4 動物如何獲得養分",
+    nodes: "Db-Ⅳ-1-1～1-7", category: "描述性與解釋性概念",
+    pages: [
+      {
+        label: "第 1 頁（階段一～二：消化道 vs 消化腺、三大養分與膽汁）",
+        file: "./01_彩頁漫畫PNG/Ch2-4_動物如何獲得養分_P1.png",
+        panels: [
+          { t: "格 1｜階段一：午餐情境導入", lines: [["果果","飯、雞腿和油脂進到身體後怎麼變成小分子讓細胞吸收？"],["楓公爵","靠消化系統接力：攝食 → 消化 → 吸收 → 排遺！"]] },
+          { t: "格 2｜消化道 vs 消化腺", lines: [["楓公爵","消化道：口→咽→食道→胃→小腸→大腸→肛門；消化腺：唾、胃、肝、胰、腸腺！"],["蔓蔓","食物不會跑進肝臟和胰臟裡面喔！"]] },
+          { t: "格 3｜三大養分分解站點", lines: [["蓮","澱粉始於口腔、蛋白質始於胃、脂質全在小腸分解！"]] },
+          { t: "格 4｜大考必考：膽汁無酵素", lines: [["果果","肝臟分泌的膽汁靠酵素分解油嗎？"],["楓公爵","膽汁不含酵素！只把大油滴乳化成小油滴，再由胰液分解！"]] }
+        ]
+      },
+      {
+        label: "第 2 頁（階段二～三：小腸絨毛吸收、排遺與膽囊切除評量）",
+        file: "./01_彩頁漫畫PNG/Ch2-4_動物如何獲得養分_P2.png",
+        panels: [
+          { t: "格 5｜小腸絨毛增大表面積", lines: [["蔓蔓","小腸內壁為何有環狀皺褶和指狀突起？"],["楓公爵","那是「絨毛」，能大幅增加吸收養分與水分的表面積！"]] },
+          { t: "格 6｜大腸吸水與『排遺』", lines: [["蓮","大腸負責做什麼？"],["楓公爵","吸收剩餘水分，將殘渣由肛門排出稱為「排遺」（不同於排泄）！"]] },
+          { t: "格 7｜階段三：素養評量", lines: [["楓公爵","切除膽囊的人飲食上最該減少哪一類養分？"],["果果","減少高脂質（油膩）食物！因為缺乏濃縮膽汁一次乳化油脂！"]] },
+          { t: "格 8｜總結歸納＋延伸", lines: [["楓公爵","下章預告：小腸吸收的養分如何靠循環系統送往全身？"]] }
+        ]
+      }
+    ],
+    quizQ: "素養挑戰：膽結石患者若手術切除膽囊，日常飲食最應減少哪一類養分？為什麼？",
+    quizA: "應減少高「脂質（油膩）」食物。肝臟仍會分泌膽汁，但缺少膽囊儲存與濃縮膽汁，一次乳化大量油脂的能力下降（注意：膽汁不含消化酵素，僅負責乳化脂質）。",
+    summary: [
+      "消化道（口→咽→食道→胃→小腸→大腸→肛門）為食物路徑；肝臟與胰臟屬消化腺，食物不經過。",
+      "分解起點：澱粉（口腔＋小腸）、蛋白質（胃＋小腸）、脂質（僅小腸：膽汁乳化＋胰液分解）。",
+      "小腸具環狀皺褶與絨毛為吸收主場所；大腸吸收剩餘水分，肛門排出糞便稱為「排遺」。"
+    ]
+  }
+];
+
+let currentUnitId = "1-1";
+let viewMode = "double";
+const pageReadyState = {};
+
+function renderNav() {
+  const nav = document.getElementById("chapterNav");
+  const ch1 = UNITS.filter(u => u.ch === 1);
+  const ch2 = UNITS.filter(u => u.ch === 2);
+  const makeGroup = (title, list) => `
+    <div class="chapter-group">
+      <div class="chapter-label">${title}</div>
+      <div class="unit-tabs">
+        ${list.map(u => {
+          const ready = u.pages.filter(p => pageReadyState[p.file] === true).length;
+          const dotCls = ready === u.pages.length ? "dot-done" : (ready > 0 ? "dot-part" : "dot-wait");
+          return `<button class="unit-btn ${u.id === currentUnitId ? "active" : ""}" onclick="selectUnit('${u.id}')">
+            <span class="dot ${dotCls}"></span>${u.title}
+          </button>`;
+        }).join("")}
+      </div>
+    </div>`;
+  nav.innerHTML = makeGroup("第 1 章｜生命的特性（4 單元）", ch1) + makeGroup("第 2 章｜養分（4 單元）", ch2);
+  const totalReady = Object.values(pageReadyState).filter(Boolean).length;
+  document.getElementById("readyCount").textContent = `${totalReady} / 16`;
+}
+
+function buildFallbackHTML(page) {
+  return `
+    <div class="storyboard-fallback">
+      <div class="sb-notice">⏳ 本頁全彩漫畫待繪圖配額重置後補齊（詳見 handoff.md）；下方先提供完整 4 格探究式分鏡腳本供教學使用，PNG 放入 01_彩頁漫畫PNG/ 後本頁將自動顯示全彩圖檔。</div>
+      <div class="sb-panels">
+        ${page.panels.map(pn => `
+          <div class="sb-panel">
+            <h4>${pn.t}</h4>
+            ${pn.lines.map(([spk, txt]) => `<div class="sb-line"><span class="spk spk-${spk}">${spk}：</span>${txt}</div>`).join("")}
+          </div>
+        `).join("")}
+      </div>
+    </div>`;
+}
+
+function renderUnit() {
+  const u = UNITS.find(x => x.id === currentUnitId);
+  const stage = document.getElementById("unitStage");
+  stage.innerHTML = `
+    <div class="unit-header-card">
+      <div>
+        <h2>${u.title}</h2>
+        <div class="meta-tags">
+          <span class="tag">108 課綱：${u.nodes}</span>
+          <span class="tag tag-gold">概念類別：${u.category}</span>
+          <span class="tag">每單元 2 頁 A4 探究式彩漫</span>
+        </div>
+      </div>
+      <div class="view-controls">
+        <button class="ctrl-btn ${viewMode === "double" ? "active" : ""}" onclick="setViewMode('double')">雙頁並排（A4 跨頁）</button>
+        <button class="ctrl-btn ${viewMode === "single" ? "active" : ""}" onclick="setViewMode('single')">單頁大圖閱讀</button>
+      </div>
+    </div>
+
+    <div class="comic-grid ${viewMode === "single" ? "single" : ""}">
+      ${u.pages.map((p, idx) => `
+        <article class="page-card">
+          <div class="page-bar">
+            <span>${p.label}</span>
+            <div class="page-actions" id="act-${u.id}-${idx}">
+              <button class="mini-link" onclick="openLightbox('${p.file}')">放大檢視</button>
+              <a class="mini-link" href="${p.file}" download>下載 PNG</a>
+            </div>
+          </div>
+          <div class="comic-img-wrap" id="wrap-${u.id}-${idx}" onclick="openLightbox('${p.file}')">
+            <img src="${p.file}" alt="${u.title} ${p.label}"
+                 onload="onImgLoad('${p.file}')"
+                 onerror="onImgError('${u.id}', ${idx}, '${p.file}')" />
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <section class="script-card">
+      <h3>核心觀念歸納與素養自評（${u.title}）</h3>
+      <ul class="summary-list">
+        ${u.summary.map(s => `<li>${s}</li>`).join("")}
+      </ul>
+      <div class="quiz-box">
+        <div class="quiz-q">💡 ${u.quizQ}</div>
+        <button class="ctrl-btn" onclick="document.getElementById('quizAns').classList.toggle('show')">展開／隱藏 楓公爵解答解析</button>
+        <div class="quiz-ans" id="quizAns">🍁 楓公爵解析：${u.quizA}</div>
+      </div>
+    </section>
+  `;
+}
+
+function onImgLoad(file) {
+  if (!pageReadyState[file]) {
+    pageReadyState[file] = true;
+    renderNav();
+  }
+}
+
+function onImgError(unitId, idx, file) {
+  pageReadyState[file] = false;
+  const u = UNITS.find(x => x.id === unitId);
+  const wrap = document.getElementById(`wrap-${unitId}-${idx}`);
+  const act = document.getElementById(`act-${unitId}-${idx}`);
+  if (wrap && u) {
+    wrap.onclick = null;
+    wrap.innerHTML = buildFallbackHTML(u.pages[idx]);
+  }
+  if (act) act.innerHTML = `<span style="font-size:12px;color:#b45309;">分鏡預覽中</span>`;
+  renderNav();
+}
+
+function selectUnit(id) {
+  currentUnitId = id;
+  renderNav();
+  renderUnit();
+}
+function setViewMode(mode) {
+  viewMode = mode;
+  renderUnit();
+}
+function openLightbox(src) {
+  if (pageReadyState[src] === false) return;
+  document.getElementById("lbImg").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeLightbox();
+});
+
+// Pre-probe all 16 PNGs so status dots & counter update automatically
+UNITS.forEach(u => u.pages.forEach(p => {
+  const probe = new Image();
+  probe.onload = () => { pageReadyState[p.file] = true; renderNav(); };
+  probe.onerror = () => { pageReadyState[p.file] = false; renderNav(); };
+  probe.src = p.file;
+}));
+
+renderNav();
+renderUnit();
+</script>
+</body>
+</html>
