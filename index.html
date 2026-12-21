@@ -29,6 +29,21 @@
     line-height: 1.65;
   }
 
+  /* Unified Cross-Island Return Nav */
+  #island-return-nav {
+    position: sticky; top: 0; z-index: 9999;
+    background: rgba(16, 42, 54, 0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+    padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    font-size: 13px;
+  }
+  #island-return-nav a {
+    color: #e2e8f0; text-decoration: none; padding: 5px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); transition: 0.15s; font-weight: 700;
+  }
+  #island-return-nav a:hover { background: rgba(255,255,255,0.2); color: #fff; }
+  #island-return-nav a.active { background: linear-gradient(135deg,#ec4899,#f43f5e); color: #fff; }
+
   /* Hero */
   .hero {
     background: linear-gradient(135deg, #102a36 0%, #1d5b68 62%, #297373 100%);
@@ -443,6 +458,15 @@
 </style>
 </head>
 <body>
+
+<nav id="island-return-nav">
+  <a href="https://otterlin.github.io/bio7-srl-hub/">⬅️ 回到生物總入口</a>
+  <a href="https://otterlin.github.io/phychem-srl-hub/">⚛️ 理化入口</a>
+  <a href="https://otterlin.github.io/earth-srl-hub/">🌍 地科入口</a>
+  <a href="https://otterlin.github.io/maker-srl-hub/">🛠️ 創客入口</a>
+  <a href="https://otterlin.github.io/phychem-srl-hub/literacy/">🧩 素養＆40題模擬</a>
+  <a class="active" href="./">📖 探究式對話彩漫館</a>
+</nav>
 
 <header class="hero">
   <div class="hero-inner">
@@ -923,8 +947,21 @@ UNITS.forEach(u => u.pages.forEach(p => {
   probe.src = p.file;
 }));
 
+// Deep-link support: ?unit=1-1 .. ?unit=2-4
+(function initUnitFromUrl() {
+  const sp = new URLSearchParams(window.location.search);
+  const qUnit = sp.get("unit");
+  if (qUnit && UNITS.some(u => u.id === qUnit)) {
+    currentUnitId = qUnit;
+  }
+})();
+
 renderNav();
 renderUnit();
 </script>
+<footer style="background:#102a36;color:#cbd5e1;text-align:center;padding:18px 14px;font-size:13px;border-top:2px solid #d4a024;">
+  作者：臺中市大雅國中林永祥老師｜信箱：<a href="mailto:9502@tyjh.tc.edu.tw" style="color:#fde68a;">9502@tyjh.tc.edu.tw</a><br/>
+  皮倫特星球探究式對話彩頁漫畫（志銘 × 永祥合作版 V3）｜整合於國中自然自主學習島嶼
+</footer>
 </body>
 </html>
