@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>皮倫特星球探究式對話彩頁漫畫館（每單元 8 頁深度探究版）｜115 國中自然第一冊</title>
+<title>皮倫特星球探究式對話彩頁漫畫館（每頁闖關鎖頁 × 8 頁深度探究版）｜115 國中自然第一冊</title>
 <style>
   :root {
     --bg: #fdfaf4;
@@ -19,6 +19,8 @@
     --lotus: #d87a98;
     --guoguo: #5f8220;
     --manman: #676285;
+    --ok: #15803d;
+    --err: #b91c1c;
   }
   * { box-sizing: border-box; }
   body {
@@ -36,16 +38,20 @@
     padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
     font-size: 13px;
   }
-  #island-return-nav a {
+  #island-return-nav a, #island-return-nav button {
     color: #e2e8f0; text-decoration: none; padding: 5px 10px; border-radius: 999px;
     background: rgba(255,255,255,0.08); transition: 0.15s; font-weight: 700;
+    border: 1px solid transparent; cursor: pointer; font-family: inherit; font-size: 13px;
   }
-  #island-return-nav a:hover { background: rgba(255,255,255,0.2); color: #fff; }
+  #island-return-nav a:hover, #island-return-nav button:hover { background: rgba(255,255,255,0.2); color: #fff; }
   #island-return-nav a.active { background: linear-gradient(135deg,#ec4899,#f43f5e); color: #fff; }
+  #island-return-nav .nav-right { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  #island-return-nav .nav-teacher-btn { background: rgba(251, 191, 36, 0.22); border-color: rgba(251, 191, 36, 0.55); color: #fde68a; }
+  #island-return-nav .nav-teacher-btn.on { background: linear-gradient(135deg,#f59e0b,#d97706); color: #fff; }
 
   .hero {
     background: linear-gradient(135deg, #102a36 0%, #1d5b68 62%, #297373 100%);
-    color: #fff; padding: 30px 18px 24px; border-bottom: 5px solid var(--gold);
+    color: #fff; padding: 28px 18px 22px; border-bottom: 5px solid var(--gold);
   }
   .hero-inner {
     max-width: 1220px; margin: 0 auto; display: flex; flex-wrap: wrap;
@@ -65,12 +71,34 @@
   .stat-pill strong { display: block; font-size: 19px; color: #fde68a; }
   .stat-pill span { font-size: 12px; color: #e2e8f0; }
 
-  .container { max-width: 1220px; margin: 0 auto; padding: 20px 16px 56px; }
+  .container { max-width: 1220px; margin: 0 auto; padding: 18px 16px 56px; }
+
+  /* Classroom SRL Mode & Student Profile Strip */
+  .srl-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #fff; border: 2px solid var(--teal); border-radius: 14px; padding: 10px 14px;
+    margin-bottom: 14px; box-shadow: 0 4px 14px rgba(20,54,66,0.08);
+  }
+  .mode-pills { display: inline-flex; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 999px; flex-wrap: wrap; }
+  .mode-pill {
+    border: none; background: transparent; color: #475569; padding: 6px 13px; border-radius: 999px;
+    font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; transition: 0.15s;
+  }
+  .mode-pill.active-stu { background: linear-gradient(135deg,#0f766e,#1d5b68); color: #fff; }
+  .mode-pill.active-tch { background: linear-gradient(135deg,#d97706,#ea580c); color: #fff; }
+  .stu-profile { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--navy); }
+  .stu-profile input {
+    border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 5px 8px; font-size: 13px;
+    font-family: inherit; width: 76px; background: #f8fafc;
+  }
+  .stu-profile input#stuName { width: 104px; }
+  .gas-badge { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: #475569; }
+  .gas-badge.ok { background: #dcfce7; color: #166534; }
 
   /* Edition Switcher */
   .edition-bar {
     display: flex; flex-wrap: wrap; gap: 10px; background: #fff; border: 2px solid var(--gold);
-    border-radius: 14px; padding: 10px 12px; margin-bottom: 18px; align-items: center;
+    border-radius: 14px; padding: 10px 12px; margin-bottom: 16px; align-items: center;
     box-shadow: 0 4px 16px rgba(20, 54, 66, 0.08);
   }
   .ed-btn {
@@ -86,17 +114,17 @@
   .ed-btn.active small { color: #fde68a; }
 
   /* Character Strip */
-  .section-title { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 12px; }
-  .section-title h2 { margin: 0; font-size: 18.5px; color: var(--navy); border-left: 5px solid var(--gold); padding-left: 10px; }
-  .chars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .section-title { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 10px; }
+  .section-title h2 { margin: 0; font-size: 18px; color: var(--navy); border-left: 5px solid var(--gold); padding-left: 10px; }
+  .chars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 18px; }
   .char-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
-    display: flex; align-items: center; gap: 12px; border-top: 4px solid var(--accent, var(--teal));
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px;
+    display: flex; align-items: center; gap: 11px; border-top: 4px solid var(--accent, var(--teal));
   }
-  .char-card img { width: 62px; height: 102px; object-fit: contain; flex-shrink: 0; }
-  .char-card h3 { margin: 0 0 3px; font-size: 15.5px; color: var(--accent, var(--navy)); }
-  .char-role { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: #334155; margin-bottom: 5px; }
-  .char-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .char-card img { width: 56px; height: 92px; object-fit: contain; flex-shrink: 0; }
+  .char-card h3 { margin: 0 0 3px; font-size: 15px; color: var(--accent, var(--navy)); }
+  .char-role { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: #334155; margin-bottom: 4px; }
+  .char-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
 
   /* Unit Navigation */
   .chapter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
@@ -112,38 +140,43 @@
   .unit-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; display: inline-block; }
   .dot.done { background: #22c55e; }
+  .cleared-tag { font-size: 11px; background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 999px; font-weight: 800; }
 
   /* Unit Header & 8-Page Stepper */
   .unit-header-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 16px 18px; margin-bottom: 14px; display: flex; flex-wrap: wrap;
+    padding: 15px 18px; margin-bottom: 14px; display: flex; flex-wrap: wrap;
     align-items: center; justify-content: space-between; gap: 12px;
   }
-  .unit-header-card h2 { margin: 0 0 6px; font-size: 21px; color: var(--navy); }
+  .unit-header-card h2 { margin: 0 0 6px; font-size: 20px; color: var(--navy); }
   .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
   .tag-gold { background: var(--gold-soft); color: #92400e; }
+  .tag-green { background: #dcfce7; color: #166534; }
   .view-controls { display: flex; gap: 7px; flex-wrap: wrap; }
   .ctrl-btn {
     border: 1.5px solid var(--teal); background: #fff; color: var(--teal);
     padding: 6px 12px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit;
   }
   .ctrl-btn.active, .ctrl-btn:hover { background: var(--teal); color: #fff; }
+  .ctrl-btn.locked { opacity: 0.45; border-style: dashed; }
 
   .stepper-bar {
     display: flex; flex-wrap: wrap; gap: 6px; background: #fff; border: 1px solid var(--border);
-    border-radius: 12px; padding: 10px 12px; margin-bottom: 16px; align-items: center;
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; align-items: center;
   }
   .step-pill {
-    border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 6px 10px;
+    border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 6px 10px;
     border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
   }
   .step-pill.active { background: #143642; color: #fde68a; border-color: #143642; }
-  .step-pill.has-img { border-color: #16a34a; }
+  .step-pill.passed { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+  .step-pill.active.passed { background: #143642; color: #86efac; }
+  .step-pill.locked { opacity: 0.55; background: #f1f5f9; border-style: dashed; color: #64748b; }
 
-  /* Comic Grid & Illustrated Storyboard Cards */
-  .comic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
-  .comic-grid.single { grid-template-columns: 1fr; max-width: 780px; margin: 0 auto 20px; }
+  /* Comic Grid & Page Cards */
+  .comic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
+  .comic-grid.single { grid-template-columns: 1fr; max-width: 790px; margin: 0 auto 18px; }
   @media (max-width: 860px) { .comic-grid { grid-template-columns: 1fr; } }
 
   .page-card {
@@ -163,7 +196,61 @@
   .comic-img-wrap { background: #f8f4eb; text-align: center; cursor: zoom-in; }
   .comic-img-wrap img { width: 100%; height: auto; display: block; }
 
-  /* Character-Illustrated 2x2 Inquiry Storyboard (shown while PNG is queued in auto-schedule) */
+  /* Per-Page Interactive Misconception Gate Card */
+  .gate-card {
+    background: linear-gradient(180deg, #fffdf7 0%, #fef7e6 100%);
+    border-top: 2px dashed var(--gold); padding: 16px 18px; text-align: left;
+  }
+  .gate-card.cleared { background: linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%); border-top-color: #22c55e; }
+  .gate-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .gate-badge { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+  .gate-card.cleared .gate-badge { background: #dcfce7; color: #166534; border-color: #22c55e; }
+  .gate-tag { font-size: 11.5px; color: #64748b; font-weight: 700; }
+  .gate-q { font-size: 15.5px; font-weight: 800; color: var(--navy); margin: 0 0 11px; line-height: 1.5; }
+  .gate-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .gate-opt {
+    display: flex; align-items: flex-start; gap: 9px; text-align: left; width: 100%;
+    padding: 10px 13px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #fff;
+    color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.14s;
+  }
+  .gate-opt:hover { border-color: var(--teal); background: #f0fdfa; }
+  .gate-opt .opt-key {
+    display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+    border-radius: 999px; background: #e2e8f0; color: var(--navy); font-weight: 800; font-size: 12.5px; flex-shrink: 0;
+  }
+  .gate-opt.is-correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+  .gate-opt.is-correct .opt-key { background: #16a34a; color: #fff; }
+  .gate-opt.is-wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+  .gate-opt.is-wrong .opt-key { background: #dc2626; color: #fff; }
+  .gate-feedback {
+    margin-top: 12px; padding: 11px 14px; border-radius: 10px; font-size: 13.5px; line-height: 1.55;
+    display: none;
+  }
+  .gate-feedback.show { display: block; }
+  .gate-feedback.ok { background: #dcfce7; border: 1.5px solid #22c55e; color: #14532d; }
+  .gate-feedback.warn { background: #fff7ed; border: 1.5px solid #fb923c; color: #7c2d12; }
+  .gate-next-row { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn-unlock {
+    border: none; border-radius: 10px; padding: 8px 16px; font-size: 14px; font-weight: 800;
+    cursor: pointer; font-family: inherit; background: linear-gradient(135deg,#16a34a,#0f766e); color: #fff;
+    box-shadow: 0 3px 10px rgba(22,163,74,0.3);
+  }
+  .btn-unlock:hover { filter: brightness(1.06); }
+  .btn-ack { background: linear-gradient(135deg,#f59e0b,#d97706); box-shadow: 0 3px 10px rgba(217,119,6,0.3); }
+
+  /* Unit Completion Certificate & Auto-Upload Card */
+  .cert-card {
+    max-width: 790px; margin: 0 auto 20px; background: linear-gradient(135deg,#fffbeb 0%,#fef3c7 55%,#ecfdf5 100%);
+    border: 2.5px solid var(--gold); border-radius: 18px; padding: 20px 22px;
+    box-shadow: 0 10px 28px rgba(212,160,36,0.18);
+  }
+  .cert-card h3 { margin: 0 0 8px; font-size: 20px; color: var(--navy); }
+  .cert-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+  .cert-stat { background: #fff; border: 1px solid #e5dfd3; border-radius: 10px; padding: 8px 14px; font-size: 13.5px; }
+  .cert-stat b { font-size: 18px; color: var(--teal); display: block; }
+  .upload-status { font-size: 13.5px; font-weight: 700; margin-top: 8px; }
+
+  /* Illustrated Storyboard */
   .sb-wrap { padding: 14px; background: #faf6ee; cursor: default; }
   .sb-banner {
     background: #fef5dc; border: 1px solid #f5cf6b; color: #92400e; border-radius: 10px;
@@ -194,19 +281,44 @@
   .role-蔓蔓 { border-color: var(--manman); background: #f5f3ff; }
   .role-蔓蔓 b { color: #5b21b6; }
 
-  .pager-row {
-    display: flex; justify-content: center; gap: 12px; margin: 0 0 20px; align-items: center;
+  .pager-row { display: flex; justify-content: center; gap: 12px; margin: 0 0 18px; align-items: center; flex-wrap: wrap; }
+  .lock-notice {
+    max-width: 790px; margin: 0 auto 16px; background: #fff7ed; border: 1.5px dashed #f59e0b;
+    border-radius: 12px; padding: 12px 16px; text-align: center; font-size: 14px; font-weight: 700; color: #9a3412;
   }
 
-  .script-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
-  }
+  .script-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
   .script-card h3 { margin: 0 0 10px; color: var(--navy); font-size: 17px; }
   .summary-list { margin: 0 0 14px; padding-left: 20px; font-size: 14px; }
   .quiz-box { background: #fffbeb; border: 1.5px solid #f5cf6b; border-radius: 12px; padding: 14px; }
   .quiz-q { font-weight: 800; color: #92400e; margin-bottom: 8px; font-size: 14.5px; }
   .quiz-ans { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d97706; font-size: 14px; color: #1f2937; }
   .quiz-ans.show { display: block; }
+
+  /* Teacher Admin & QR Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.72); display: none;
+    align-items: center; justify-content: center; z-index: 10001; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 18px; max-width: 660px; width: 100%; max-height: 90vh; overflow-y: auto;
+    padding: 22px 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  }
+  .modal-box h3 { margin: 0 0 8px; color: var(--navy); font-size: 19px; }
+  .gas-input-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .gas-input-row input { flex: 1 1 280px; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-size: 13px; }
+  .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .qr-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; text-align: center; }
+  .qr-panel img { width: 160px; height: 160px; border-radius: 8px; background: #fff; padding: 4px; border: 1px solid #cbd5e1; }
+  .qr-url { font-size: 11px; color: #475569; word-break: break-all; margin: 6px 0; }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10002;
+    background: #143642; color: #fde68a; padding: 10px 18px; border-radius: 999px; font-weight: 800;
+    font-size: 13.5px; box-shadow: 0 10px 28px rgba(0,0,0,0.28); display: none;
+  }
+  .toast.show { display: block; }
 
   .lightbox {
     position: fixed; inset: 0; background: rgba(10, 20, 28, 0.9); display: none;
@@ -231,17 +343,21 @@
   <a href="https://otterlin.github.io/maker-srl-hub/">🛠️ 創客入口</a>
   <a href="https://otterlin.github.io/phychem-srl-hub/literacy/">🧩 素養＆40題模擬</a>
   <a class="active" href="./">📖 探究式對話彩漫館</a>
+  <div class="nav-right">
+    <button type="button" class="nav-teacher-btn" id="navTeacherBtn" onclick="toggleRoleMode()">👩‍🏫 教師自由翻頁</button>
+    <button type="button" onclick="openAdminModal()">⚙️ 教師收集後台 / QR</button>
+  </div>
 </nav>
 
 <header class="hero">
   <div class="hero-inner">
     <div>
-      <div class="hero-badge">108 課綱 × 志銘＆永祥 V3 探究式對話技能｜角色性格驅動逐步探究</div>
+      <div class="hero-badge">108 課綱 × 志銘＆永祥 V3 探究式對話技能｜每頁 1 題迷思闖關 × 自動診斷收集</div>
       <h1>皮倫特星球・探究式對話彩頁漫畫館</h1>
-      <p>依四大官方角色性格（蔓蔓提生活迷思 → 蓮邏輯質疑做實驗 → 果果聯結生活給靈感 → 楓公爵階梯反問引導），全新升級**每單元 8 頁深度探究連載版（全 8 單元共 64 頁・256 格）**，並保留 2 頁精華濃縮全彩版隨時切換！</p>
+      <p>依四大官方角色性格（蔓蔓提生活迷思 → 蓮邏輯質疑做實驗 → 果果聯結生活給靈感 → 楓公爵階梯反問引導），內建 <strong>8 頁深度探究連載（全 8 單元共 64 頁・64 題每頁迷思闖關鎖頁）</strong>，答對或看懂解析即解鎖下一頁，通關自動彙整至教師 Google Sheet！</p>
     </div>
     <div class="hero-stats">
-      <div class="stat-pill"><strong>8 單元</strong><span>每單元 8 頁探究</span></div>
+      <div class="stat-pill"><strong>64 頁</strong><span>每頁 1 題闖關</span></div>
       <div class="stat-pill"><strong id="readyCount">--</strong><span id="readyLabel">彩頁進度</span></div>
       <a class="stat-pill" href="./自然1上_前兩章_皮倫特星球探究式對話彩頁漫畫合輯.pdf" download style="text-decoration:none;background:rgba(212,160,36,0.28);border-color:#f5cf6b;">
         <strong>📥 下載 PDF</strong><span>全彩漫畫合輯</span>
@@ -251,15 +367,30 @@
 </header>
 
 <main class="container">
+  <!-- Classroom SRL Mode + Student Identity Bar -->
+  <section class="srl-bar" aria-label="闖關模式與學生資料列">
+    <div class="mode-pills">
+      <button type="button" class="mode-pill" id="pillStudent" onclick="setRoleMode('student')">🔒 學生闖關鎖頁模式</button>
+      <button type="button" class="mode-pill" id="pillTeacher" onclick="setRoleMode('teacher')">👩‍🏫 教師投影／觀課自由翻頁</button>
+    </div>
+    <div class="stu-profile" id="stuProfileBar">
+      <span>🧑‍🎓 探索者：</span>
+      <input id="stuClass" placeholder="班級(701)" maxlength="10" oninput="saveProfile()" />
+      <input id="stuSeat" placeholder="座號" maxlength="6" oninput="saveProfile()" />
+      <input id="stuName" placeholder="姓名" maxlength="16" oninput="saveProfile()" />
+      <span class="gas-badge" id="gasBadge">💻 單機模式</span>
+    </div>
+  </section>
+
   <!-- Edition Switcher -->
   <div class="edition-bar">
     <button class="ed-btn active" id="edBtn8p" onclick="setEdition('8p')">
-      🌟 8 頁深度探究連載版（每單元 8 頁 × 8 單元 ＝ 64 頁完整探究過程）
-      <small>完整呈現「現象導入 → 提假說 → 設計實驗 → 數據證據 → 迷思衝突 → 概念深化 → 素養挑戰 → 共創歸納」（自動排程接力繪製中，未出圖頁即刻提供角色立繪對話分鏡閱讀）</small>
+      🌟 8 頁深度探究連載版（每單元 8 頁 × 8 單元 ＝ 64 頁完整探究＋每頁闖關）
+      <small>現象導入 → 提假說 → 設計實驗 → 數據證據 → 迷思衝突 → 概念深化 → 素養挑戰 → 共創歸納（含 64 題首答迷思診斷！）</small>
     </button>
     <button class="ed-btn" id="edBtn2p" onclick="setEdition('2p')">
-      ⚡ 2 頁精華濃縮全彩版（已完稿 14 / 16 頁 A4 全彩）
-      <small>適合課前 3 分鐘快速預習與段考重點總覽，含 14 張高解析全彩 PNG 與 15 頁合輯 PDF</small>
+      ⚡ 2 頁精華濃縮全彩版（14 / 16 頁 A4 全彩速覽）
+      <small>適合課前 3 分鐘快速預習與段考重點總覽，含高解析全彩 PNG 與合輯 PDF</small>
     </button>
   </div>
 
@@ -291,6 +422,34 @@
   <div id="unitStage"></div>
 </main>
 
+<!-- Teacher Admin & QR Modal -->
+<div class="modal-bg" id="adminModal" onclick="if(event.target===this) closeAdminModal()">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3>⚙️ 教師 Google Sheet 闖關診斷後台 ＆ 課堂 QR 派發</h3>
+      <button class="ctrl-btn" onclick="closeAdminModal()">✕ 關閉</button>
+    </div>
+    <p style="font-size:13.5px;color:#475569;margin:0 0 10px;">
+      綁定專屬 Google Apps Script Web App 網址後，學生完成任一單元 8 頁闖關，系統會自動將「8 頁首答明細與迷思標籤」一次打包寫入試算表四工作表（不掉單）！
+    </p>
+    <div class="gas-input-row">
+      <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/...../exec" />
+      <button class="ctrl-btn active" onclick="saveGasUrl()">💾 儲存綁定</button>
+      <button class="ctrl-btn" onclick="testGasUrl()">🔍 測試＆看錯題排行</button>
+      <button class="ctrl-btn" onclick="clearGasUrl()">🗑️ 清除</button>
+    </div>
+    <div id="gasModalMsg" style="font-size:13px;font-weight:700;margin:6px 0 10px;color:#475569;"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <a class="ctrl-btn active" href="./comics_Code.gs" download="Pierent_Comics_Code.gs" style="text-decoration:none;">⬇️ 下載四表後端 comics_Code.gs</a>
+      <button class="ctrl-btn" onclick="resetCurrentUnitProgress()">↺ 重置目前單元闖關進度</button>
+    </div>
+    <div id="topMisconceptionsBox"></div>
+    <div class="qr-grid" id="adminQrGrid"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <button class="lb-close" onclick="closeLightbox()" aria-label="關閉">×</button>
   <img id="lbImg" src="" alt="彩頁放大檢視" onclick="event.stopPropagation()" />
@@ -302,6 +461,7 @@
 </footer>
 
 <script src="./data_8p_scripts.js"></script>
+<script src="./data_8p_quizzes.js?v=20261230-1"></script>
 <script>
 const AVATAR_MAP = {
   "楓公爵": "./00_角色設定基準/1_楓公爵.png",
@@ -310,7 +470,6 @@ const AVATAR_MAP = {
   "蔓蔓": "./00_角色設定基準/4_蔓蔓.png"
 };
 
-// Compact 2-page edition mapping (preserves all 14 existing finished color PNGs!)
 const COMPACT_FILES = {
   "1-1": ["./01_彩頁漫畫PNG/Ch1-1_生命現象_P1.png", "./01_彩頁漫畫PNG/Ch1-1_生命現象_P2.png"],
   "1-2": ["./01_彩頁漫畫PNG/Ch1-2_細胞_P1.png", "./01_彩頁漫畫PNG/Ch1-2_細胞_P2.png"],
@@ -323,14 +482,134 @@ const COMPACT_FILES = {
 };
 
 const UNITS_8P = window.INQUIRY_8P_UNITS || [];
-let edition = "8p";        // '8p' or '2p'
+const QUIZZES_8P = window.INQUIRY_8P_QUIZZES || {};
+const LETTERS = ["A", "B", "C", "D"];
+const KEY_PROG = "pierent_8p_gate_progress_v1";
+const KEY_PROF = "pierent_stu_profile_v1";
+const KEY_GAS  = "pierent_comics_gas_url";
+
+let edition = "8p";          // '8p' | '2p'
+let roleMode = "student";    // 'student' (gated) | 'teacher' (free browse)
 let currentUnitId = "1-1";
-let currentPageIdx = 0;    // 0..7 when in single-page flip mode
-let viewMode = "all";      // 'all' (grid/all pages) or 'flip' (single page flip)
-const readyMap = {};       // file -> true/false
+let currentPageIdx = 0;      // 0..7
+let viewMode = "flip";       // default 'flip' for student gated storybook, 'all' for teacher
+const readyMap = {};         // file -> true/false
+let gateState = loadJson(KEY_PROG, {}); // { [unitId]: { pages: { [pNo]: { firstChoice, lastChoice, firstCorrect, unlocked } }, uploaded: bool } }
+
+function loadJson(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key) || "") || fallback; } catch (e) { return fallback; }
+}
+function saveGateState() {
+  try { localStorage.setItem(KEY_PROG, JSON.stringify(gateState)); } catch (e) {}
+}
+function getUnitState(uid) {
+  if (!gateState[uid]) gateState[uid] = { pages: {}, uploaded: false };
+  return gateState[uid];
+}
+function getPageState(uid, pNo) {
+  return getUnitState(uid).pages[pNo] || null;
+}
+function isPageCleared(uid, pNo) {
+  const st = getPageState(uid, pNo);
+  return !!(st && st.unlocked);
+}
+function isPageAccessible(uid, idx) {
+  if (roleMode === "teacher" || edition === "2p") return true;
+  if (idx <= 0) return true;
+  return isPageCleared(uid, idx); // idx is 0-based; previous page number is idx
+}
+function isUnitCompleted(uid) {
+  for (let p = 1; p <= 8; p++) {
+    if (!isPageCleared(uid, p)) return false;
+  }
+  return true;
+}
+function getHighestUnlockedIdx(uid) {
+  if (roleMode === "teacher" || edition === "2p") return 7;
+  let hi = 0;
+  for (let i = 1; i < 8; i++) {
+    if (isPageCleared(uid, i)) hi = i;
+    else break;
+  }
+  return hi;
+}
 
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+function getGasUrl() {
+  const sp = new URLSearchParams(location.search);
+  const fromUrl = sp.get("api");
+  if (fromUrl && fromUrl.startsWith("https://script.google.com/")) {
+    try { localStorage.setItem(KEY_GAS, fromUrl); } catch (e) {}
+    return fromUrl;
+  }
+  try { return localStorage.getItem(KEY_GAS) || ""; } catch (e) { return ""; }
+}
+function updateGasBadge() {
+  const url = getGasUrl();
+  const b = document.getElementById("gasBadge");
+  if (!b) return;
+  if (url) {
+    b.className = "gas-badge ok";
+    b.textContent = "☁️ 已連動教師 Google Sheet";
+  } else {
+    b.className = "gas-badge";
+    b.textContent = "💻 本機單機闖關";
+  }
+}
+
+function loadProfile() {
+  const pf = loadJson(KEY_PROF, { className: "", seat: "", name: "" });
+  document.getElementById("stuClass").value = pf.className || "";
+  document.getElementById("stuSeat").value = pf.seat || "";
+  document.getElementById("stuName").value = pf.name || "";
+}
+function saveProfile() {
+  const pf = {
+    className: document.getElementById("stuClass").value.trim(),
+    seat: document.getElementById("stuSeat").value.trim(),
+    name: document.getElementById("stuName").value.trim()
+  };
+  try { localStorage.setItem(KEY_PROF, JSON.stringify(pf)); } catch (e) {}
+}
+
+function setRoleMode(m) {
+  roleMode = (m === "teacher") ? "teacher" : "student";
+  if (roleMode === "teacher") {
+    viewMode = "all";
+    showToast("👩‍🏫 已切換「教師投影／觀課自由翻頁模式」（全 8 頁立即免答題瀏覽）");
+  } else {
+    viewMode = "flip";
+    currentPageIdx = Math.min(currentPageIdx, getHighestUnlockedIdx(currentUnitId));
+    showToast("🔒 已切換「學生闖關鎖頁模式」（每頁答 1 題解鎖下一頁）");
+  }
+  syncModeUI();
+  renderNav();
+  renderUnit();
+}
+function toggleRoleMode() {
+  setRoleMode(roleMode === "teacher" ? "student" : "teacher");
+}
+function syncModeUI() {
+  const isTch = roleMode === "teacher";
+  document.getElementById("pillStudent").className = "mode-pill " + (!isTch ? "active-stu" : "");
+  document.getElementById("pillTeacher").className = "mode-pill " + (isTch ? "active-tch" : "");
+  const nb = document.getElementById("navTeacherBtn");
+  if (nb) {
+    nb.classList.toggle("on", isTch);
+    nb.textContent = isTch ? "🔓 目前：教師自由翻頁" : "👩‍🏫 教師自由翻頁";
+  }
 }
 
 function getPagesForUnit(u) {
@@ -358,12 +637,15 @@ function renderNav() {
   updateStats();
   const ch1 = UNITS_8P.filter(u => u.ch === 1);
   const ch2 = UNITS_8P.filter(u => u.ch === 2);
+
   const mkBtns = list => list.map(u => {
     const pgs = getPagesForUnit(u);
     const readyCnt = pgs.filter(pg => readyMap[pg.file] === true).length;
     const allOk = readyCnt === pgs.length && pgs.length > 0;
+    const cleared = (edition === "8p") && isUnitCompleted(u.id);
     return `<button class="unit-btn ${u.id === currentUnitId ? "active" : ""}" onclick="selectUnit('${u.id}')">
       <span class="dot ${allOk ? "done" : ""}"></span>${esc(u.title)} (${readyCnt}/${pgs.length})
+      ${cleared ? `<span class="cleared-tag">🏆 已通關</span>` : ""}
     </button>`;
   }).join("");
 
@@ -397,31 +679,299 @@ function buildStoryboardHtml(u, pg) {
   `;
 }
 
+function buildGateHtml(u, pg) {
+  if (edition !== "8p") return "";
+  const qList = QUIZZES_8P[u.id] || [];
+  const q = qList[pg.p - 1];
+  if (!q) return "";
+  const st = getPageState(u.id, pg.p);
+  const cleared = !!(st && st.unlocked);
+  const hasAnswered = !!(st && st.lastChoice !== undefined);
+  const lastCorrect = hasAnswered && st.lastChoice === q.ans;
+  const isLastPage = pg.p === 8;
+
+  const optsHtml = q.opts.map((opt, oi) => {
+    let cls = "";
+    if (hasAnswered) {
+      if (oi === q.ans && (cleared || lastCorrect)) cls = "is-correct";
+      else if (oi === st.lastChoice && oi !== q.ans) cls = "is-wrong";
+    }
+    return `<button type="button" class="gate-opt ${cls}" onclick="answerGate('${u.id}', ${pg.p}, ${oi})">
+      <span class="opt-key">${LETTERS[oi]}</span>
+      <span>${esc(opt)}</span>
+    </button>`;
+  }).join("");
+
+  let fbHtml = "";
+  if (hasAnswered) {
+    if (lastCorrect) {
+      fbHtml = `
+        <div class="gate-feedback show ok">
+          <strong>✅ 答對了！${st.firstCorrect ? "（首答精熟 ⭐）" : "（修正答對 👍）"}</strong>
+          <div>🍁 楓公爵解析：${esc(q.exp)}</div>
+          <div class="gate-next-row">
+            ${!isLastPage
+              ? `<button type="button" class="btn-unlock" onclick="goUnlockedNext('${u.id}', ${pg.p})">🚀 進入第 ${pg.p + 1} 頁 ▶</button>`
+              : `<button type="button" class="btn-unlock" onclick="scrollToCert()">🏆 查看本單元通關證書 ＆ 迷思診斷</button>`}
+          </div>
+        </div>`;
+    } else {
+      fbHtml = `
+        <div class="gate-feedback show warn">
+          <strong>💡 差一點喔！這是大考常見迷思（正確答案為 ${LETTERS[q.ans]}）：</strong>
+          <div>🍁 楓公爵解析：${esc(q.exp)}</div>
+          <div class="gate-next-row">
+            ${!cleared
+              ? `<button type="button" class="btn-unlock btn-ack" onclick="acknowledgeAndUnlock('${u.id}', ${pg.p})">💡 我看懂解析了，解鎖${isLastPage ? "通關證書" : `第 ${pg.p + 1} 頁`} ▶</button>`
+              : (!isLastPage
+                  ? `<button type="button" class="btn-unlock" onclick="goUnlockedNext('${u.id}', ${pg.p})">🚀 進入第 ${pg.p + 1} 頁 ▶</button>`
+                  : `<button type="button" class="btn-unlock" onclick="scrollToCert()">🏆 查看本單元通關證書</button>`)}
+          </div>
+        </div>`;
+    }
+  }
+
+  return `
+    <div class="gate-card ${cleared ? "cleared" : ""}" id="gate-${u.id}-${pg.p}">
+      <div class="gate-head">
+        <span class="gate-badge">${cleared ? `✅ 第 ${pg.p} 頁已解鎖通關` : `🔒 第 ${pg.p} 頁過關快檢（答題解鎖下一頁）`}</span>
+        <span class="gate-tag">迷思診斷標籤：#${esc(q.tag)}</span>
+      </div>
+      <div class="gate-q">Q${pg.p}. ${esc(q.q)}</div>
+      <div class="gate-opts">${optsHtml}</div>
+      ${fbHtml}
+    </div>
+  `;
+}
+
+function buildCertHtml(u) {
+  if (edition !== "8p" || !isUnitCompleted(u.id)) return "";
+  const ust = getUnitState(u.id);
+  const qList = QUIZZES_8P[u.id] || [];
+  let firstOk = 0;
+  const missed = [];
+  for (let p = 1; p <= 8; p++) {
+    const st = ust.pages[p];
+    if (st && st.firstCorrect) firstOk++;
+    else missed.push(`P${p}（${qList[p-1] ? qList[p-1].tag : ""}）`);
+  }
+  const acc = Math.round((firstOk / 8) * 1000) / 10;
+  const pf = loadJson(KEY_PROF, {});
+  const who = [pf.className, pf.seat ? pf.seat + "號" : "", pf.name].filter(Boolean).join(" ") || "皮倫特探索者";
+  const gasUrl = getGasUrl();
+
+  return `
+    <section class="cert-card" id="certCard">
+      <h3>🏆 恭喜 ${esc(who)} 通關《${esc(u.title)}》8 頁深度探究！</h3>
+      <div class="cert-stats">
+        <div class="cert-stat"><span>首答精熟題數</span><b>${firstOk} / 8 題</b></div>
+        <div class="cert-stat"><span>首答正確率</span><b>${acc}%</b></div>
+        <div class="cert-stat"><span>需複習迷思概念</span><b style="font-size:14px;color:${missed.length ? "#b45309" : "#15803d"};">${missed.length ? esc(missed.join("、")) : "🎉 零迷思全數精熟！"}</b></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn-unlock" onclick="uploadUnitToGas('${u.id}', true)">☁️ ${ust.uploaded ? "重新傳送至教師試算表" : "送出成績至教師試算表"}</button>
+        <button type="button" class="ctrl-btn" onclick="exportLocalCsv('${u.id}')">📥 下載個人診斷 CSV</button>
+        <button type="button" class="ctrl-btn" onclick="resetCurrentUnitProgress()">↺ 重新挑戰本單元</button>
+      </div>
+      <div class="upload-status" id="certUploadStatus" style="color:${ust.uploaded ? "#15803d" : "#475569"};">
+        ${ust.uploaded ? "✅ 本單元 8 頁首答明細與迷思標籤已自動打包傳送至教師 Google Sheet！" : (gasUrl ? "☁️ 準備自動上傳中…" : "💻 目前為單機模式（若老師有提供 Google Sheet 網址，掃描老師專屬 QR 即可自動彙整成績）。")}
+      </div>
+    </section>
+  `;
+}
+
+function answerGate(uid, pNo, choiceIdx) {
+  const qList = QUIZZES_8P[uid] || [];
+  const q = qList[pNo - 1];
+  if (!q) return;
+  const ust = getUnitState(uid);
+  const prev = ust.pages[pNo];
+  const isRight = (choiceIdx === q.ans);
+  const nextSt = prev ? { ...prev } : {
+    firstChoice: choiceIdx,
+    firstCorrect: isRight,
+    unlocked: false
+  };
+  nextSt.lastChoice = choiceIdx;
+  if (isRight) nextSt.unlocked = true;
+  ust.pages[pNo] = nextSt;
+  saveGateState();
+
+  renderNav();
+  renderUnit();
+
+  if (isRight) {
+    if (pNo < 8) showToast(`✅ 答對了！第 ${pNo + 1} 頁已解鎖！`);
+    else {
+      showToast("🏆 恭喜通關本單元全部 8 頁深度探究！");
+      maybeAutoUploadUnit(uid);
+    }
+  } else {
+    showToast("💡 已記錄迷思診斷！請閱讀解析後點按鈕解鎖下一頁");
+  }
+}
+
+function acknowledgeAndUnlock(uid, pNo) {
+  const ust = getUnitState(uid);
+  if (ust.pages[pNo]) {
+    ust.pages[pNo].unlocked = true;
+    saveGateState();
+  }
+  renderNav();
+  if (pNo < 8) {
+    currentPageIdx = pNo; // move to next page (0-based index pNo = page pNo+1)
+    renderUnit();
+    showToast(`🔓 已解鎖第 ${pNo + 1} 頁，繼續探究！`);
+    window.scrollTo({ top: 300, behavior: "smooth" });
+  } else {
+    renderUnit();
+    showToast("🏆 恭喜完成本單元全部 8 頁探究！");
+    maybeAutoUploadUnit(uid);
+    scrollToCert();
+  }
+}
+
+function goUnlockedNext(uid, pNo) {
+  if (pNo < 8) {
+    currentPageIdx = pNo;
+    renderUnit();
+    if (viewMode === "flip") {
+      window.scrollTo({ top: 300, behavior: "smooth" });
+    } else {
+      const el = document.getElementById(`page-${uid}-${pNo + 1}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+}
+
+function scrollToCert() {
+  setTimeout(() => {
+    const el = document.getElementById("certCard");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 80);
+}
+
+function buildUploadPayload(uid) {
+  const u = UNITS_8P.find(x => x.id === uid) || UNITS_8P[0];
+  const qList = QUIZZES_8P[uid] || [];
+  const ust = getUnitState(uid);
+  const pf = loadJson(KEY_PROF, {});
+  const details = [];
+  for (let p = 1; p <= 8; p++) {
+    const st = ust.pages[p] || {};
+    const q = qList[p - 1] || {};
+    details.push({
+      p,
+      tag: q.tag || "",
+      firstChoice: st.firstChoice !== undefined ? st.firstChoice : -1,
+      answer: q.ans !== undefined ? q.ans : -1,
+      firstCorrect: !!st.firstCorrect
+    });
+  }
+  return {
+    className: pf.className || document.getElementById("stuClass").value.trim() || "未填班級",
+    seat: pf.seat || document.getElementById("stuSeat").value.trim() || "",
+    name: pf.name || document.getElementById("stuName").value.trim() || "匿名探索者",
+    unitId: uid,
+    unitTitle: u ? u.title : uid,
+    total: 8,
+    details
+  };
+}
+
+function maybeAutoUploadUnit(uid) {
+  const ust = getUnitState(uid);
+  if (ust.uploaded) return;
+  if (!getGasUrl()) return;
+  uploadUnitToGas(uid, false);
+}
+
+async function uploadUnitToGas(uid, manual) {
+  const gasUrl = getGasUrl();
+  const stEl = document.getElementById("certUploadStatus");
+  if (!gasUrl) {
+    if (manual) showToast("尚未綁定教師 Google Sheet 網址，請點右上角「⚙️ 教師收集後台」設定");
+    return;
+  }
+  if (stEl) { stEl.style.color = "#0369a1"; stEl.textContent = "☁️ 正在打包上傳 8 頁首答明細與迷思診斷至教師試算表…"; }
+  try {
+    const payload = buildUploadPayload(uid);
+    await fetch(gasUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const ust = getUnitState(uid);
+    ust.uploaded = true;
+    saveGateState();
+    if (stEl) { stEl.style.color = "#15803d"; stEl.textContent = "✅ 本單元 8 頁首答明細與迷思標籤已成功送出至教師 Google Sheet！"; }
+    if (manual) showToast("✅ 已送出至教師 Google Sheet 雲端看板！");
+  } catch (err) {
+    if (stEl) { stEl.style.color = "#b91c1c"; stEl.textContent = "⚠️ 雲端上傳失敗（本機紀錄已保留）：" + err.message; }
+  }
+}
+
+function exportLocalCsv(uid) {
+  const pl = buildUploadPayload(uid);
+  const rows = [["班級","座號","姓名","單元","頁次","迷思標籤","首答選項","正確答案","首答是否正確"]];
+  pl.details.forEach(d => {
+    rows.push([pl.className, pl.seat, pl.name, pl.unitTitle, "P" + d.p, d.tag, d.firstChoice >= 0 ? LETTERS[d.firstChoice] : "", LETTERS[d.answer] || "", d.firstCorrect ? "正確" : "錯誤"]);
+  });
+  const csv = "\uFEFF" + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  a.download = `皮倫特探究彩漫_${uid}_診斷紀錄.csv`;
+  a.click();
+}
+
 function renderUnit() {
   const u = UNITS_8P.find(x => x.id === currentUnitId) || UNITS_8P[0];
   if (!u) return;
   const pages = getPagesForUnit(u);
   if (currentPageIdx >= pages.length) currentPageIdx = 0;
 
-  const shownPages = (viewMode === "flip") ? [pages[currentPageIdx]] : pages;
+  const isGated = (roleMode === "student" && edition === "8p");
+  if (isGated && !isPageAccessible(u.id, currentPageIdx)) {
+    currentPageIdx = getHighestUnlockedIdx(u.id);
+  }
+
+  let shownPages;
+  if (viewMode === "flip") {
+    shownPages = [pages[currentPageIdx]];
+  } else if (isGated) {
+    // Progressive scroll: only show unlocked pages up to current frontier
+    const hi = getHighestUnlockedIdx(u.id);
+    shownPages = pages.slice(0, hi + 1);
+  } else {
+    shownPages = pages;
+  }
+
+  const clearedCount = edition === "8p" ? pages.filter(pg => isPageCleared(u.id, pg.p)).length : 0;
 
   const stepperHtml = edition === "8p" ? `
     <div class="stepper-bar">
-      <span style="font-size:12.5px;font-weight:800;color:#143642;margin-right:4px;">📖 8 頁探究路徑：</span>
-      ${pages.map((pg, idx) => `
-        <button class="step-pill ${viewMode === "flip" && idx === currentPageIdx ? "active" : ""} ${readyMap[pg.file] ? "has-img" : ""}"
+      <span style="font-size:12.5px;font-weight:800;color:#143642;margin-right:4px;">📖 8 頁探究闖關：</span>
+      ${pages.map((pg, idx) => {
+        const unlocked = isPageAccessible(u.id, idx);
+        const passed = isPageCleared(u.id, pg.p);
+        const icon = passed ? "✅" : (unlocked ? (readyMap[pg.file] ? "🎨" : "📝") : "🔒");
+        return `<button class="step-pill ${viewMode === "flip" && idx === currentPageIdx ? "active" : ""} ${passed ? "passed" : ""} ${!unlocked ? "locked" : ""}"
                 onclick="jumpToPage(${idx})">
-          ${readyMap[pg.file] ? "🎨" : "📝"} P${pg.p} ${esc(pg.stage.split("｜")[1] || pg.stage)}
-        </button>
-      `).join("")}
+          ${icon} P${pg.p} ${esc(pg.stage.split("｜")[1] || pg.stage)}
+        </button>`;
+      }).join("")}
     </div>
   ` : "";
 
+  const nextLocked = isGated && currentPageIdx < pages.length - 1 && !isPageCleared(u.id, currentPageIdx + 1);
   const pagerHtml = (viewMode === "flip") ? `
     <div class="pager-row">
       <button class="ctrl-btn" onclick="stepPage(-1)" ${currentPageIdx === 0 ? "disabled style='opacity:0.4;cursor:not-allowed;'" : ""}>◀ 上一頁</button>
       <strong style="color:#143642;">第 ${currentPageIdx + 1} / ${pages.length} 頁</strong>
-      <button class="ctrl-btn" onclick="stepPage(1)" ${currentPageIdx >= pages.length - 1 ? "disabled style='opacity:0.4;cursor:not-allowed;'" : ""}>下一頁 ▶</button>
+      <button class="ctrl-btn ${nextLocked ? "locked" : ""}" onclick="stepPage(1)" ${currentPageIdx >= pages.length - 1 ? "disabled style='opacity:0.4;cursor:not-allowed;'" : ""}>
+        ${nextLocked ? "🔒 先答題解鎖下一頁" : "下一頁 ▶"}
+      </button>
     </div>
   ` : "";
 
@@ -447,9 +997,14 @@ function renderUnit() {
                     onload="onImgLoad('${pg.file}')"
                     onerror="onImgError('${u.id}', ${pg.p}, '${pg.file}')" />`}
         </div>
+        ${buildGateHtml(u, pg)}
       </article>
     `;
   }).join("");
+
+  const lockBanner = (isGated && viewMode === "all" && shownPages.length < 8)
+    ? `<div class="lock-notice">🔒 尚有 ${8 - shownPages.length} 頁鎖定中！完成最後顯示頁的「過關快檢」即可立即解鎖下一頁（或由老師切換「👩‍🏫 教師自由翻頁」全覽）</div>`
+    : "";
 
   document.getElementById("unitStage").innerHTML = `
     <div class="unit-header-card">
@@ -458,20 +1013,22 @@ function renderUnit() {
         <div class="meta-tags">
           <span class="tag">108 課綱：${esc(u.nodes)}</span>
           <span class="tag tag-gold">概念類別：${esc(u.category)}</span>
-          <span class="tag">四角色平等逐步探究</span>
+          ${edition === "8p" ? `<span class="tag tag-green">闖關進度：${clearedCount} / 8 頁</span>` : ""}
         </div>
       </div>
       <div class="view-controls">
-        <button class="ctrl-btn ${viewMode === "all" ? "active" : ""}" onclick="setViewMode('all')">📚 全展開覽（一次讀完）</button>
-        <button class="ctrl-btn ${viewMode === "flip" ? "active" : ""}" onclick="setViewMode('flip')">📖 單頁大圖翻頁模式</button>
+        <button class="ctrl-btn ${viewMode === "flip" ? "active" : ""}" onclick="setViewMode('flip')">📖 單頁闖關翻頁</button>
+        <button class="ctrl-btn ${viewMode === "all" ? "active" : ""}" onclick="setViewMode('all')">📚 ${isGated ? "已解鎖頁一覽" : "全 8 頁展開覽"}</button>
       </div>
     </div>
     ${stepperHtml}
     ${pagerHtml}
     <div class="comic-grid ${viewMode === "flip" ? "single" : ""}">${cardsHtml}</div>
+    ${lockBanner}
     ${pagerHtml}
+    ${buildCertHtml(u)}
     <section class="script-card">
-      <h3>核心觀念歸納與素養自評（${esc(u.title)}）</h3>
+      <h3>核心觀念歸納與進階思考（${esc(u.title)}）</h3>
       <ul class="summary-list">${u.summary.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
       <div class="quiz-box">
         <div class="quiz-q">💡 ${esc(u.quizQ)}</div>
@@ -516,7 +1073,7 @@ function setEdition(ed) {
 
 function selectUnit(id) {
   currentUnitId = id;
-  currentPageIdx = 0;
+  currentPageIdx = (roleMode === "student" && edition === "8p") ? getHighestUnlockedIdx(id) : 0;
   renderNav();
   renderUnit();
 }
@@ -527,9 +1084,17 @@ function setViewMode(m) {
 }
 
 function jumpToPage(idx) {
+  if (!isPageAccessible(currentUnitId, idx)) {
+    const frontier = getHighestUnlockedIdx(currentUnitId) + 1;
+    showToast(`🔒 請先完成第 ${frontier} 頁的 1 題迷思快檢，即可解鎖後續頁面！`);
+    const gEl = document.getElementById(`gate-${currentUnitId}-${frontier}`);
+    if (gEl) gEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
   currentPageIdx = idx;
   if (viewMode === "flip") {
     renderUnit();
+    window.scrollTo({ top: 300, behavior: "smooth" });
   } else {
     const el = document.getElementById(`page-${currentUnitId}-${idx + 1}`);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -539,10 +1104,111 @@ function jumpToPage(idx) {
 function stepPage(delta) {
   const u = UNITS_8P.find(x => x.id === currentUnitId);
   if (!u) return;
+  const target = currentPageIdx + delta;
+  if (delta > 0 && !isPageAccessible(currentUnitId, target)) {
+    showToast(`🔒 請先完成第 ${currentPageIdx + 1} 頁下方的 1 題過關快檢喔！`);
+    const gEl = document.getElementById(`gate-${currentUnitId}-${currentPageIdx + 1}`);
+    if (gEl) gEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
   const maxIdx = getPagesForUnit(u).length - 1;
-  currentPageIdx = Math.max(0, Math.min(maxIdx, currentPageIdx + delta));
+  currentPageIdx = Math.max(0, Math.min(maxIdx, target));
   renderUnit();
-  window.scrollTo({ top: 320, behavior: "smooth" });
+  window.scrollTo({ top: 300, behavior: "smooth" });
+}
+
+/* ---------- Teacher Admin Modal & QR Code ---------- */
+function openAdminModal() {
+  document.getElementById("gasUrlInput").value = getGasUrl();
+  renderAdminQrs();
+  document.getElementById("adminModal").classList.add("open");
+}
+function closeAdminModal() {
+  document.getElementById("adminModal").classList.remove("open");
+}
+function renderAdminQrs() {
+  const api = getGasUrl();
+  const base = "https://otterlin.github.io/bio7-inquiry-comics/";
+  const stuUrl = `${base}?unit=${encodeURIComponent(currentUnitId)}${api ? "&api=" + encodeURIComponent(api) : ""}`;
+  const tchUrl = `${base}?unit=${encodeURIComponent(currentUnitId)}#teacher`;
+  const mkQr = u => "https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=" + encodeURIComponent(u);
+  document.getElementById("adminQrGrid").innerHTML = `
+    <div class="qr-panel">
+      <strong>🔒 學生闖關鎖頁 QR（目前單元 ${esc(currentUnitId)}）</strong>
+      <div style="margin:8px 0;"><img src="${mkQr(stuUrl)}" alt="學生闖關 QR" /></div>
+      <div class="qr-url">${esc(stuUrl)}</div>
+      <button class="ctrl-btn" onclick="copyText('${esc(stuUrl)}')">📋 複製學生連結</button>
+    </div>
+    <div class="qr-panel">
+      <strong>👩‍🏫 觀課／教師自由翻頁 QR（免卡關全覽）</strong>
+      <div style="margin:8px 0;"><img src="${mkQr(tchUrl)}" alt="教師自由翻頁 QR" /></div>
+      <div class="qr-url">${esc(tchUrl)}</div>
+      <button class="ctrl-btn" onclick="copyText('${esc(tchUrl)}')">📋 複製觀課連結</button>
+    </div>
+  `;
+}
+function copyText(txt) {
+  navigator.clipboard.writeText(txt).then(() => showToast("📋 已複製連結！")).catch(() => alert(txt));
+}
+function saveGasUrl() {
+  const v = document.getElementById("gasUrlInput").value.trim();
+  const msg = document.getElementById("gasModalMsg");
+  if (!v.startsWith("https://script.google.com/")) {
+    msg.style.color = "#b91c1c";
+    msg.textContent = "⚠️ 請輸入有效的 https://script.google.com/macros/s/.../exec 網址";
+    return;
+  }
+  try { localStorage.setItem(KEY_GAS, v); } catch (e) {}
+  msg.style.color = "#15803d";
+  msg.textContent = "✅ 已儲存並自動帶入學生闖關 QR Code！";
+  updateGasBadge();
+  renderAdminQrs();
+}
+function clearGasUrl() {
+  try { localStorage.removeItem(KEY_GAS); } catch (e) {}
+  document.getElementById("gasUrlInput").value = "";
+  document.getElementById("gasModalMsg").textContent = "已清除綁定，切回本機單機模式。";
+  updateGasBadge();
+  renderAdminQrs();
+}
+async function testGasUrl() {
+  const v = document.getElementById("gasUrlInput").value.trim();
+  const msg = document.getElementById("gasModalMsg");
+  const box = document.getElementById("topMisconceptionsBox");
+  if (!v) { msg.textContent = "請先貼上 GAS 網址"; return; }
+  msg.style.color = "#0369a1"; msg.textContent = "🔍 連線測試並讀取全班迷思排行中…";
+  try {
+    const r = await fetch(v + "?action=summary");
+    const d = await r.json();
+    if (d && d.ok) {
+      msg.style.color = "#15803d";
+      msg.textContent = `✅ 連線成功！累計已收集 ${d.totalRecords || 0} 份單元通關紀錄。`;
+      if (d.topMisconceptions && d.topMisconceptions.length) {
+        box.innerHTML = `<div style="background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:10px;">
+          <strong>🔥 全班最常首答錯誤迷思 Top ${d.topMisconceptions.length}：</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            ${d.topMisconceptions.map(m => `<li><b>${esc(m.unitId)} ${esc(m.page)}</b>｜${esc(m.tag)}：首答錯 ${m.wrong} 人（答對率 ${m.rate}%）</li>`).join("")}
+          </ul>
+        </div>`;
+      } else {
+        box.innerHTML = "";
+      }
+    } else {
+      msg.style.color = "#b45309"; msg.textContent = "⚠️ 收到非預期回應：" + JSON.stringify(d);
+    }
+  } catch (e) {
+    msg.style.color = "#b91c1c"; msg.textContent = "❌ 無法連線（請確認部署權限為「所有人 Anyone」）：" + e.message;
+  }
+}
+function resetCurrentUnitProgress() {
+  if (!confirm(`確定要重置「${currentUnitId}」的闖關紀錄重新挑戰嗎？`)) return;
+  delete gateState[currentUnitId];
+  saveGateState();
+  currentPageIdx = 0;
+  renderNav();
+  renderUnit();
+  closeAdminModal();
+  showToast(`↺ 已重置單元 ${currentUnitId} 闖關進度`);
 }
 
 function openLightbox(src) {
@@ -552,7 +1218,9 @@ function openLightbox(src) {
 function closeLightbox() {
   document.getElementById("lightbox").classList.remove("open");
 }
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeLightbox(); closeAdminModal(); }
+});
 
 function probeCurrentEdition() {
   UNITS_8P.forEach(u => getPagesForUnit(u).forEach(pg => {
@@ -565,6 +1233,10 @@ function probeCurrentEdition() {
 }
 
 (function init() {
+  loadProfile();
+  getGasUrl();
+  updateGasBadge();
+
   const sp = new URLSearchParams(window.location.search);
   const qUnit = sp.get("unit");
   if (qUnit && UNITS_8P.some(u => u.id === qUnit)) currentUnitId = qUnit;
@@ -573,6 +1245,15 @@ function probeCurrentEdition() {
     document.getElementById("edBtn8p").classList.remove("active");
     document.getElementById("edBtn2p").classList.add("active");
   }
+  if (location.hash === "#teacher" || sp.get("mode") === "teacher") {
+    roleMode = "teacher";
+    viewMode = "all";
+  } else {
+    roleMode = "student";
+    viewMode = "flip";
+    currentPageIdx = getHighestUnlockedIdx(currentUnitId);
+  }
+  syncModeUI();
   probeCurrentEdition();
   renderNav();
   renderUnit();
