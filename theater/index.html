@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3a0711">
+<title>聽說，有一顆星球……｜第 1 段互動探究試片室（皮倫特星球）</title>
+<meta name="description" content="依照《聽說，有一顆星球……》故事線試作第一段互動探究式對話動畫劇場：皮倫特星上的古書與四種寶石的傳說。">
+<style>
+* { box-sizing: border-box; margin: 0; }
+html { background: #1c0b12; }
+:root {
+  --nav-h: 44px;
+  --v: 66px;
+  --w: min(86vw, calc((100svh - 240px) * 16 / 9), 1220px);
+  --h: calc(var(--w) * 9 / 16);
+  --maple: #c96009;
+  --lian: #c85a7c;
+  --guo: #557a1c;
+  --man: #675c8c;
+}
+body {
+  min-height: 100svh;
+  background: radial-gradient(ellipse 70% 60% at 50% 42%, #4a2230, #1c0b12 75%);
+  color: #fff;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Unified Cross-Island Return Nav */
+#island-return-nav {
+  position: relative; z-index: 20;
+  background: rgba(18, 6, 12, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(246, 198, 103, 0.28);
+  padding: 6px 14px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  font-size: 13px;
+}
+#island-return-nav a, #island-return-nav button.nav-pill {
+  color: #f3dfd2; text-decoration: none; padding: 4px 11px; border-radius: 999px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+  font-weight: 700; font-size: 12.5px; cursor: pointer; font-family: inherit;
+  transition: 0.15s; min-height: auto;
+}
+#island-return-nav a:hover, #island-return-nav button.nav-pill:hover { background: rgba(246, 198, 103, 0.24); color: #fff; }
+#island-return-nav a.active { background: linear-gradient(135deg,#f59e0b,#d97706); color: #240c10; border-color: transparent; }
+#island-return-nav .nav-right { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Crimson Theater Curtains (Parting on load!) */
+.curtain {
+  --k: clamp(64px, 10vw, 168px);
+  position: fixed; top: var(--nav-h); bottom: 0;
+  width: calc((100vw - var(--w)) / 2 - 10px);
+  z-index: 3; pointer-events: none;
+  background:
+    linear-gradient(#0009, #0000 24%, #0000 66%, #0008),
+    linear-gradient(90deg,
+      #22040a 0%, #3a0711 4%, #6a0f1d 12%, #92192b 18%, #74121f 23%, #4a0a15 30%, #2c050d 36%, #22040a 39%,
+      #3a0711 42%, #6a0f1d 47%, #7f1525 51%, #74121f 55%, #4a0a15 60%, #2c050d 63%, #22040a 65%,
+      #3a0711 69%, #6a0f1d 76%, #8b1829 82%, #74121f 86%, #4a0a15 93%, #2c050d 98%, #22040a 100%) 0 0 / var(--k) 100%;
+  box-shadow: 0 0 34px #000a;
+  transition: filter 1.6s;
+}
+.curtain.l { left: 0; background-position: 0 0, 100% 0; animation: partCurtain 2.1s 0.25s cubic-bezier(.6, 0, .25, 1) backwards; }
+.curtain.r { right: 0; background-position: 0 0, 0 0; animation: partCurtain 2.1s 0.25s cubic-bezier(.6, 0, .25, 1) backwards; }
+@keyframes partCurtain { from { width: 50.5vw; } }
+
+/* Top Scalloped Gold Valance */
+.valance {
+  position: fixed; top: var(--nav-h); left: 0; right: 0; height: var(--v); z-index: 4; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22150%22%20height%3D%2286%22%20viewBox%3D%220%200%20150%2086%22%3E%3Cpath%20d%3D%22M0%200H150V44Q75%20112%200%2044Z%22%20fill%3D%22%235e0d1a%22/%3E%3Cpath%20d%3D%22M0%200H150V34Q75%2098%200%2034Z%22%20fill%3D%22%23741220%22/%3E%3Cpath%20d%3D%22M0%200H18Q14%2026%200%2034ZM150%200H132Q136%2026%20150%2034Z%22%20fill%3D%22%233f0711%22/%3E%3Cpath%20d%3D%22M52%200Q50%2040%2075%2066Q100%2040%2098%200Z%22%20fill%3D%22%238a1a2b%22/%3E%3Cpath%20d%3D%22M0%2044Q75%20112%20150%2044%22%20fill%3D%22none%22%20stroke%3D%22%23d9a441%22%20stroke-width%3D%225%22/%3E%3C/svg%3E") 50% 0 / 150px 100% repeat-x;
+  filter: drop-shadow(0 6px 10px #0007);
+  transition: filter 1.6s;
+}
+
+/* Theater Seats */
+.seats {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 62px; z-index: 5; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22110%22%20viewBox%3D%220%200%20104%20110%22%3E%3Cpath%20d%3D%22M10%20110V34Q10%208%2036%208H68Q94%208%2094%2034V110Z%22%20fill%3D%22%235a111e%22/%3E%3Cpath%20d%3D%22M20%20110V38Q20%2018%2038%2018H66Q84%2018%2084%2038V110Z%22%20fill%3D%22%236b1826%22/%3E%3Crect%20x%3D%22-7%22%20y%3D%2252%22%20width%3D%2214%22%20height%3D%2258%22%20rx%3D%226%22%20fill%3D%22%23230a10%22/%3E%3Crect%20x%3D%2297%22%20y%3D%2252%22%20width%3D%2214%22%20height%3D%2258%22%20rx%3D%226%22%20fill%3D%22%23230a10%22/%3E%3C/svg%3E") 50% 18px / 96px 100px repeat-x,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22110%22%20viewBox%3D%220%200%20104%20110%22%3E%3Cpath%20d%3D%22M10%20110V34Q10%208%2036%208H68Q94%208%2094%2034V110Z%22%20fill%3D%22%23390a14%22/%3E%3C/svg%3E") calc(50% + 48px) 0 / 96px 100px repeat-x;
+  transition: filter 1.6s;
+}
+
+/* Dim theater lights when show is playing */
+body::before {
+  content: ""; position: fixed; inset: 0; background: #0b0306; opacity: 0;
+  transition: opacity 1.6s; pointer-events: none; z-index: 1;
+}
+body.on::before { opacity: 0.56; }
+body.on .curtain, body.on .seats { filter: brightness(0.42); }
+body.on .valance { filter: brightness(0.42) drop-shadow(0 6px 10px #0007); }
+
+main {
+  position: relative; z-index: 6; flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: calc(var(--v) + 10px) 12px 76px;
+}
+
+/* Theater Screen Frame */
+#screen {
+  position: relative;
+  width: var(--w); height: var(--h);
+  max-width: 100%;
+  background: #1d1528;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 8px #120609, 0 0 85px 10px #b9a2e04d;
+  user-select: none; -webkit-user-select: none;
+}
+#screen.full {
+  position: fixed; inset: 0; width: 100vw; height: 100svh;
+  border-radius: 0; box-shadow: none; z-index: 999;
+}
+#stageCanvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+
+/* Top HUD inside Screen */
+.hud-top {
+  position: absolute; top: 10px; left: 12px; right: 12px; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none;
+}
+.phase-badge {
+  pointer-events: auto;
+  background: rgba(29, 21, 40, 0.82);
+  border: 1.5px solid rgba(246, 198, 103, 0.55);
+  color: #fde68a; border-radius: 999px; padding: 5px 13px;
+  font-size: clamp(11px, 1.1vw, 14px); font-weight: 800;
+  backdrop-filter: blur(4px);
+}
+.hud-btns { display: flex; gap: 6px; pointer-events: auto; }
+.hud-btn {
+  font: inherit; font-size: clamp(11.5px, 1.05vw, 13.5px); font-weight: 700;
+  color: #fff; background: rgba(45, 34, 62, 0.86);
+  border: 1px solid rgba(255,255,255,0.22); border-radius: 999px;
+  padding: 5px 12px; cursor: pointer; transition: 0.15s;
+}
+.hud-btn:hover, .hud-btn.active { background: #f6c667; color: #3a1620; border-color: #f6c667; }
+
+/* Speech Bubble (Anchored dynamically over speaker!) */
+#bub {
+  --c: #595959;
+  position: absolute; left: 50%; top: 18%;
+  transform: translate(-50%, 0);
+  max-width: min(76%, 720px);
+  padding: 0.48em 1em 0.56em;
+  border-radius: 1em;
+  background: var(--c);
+  color: #fff; font-weight: 800;
+  font-size: clamp(15px, 2.05vw, 27px);
+  line-height: 1.45;
+  text-wrap: balance;
+  opacity: 0; transition: opacity 0.18s, left 0.35s, top 0.35s;
+  pointer-events: none; z-index: 8;
+  outline: 3px dashed rgba(255,255,255,0.42); outline-offset: -7px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.42);
+}
+#bub.on { opacity: 1; }
+#bub .spk-tag {
+  display: inline-block; font-size: 0.62em; font-weight: 900;
+  background: rgba(0,0,0,0.28); padding: 1px 8px; border-radius: 999px;
+  margin-right: 6px; vertical-align: 2px; letter-spacing: 0.5px;
+}
+#bub i.tail {
+  position: absolute; bottom: -0.42em; left: 50%;
+  width: 0.9em; height: 0.9em; background: var(--c);
+  transform: translateX(-50%) rotate(45deg); border-radius: 0.14em; z-index: -1;
+}
+#bub.wt::after {
+  content: " ▼"; font-size: 0.65em; opacity: 0.9; animation: blink 1s infinite;
+}
+@keyframes blink { 50% { opacity: 0.2; } }
+
+/* Inquiry Question Banner & Interactive Option Buttons */
+#askBox {
+  position: absolute; left: 50%; top: 11%; transform: translate(-50%, -14px);
+  width: min(92%, 900px); text-align: center;
+  opacity: 0; pointer-events: none; transition: 0.35s; z-index: 12;
+}
+#askBox.on { opacity: 1; transform: translate(-50%, 0); }
+#askBox .ask-inner {
+  display: inline-block;
+  background: #f7efe2; color: #3d2c59;
+  border-radius: 16px; padding: 12px 22px;
+  outline: 3px dashed #8a78ac; outline-offset: -7px;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.5);
+}
+#askBox .ask-kicker {
+  font-size: clamp(11px, 1.05vw, 14px); font-weight: 900; color: #b45309;
+  margin-bottom: 4px; letter-spacing: 0.5px;
+}
+#askBox .ask-q {
+  font-size: clamp(15px, 2vw, 25px); font-weight: 900; line-height: 1.4;
+}
+
+#optsBox {
+  position: absolute; left: 0; right: 0; bottom: 5.5%;
+  display: flex; flex-direction: column; align-items: center; gap: 9px;
+  padding: 0 16px; z-index: 13; pointer-events: none;
+}
+#optsBox.on { pointer-events: auto; }
+.opt-btn {
+  width: min(92%, 780px);
+  text-align: left; font: inherit; font-weight: 800;
+  font-size: clamp(13.5px, 1.55vw, 19px);
+  color: #3a2320; background: #f6c667;
+  border: 2px solid #fff3cf; border-radius: 999px;
+  padding: 10px 22px; cursor: pointer;
+  box-shadow: 0 5px 0 #b9813a, 0 10px 24px rgba(0,0,0,0.45);
+  transition: transform 0.14s, background 0.14s;
+}
+.opt-btn:hover:not(:disabled) { background: #fff7dc; transform: translateY(-2px); }
+.opt-btn.correct { background: #22c55e; color: #fff; border-color: #bbf7d0; box-shadow: 0 5px 0 #15803d; }
+.opt-btn.wrong { background: #e11d48; color: #fff; border-color: #fecdd3; box-shadow: 0 5px 0 #9f1239; opacity: 0.85; }
+.opt-btn:disabled { cursor: default; }
+
+/* Next / Click-to-Advance Floating Pill */
+#nxBtn {
+  position: absolute; right: 14px; bottom: 12px; z-index: 11;
+  font: inherit; font-size: clamp(12px, 1.1vw, 14px); font-weight: 800;
+  background: rgba(29, 21, 40, 0.82); color: #f3dfd2;
+  border: 1.5px solid rgba(255,255,255,0.28); border-radius: 999px;
+  padding: 6px 14px; cursor: pointer; display: none;
+}
+#nxBtn.show { display: inline-flex; align-items: center; gap: 5px; }
+#nxBtn.ready { background: #f6c667; color: #3a1620; border-color: #fff3cf; }
+
+/* Intro & Ending Overlay Cards */
+.overlay-card {
+  position: absolute; inset: 0; z-index: 15;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px; gap: 16px;
+  background: rgba(28, 16, 40, 0.56);
+  transition: opacity 0.65s, visibility 0s;
+}
+.overlay-card.hide { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.65s, visibility 0s 0.65s; }
+.parchment {
+  background: rgba(247, 239, 226, 0.96); color: #4b3a69;
+  padding: clamp(18px, 3.2vw, 38px) clamp(22px, 4.8vw, 64px);
+  border-radius: 16px; outline: 4px dashed #8a78ac; outline-offset: -11px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.55); max-width: min(92%, 740px);
+}
+.parchment .kicker { font-size: clamp(12px, 1.2vw, 15px); font-weight: 800; color: #b45309; margin-bottom: 6px; }
+.parchment h1 { font-size: clamp(24px, 4.4vw, 56px); font-weight: 900; line-height: 1.2; color: #3b2656; }
+.parchment p { font-size: clamp(13px, 1.35vw, 17px); color: #5b4b75; margin-top: 8px; line-height: 1.6; }
+
+.go-btn {
+  font: inherit; font-weight: 900; font-size: clamp(16px, 1.8vw, 24px);
+  color: #3a2320; background: #f6c667; border: 0; border-radius: 999px;
+  padding: 0.55em 1.7em; cursor: pointer;
+  box-shadow: 0 5px 0 #b9813a, 0 10px 24px rgba(0,0,0,0.45);
+  transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+}
+.go-btn:hover { background: #fff5d6; transform: translateY(-2px); }
+.go-btn.alt { background: #f7efe2; color: #3b2656; box-shadow: 0 5px 0 #9f90b8; }
+
+.score-summary {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px;
+}
+.score-pill {
+  background: #ede4f7; color: #3b2656; border: 1.5px solid #c3b2dc;
+  border-radius: 10px; padding: 6px 12px; font-size: clamp(12px, 1.15vw, 14.5px); font-weight: 800;
+}
+
+/* Controls bar underneath theater screen */
+.theater-bar {
+  margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px;
+  max-width: var(--w); padding: 0 8px; text-align: center;
+}
+.theater-bar p { font-size: 14px; color: #f3dfd2; }
+.tbtn {
+  font: inherit; font-weight: 800; font-size: 14px; padding: 7px 16px;
+  border: 0; border-radius: 999px; background: #f6c667; color: #3a1620;
+  cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+}
+.tbtn:hover { background: #ffe09e; }
+.tbtn.dark { background: rgba(255,255,255,0.12); color: #f3dfd2; border: 1px solid rgba(255,255,255,0.22); }
+.tbtn.dark:hover { background: rgba(255,255,255,0.22); color: #fff; }
+
+/* Progress Dots inside Screen Bottom */
+.prog-strip {
+  position: absolute; left: 14px; bottom: 14px; z-index: 9;
+  display: flex; gap: 5px; align-items: center; pointer-events: none;
+}
+.pdot {
+  width: 9px; height: 9px; border-radius: 999px;
+  background: rgba(255,255,255,0.25); transition: 0.25s;
+}
+.pdot.done { background: #34d399; }
+.pdot.now { width: 22px; background: #f6c667; }
+
+/* Storyline Roadmap Modal */
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(12, 4, 16, 0.82); backdrop-filter: blur(5px);
+  display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px;
+}
+.modal-bg.open { display: flex; }
+.modal-box {
+  background: #1d1429; border: 2px solid rgba(246, 198, 103, 0.55); border-radius: 18px;
+  max-width: 780px; width: 100%; max-height: 86svh; overflow-y: auto; padding: 20px 22px;
+  color: #f3e8ff; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.modal-head h2 { font-size: 19px; color: #fde68a; }
+.arc-list { display: flex; flex-direction: column; gap: 9px; }
+.arc-item {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap;
+}
+.arc-item.live { background: rgba(246, 198, 103, 0.14); border-color: #f6c667; }
+.arc-item h3 { font-size: 15px; color: #fff; margin-bottom: 3px; }
+.arc-item p { font-size: 13px; color: #d8c8eb; line-height: 1.5; }
+.arc-tag { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.arc-tag.live { background: #22c55e; color: #052e16; }
+.arc-tag.next { background: rgba(255,255,255,0.14); color: #cbd5e1; }
+
+footer.theater-foot {
+  position: relative; z-index: 6; text-align: center;
+  padding: 6px 14px 72px; font-size: 12px; color: #c9b2bd;
+}
+footer.theater-foot a { color: #f6c667; }
+
+@media (max-width: 760px) {
+  :root { --v: 44px; --w: 96vw; --h: min(calc(96vw * 9 / 16), 54svh); }
+  .curtain { display: none; }
+  .seats { height: 42px; }
+  #bub { font-size: 14px; max-width: 92%; }
+}
+</style>
+</head>
+<body>
+
+<nav id="island-return-nav">
+  <a href="https://otterlin.github.io/bio7-srl-hub/">⬅️ 回到生物總入口</a>
+  <a href="../">📖 皮倫特 8 頁探究彩漫館</a>
+  <a href="https://otterlin.github.io/bio7-srl-hub/history/">📜 科學史 50 經典</a>
+  <a class="active" href="./">🎬 互動探究試片室（第 1 段）</a>
+  <div class="nav-right">
+    <button type="button" class="nav-pill" onclick="openArcModal()">🗺️ 全 7 段故事線總覽</button>
+    <a href="./第一段_皮倫特星古書與四寶石傳說_探究式對話腳本.md" download>📄 下載第 1 段腳本</a>
+  </div>
+</nav>
+
+<div class="curtain l"></div>
+<div class="curtain r"></div>
+<div class="valance"></div>
+
+<main>
+  <div id="screen" role="region" aria-label="互動探究動畫劇場：聽說，有一顆星球……第一段">
+    <canvas id="stageCanvas"></canvas>
+
+    <!-- HUD -->
+    <div class="hud-top">
+      <div class="phase-badge" id="phaseBadge">🎬 第 1 段｜皮倫特星：一本沒有畫清楚的古書</div>
+      <div class="hud-btns">
+        <button type="button" class="hud-btn" id="paceBtn">換句：自己按</button>
+        <button type="button" class="hud-btn" id="sndBtn">🔊 聲音：開</button>
+        <button type="button" class="hud-btn" id="exitFsBtn" style="display:none;">✕ 離開全螢幕</button>
+      </div>
+    </div>
+
+    <!-- Dynamic Speech Bubble -->
+    <div id="bub" aria-live="polite">
+      <span class="spk-tag" id="bubSpk">楓公爵</span><span id="bubTxt"></span>
+      <i class="tail" id="bubTail"></i>
+    </div>
+
+    <!-- Interactive Inquiry Question & Options -->
+    <div id="askBox" role="status">
+      <div class="ask-inner">
+        <div class="ask-kicker" id="askKicker">🔍 科學探究任務</div>
+        <div class="ask-q" id="askQ"></div>
+      </div>
+    </div>
+    <div id="optsBox"></div>
+
+    <!-- Bottom Progress & Next Button -->
+    <div class="prog-strip" id="progStrip"></div>
+    <button type="button" id="nxBtn">下一句 ▶</button>
+
+    <!-- Intro Curtain Card -->
+    <div class="overlay-card" id="introCard">
+      <div class="parchment">
+        <div class="kicker">皮倫特星球・探究式對話試片室｜第一段試作版</div>
+        <h1>聽說，有一顆星球……</h1>
+        <p>
+          <strong>第 1 段｜皮倫特星：一本沒有畫清楚的古書</strong><br>
+          融合原著故事線 × 志銘＆永祥 V3 角色性格 × 108 課綱七上 1-1 科學方法與生命現象<br>
+          （含 Web Audio 原創配樂、四角色語音合成與 <strong>3 道即時互動探究提問</strong>，約 2.5 分鐘）
+        </p>
+      </div>
+      <button type="button" class="go-btn" id="startBtn">▶ 拉開布幕・開始第一段</button>
+    </div>
+
+    <!-- Ending Certificate Card -->
+    <div class="overlay-card hide" id="endCard">
+      <div class="parchment">
+        <div class="kicker">✨ 第一段探究任務通關！飛船已朝藍色星球「地球」啟航</div>
+        <h1 style="font-size:clamp(22px,3.4vw,42px);">下一站：第一次到地球</h1>
+        <p id="endSummary">
+          我們學會了不盲信「聽說」、用「代謝・生長・感應・繁殖」四大生命現象判別生物，並帶著照相機與筆記本如實紀錄觀察！
+        </p>
+        <div class="score-summary" id="scoreSummary"></div>
+        <p style="font-size:13.5px; color:#7c2d12; font-weight:800; margin-top:10px;">
+          🔜 敬請期待第 2 段《第一次到地球：圓圓的、綠綠的》——蔓蔓撿到的「寶石」竟然被果果一口吃下去了？！
+        </p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+        <button type="button" class="go-btn" id="againBtn">🔄 再看一次第一段</button>
+        <button type="button" class="go-btn alt" onclick="openArcModal()">🗺️ 查看完整 7 段故事線</button>
+        <a class="go-btn alt" href="../">📖 前往 64 頁探究彩漫館</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theater Controls Bar -->
+  <div class="theater-bar">
+    <p>🎧 請打開聲音體驗四角色原創語音與星空配樂｜點擊銀幕或按空白鍵可前進下一句</p>
+    <button type="button" class="tbtn" id="fsBtn">📺 全螢幕戲院</button>
+    <button type="button" class="tbtn dark" onclick="openArcModal()">🗺️ 全 7 段故事線規劃</button>
+    <button type="button" class="tbtn dark" id="replayBarBtn">🔄 重新播放</button>
+  </div>
+</main>
+
+<footer class="theater-foot">
+  作者：臺中市大雅國中林永祥老師｜信箱：<a href="mailto:9502@tyjh.tc.edu.tw">9502@tyjh.tc.edu.tw</a>｜參考故事線：<a href="https://ang7946.github.io/demo/" target="_blank" rel="noopener">聽說，有一顆星球……</a> × 皮倫特星球 V3 官方角色設定
+</footer>
+
+<div class="seats"></div>
+
+<!-- 7-Segment Storyline Roadmap Modal -->
+<div class="modal-bg" id="arcModal" onclick="if(event.target===this) closeArcModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>🗺️ 《聽說，有一顆星球……》全 7 段探究式對話故事線藍圖</h2>
+      <button type="button" class="hud-btn" onclick="closeArcModal()">✕ 關閉</button>
+    </div>
+    <div class="arc-list">
+      <div class="arc-item live">
+        <div>
+          <h3>第 1 段｜皮倫特星：一本沒有畫清楚的古書（✨ 本試片室試作版）</h3>
+          <p>翻開石台古書與四種寶石（長明石・無影石・流轉石・沉眠石）傳說 → 破除「聽說」迷思、建立四大生命現象判準與科學觀察紀錄，四人登船啟航！</p>
+        </div>
+        <span class="arc-tag live">✅ 已實作互動劇場</span>
+      </div>
+      <div class="arc-item">
+        <div>
+          <h3>第 2 段｜第一次到地球：圓圓的、綠綠的</h3>
+          <p>降落地球草地遇見野生豌豆，蔓蔓誤以為找到寶石、果果試吃直呼好吃！探究「觀察 vs 推論」與食物中的養分。</p>
+        </div>
+        <span class="arc-tag next">⏳ 規劃中</span>
+      </div>
+      <div class="arc-item">
+        <div>
+          <h3>第 3 段｜豌豆快吃完了：補貨，順便找寶石</h3>
+          <p>往返海邊、雪地、雨中小路與飛船廚房，行李越帶越多決定定居地球！銜接擴散滲透與多元生態環境觀察。</p>
+        </div>
+        <span class="arc-tag next">⏳ 規劃中</span>
+      </div>
+      <div class="arc-item">
+        <div>
+          <h3>第 4 段｜住下來：自己種</h3>
+          <p>運來葉子房子定居地球、種下三排豌豆田，日升月落觀察發芽、開花、結莢！銜接光合作用、植物生殖與孟德爾遺傳。</p>
+        </div>
+        <span class="arc-tag next">⏳ 規劃中</span>
+      </div>
+      <div class="arc-item">
+        <div>
+          <h3>第 5 段｜膠卷：後來發生的好多故事</h3>
+          <p>蓮的 56 格底片膠卷展開，串聯全冊國中生物探究故事（顯微鏡、細胞、消化、運輸、協調、恆定、遺傳與生態）。</p>
+        </div>
+        <span class="arc-tag next">⏳ 規劃中</span>
+      </div>
+      <div class="arc-item">
+        <div>
+          <h3>第 6 段｜傍晚：還是沒有找到</h3>
+          <p>傍晚留種與整理照片，蓮嘆氣拍了那麼多張仍沒拍到寶石；引導反思「科學發現常藏在習以為常的生命現象中」。</p>
+        </div>
+        <span class="arc-tag next">⏳ 規劃中</span>
+      </div>
+      <div class="arc-item">
+        <div>
+          <h3>第 7 段｜沒有人看見的時候（彩蛋大結局）</h3>
+          <p>深夜無人時，古書與正在攀爬開花的豌豆藤蔓發光共鳴——原來四種寶石正是地球生命的四大奧秘！「寶石還沒有找到。——真的嗎？」</p>
+        </div>
+        <span class="arc-tag next">⏳ 規劃中</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const cv = $('stageCanvas');
+  const g = cv.getContext('2d');
+  const W = 1280, H = 720; // Virtual 16:9 stage coordinates
+  const GY = 612;          // Ground baseline
+
+  // ── Character Metadata & Sprites ──
+  const CHAR_META = {
+    maple: { name: '楓公爵', color: '#c96009', pitch: 196, speed: 95,  src: './sprites/maple.png', flip: false },
+    guo:   { name: '果果',   color: '#557a1c', pitch: 311, speed: 82,  src: './sprites/guo.png',   flip: false },
+    man:   { name: '蔓蔓',   color: '#675c8c', pitch: 392, speed: 74,  src: './sprites/man.png',   flip: false },
+    lian:  { name: '蓮',     color: '#c85a7c', pitch: 293, speed: 78,  src: './sprites/lian.png',  flip: false }
+  };
+  const SPRITES = {};
+  Object.keys(CHAR_META).forEach((k) => {
+    const img = new Image();
+    img.src = CHAR_META[k].src;
+    SPRITES[k] = img;
+  });
+
+  // ── World & Actor State ──
+  const S = {
+    scene: 'pit', // 'pit' | 'space'
+    bookOpen: 0,
+    gemsAlpha: 0,
+    gemNames: [0, 0, 0, 0],
+    gemClues: 0, // 0..1 highlight biological clues under gems
+    earthAlpha: 0,
+    lifeBoard: 0, // 0..1 floating 4-life-phenomena holo card
+    shipY: 0,
+    shipFire: 0,
+    spaceFly: 0,
+    fade: 0,
+    speaking: null,
+    badge: null, // { who, icon, alpha }
+    cameraOnLian: 0,
+    luggageOnLian: 0,
+    actors: {
+      guo:   { x: 190, tx: 190, y: 0, hop: 0, vis: 1, scale: 0.72 },
+      man:   { x: 355, tx: 355, y: 0, hop: 0, vis: 1, scale: 0.70 },
+      lian:  { x: 920, tx: 920, y: 0, hop: 0, vis: 1, scale: 0.72 },
+      maple: { x: 1090, tx: 1090, y: 0, hop: 0, vis: 1, scale: 0.76 }
+    }
+  };
+
+  function resetWorld() {
+    S.scene = 'pit';
+    S.bookOpen = 0; S.gemsAlpha = 0; S.gemNames = [0,0,0,0]; S.gemClues = 0;
+    S.earthAlpha = 0; S.lifeBoard = 0; S.shipY = 0; S.shipFire = 0;
+    S.spaceFly = 0; S.fade = 0; S.speaking = null; S.badge = null;
+    S.cameraOnLian = 0; S.luggageOnLian = 0;
+    S.actors.guo   = { x: 190, tx: 190, y: 0, hop: 0, vis: 1, scale: 0.72 };
+    S.actors.man   = { x: 355, tx: 355, y: 0, hop: 0, vis: 1, scale: 0.70 };
+    S.actors.lian  = { x: 920, tx: 920, y: 0, hop: 0, vis: 1, scale: 0.72 };
+    S.actors.maple = { x: 1090, tx: 1090, y: 0, hop: 0, vis: 1, scale: 0.76 };
+  }
+
+  // ── Simple Tween System ──
+  const tweens = [];
+  function tween(obj, target, ms, easeFn) {
+    const ease = easeFn || ((t) => t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2);
+    const start = {};
+    for (const k in target) start[k] = obj[k];
+    return new Promise((resolve) => {
+      tweens.push({ obj, start, target, ms: Math.max(16, ms), t0: performance.now(), ease, resolve });
+    });
+  }
+  function hopActor(who, height = 38) {
+    const a = S.actors[who];
+    if (!a) return;
+    tween(a, { hop: height }, 180, (t) => 1 - (1-t)*(1-t))
+      .then(() => tween(a, { hop: 0 }, 210, (t) => t*t));
+  }
+
+  // ── Web Audio Procedural Synthesizer (Zero External Audio Files!) ──
+  let ac = null, masterGain = null, bgGain = null, soundOn = true, bgTimer = null, bgStep = 0;
+  function initAudio() {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ac = new AC();
+      masterGain = ac.createGain();
+      masterGain.gain.value = soundOn ? 0.8 : 0;
+      masterGain.connect(ac.destination);
+      bgGain = ac.createGain();
+      bgGain.gain.value = 0.22;
+      bgGain.connect(masterGain);
+    }
+    if (ac && ac.state === 'suspended') ac.resume();
+  }
+  function playNote(freq, dur, vol, type, dest, delay = 0) {
+    if (!ac || !soundOn) return;
+    const t = ac.currentTime + delay;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain);
+    gain.connect(dest || masterGain);
+    osc.start(t);
+    osc.stop(t + dur + 0.03);
+  }
+  const SFX = {
+    page: () => {
+      if (!ac || !soundOn) return;
+      [523, 659, 784].forEach((f, i) => playNote(f, 0.35, 0.09, 'triangle', masterGain, i * 0.07));
+    },
+    chime: (i = 0) => {
+      const notes = [587.3, 659.3, 784.0, 880.0];
+      playNote(notes[i % 4], 0.9, 0.13, 'sine', masterGain, 0);
+      playNote(notes[i % 4] * 2, 0.5, 0.04, 'triangle', masterGain, 0.03);
+    },
+    pop: () => {
+      if (!ac || !soundOn) return;
+      const t = ac.currentTime;
+      const o = ac.createOscillator(), gn = ac.createGain();
+      o.frequency.setValueAtTime(320, t);
+      o.frequency.exponentialRampToValueAtTime(640, t + 0.09);
+      gn.gain.setValueAtTime(0.12, t);
+      gn.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+      o.connect(gn); gn.connect(masterGain); o.start(t); o.stop(t + 0.12);
+    },
+    ok: () => {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playNote(f, 0.45, 0.14, 'triangle', masterGain, i * 0.08));
+    },
+    hint: () => {
+      [392, 349.2].forEach((f, i) => playNote(f, 0.32, 0.11, 'sine', masterGain, i * 0.12));
+    },
+    shutter: () => {
+      playNote(1200, 0.05, 0.12, 'square', masterGain, 0);
+      playNote(820, 0.06, 0.09, 'triangle', masterGain, 0.06);
+    },
+    launch: () => {
+      if (!ac || !soundOn) return;
+      const t = ac.currentTime;
+      const o = ac.createOscillator(), gn = ac.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(95, t);
+      o.frequency.exponentialRampToValueAtTime(260, t + 1.5);
+      gn.gain.setValueAtTime(0.001, t);
+      gn.gain.linearRampToValueAtTime(0.11, t + 0.3);
+      gn.gain.exponentialRampToValueAtTime(0.001, t + 1.7);
+      o.connect(gn); gn.connect(masterGain); o.start(t); o.stop(t + 1.75);
+    },
+    voiceBlip: (who, idx) => {
+      const m = CHAR_META[who];
+      if (!m || !ac || !soundOn) return;
+      const scale = [1, 1.12, 1.25, 1.06, 0.94, 1.18];
+      const f = m.pitch * scale[idx % scale.length];
+      const type = who === 'maple' ? 'triangle' : who === 'lian' ? 'sine' : who === 'guo' ? 'triangle' : 'sine';
+      playNote(f, who === 'maple' ? 0.14 : 0.09, who === 'maple' ? 0.09 : 0.075, type, masterGain, 0);
+    }
+  };
+
+  function startAmbientBgm() {
+    stopAmbientBgm();
+    // Alien glass-chime four-note call (D5 - A5 - D6 - G5) + warm pad
+    const melody = [587.3, 0, 880.0, 0, 1174.7, 0, 784.0, 0, 659.3, 0, 880.0, 0, 784.0, 659.3, 587.3, 0];
+    const bass   = [146.8, 0, 0, 0, 196.0, 0, 0, 0, 164.8, 0, 0, 0, 146.8, 0, 0, 0];
+    bgStep = 0;
+    bgTimer = setInterval(() => {
+      if (!ac || !soundOn) return;
+      const duck = S.speaking ? 0.45 : 1.0;
+      const m = melody[bgStep % melody.length];
+      const b = bass[bgStep % bass.length];
+      if (m) playNote(m, 1.35, 0.09 * duck, 'sine', bgGain, 0);
+      if (b) playNote(b, 2.4, 0.12 * duck, 'triangle', bgGain, 0);
+      bgStep++;
+    }, 520);
+  }
+  function stopAmbientBgm() {
+    if (bgTimer) { clearInterval(bgTimer); bgTimer = null; }
+  }
+
+  // ── Procedural Canvas Drawing (Pierent Planet + Gems + Earth + Space) ──
+  const STARS = Array.from({ length: 95 }, (_, i) => ({
+    x: ((i * 197 + 43) % 1280),
+    y: ((i * 131 + 17) % 420),
+    r: 1.2 + (i % 3) * 0.9,
+    ph: i * 0.7
+  }));
+  const GEM_NAMES = ['長明石', '無影石', '流轉石', '沉眠石'];
+  const GEM_CLUES = ['持續能量・代謝？', '敏銳變化・感應？', '世代延續・繁殖？', '靜止蓄勢・生長？'];
+  const GEM_COLS  = ['#ffdf8a', '#dfeef2', '#8cc6ea', '#d6a67e'];
+  const GEM_POS   = [
+    { x: 430, y: 292 },
+    { x: 565, y: 236 },
+    { x: 715, y: 236 },
+    { x: 850, y: 292 }
+  ];
+
+  function drawGlow(x, y, r, col, alpha) {
+    const gr = g.createRadialGradient(x, y, 2, x, y, r);
+    gr.addColorStop(0, col);
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.save();
+    g.globalAlpha *= alpha;
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+
+  function drawLeafHouse(x, y, s, c1, c2, rot) {
+    g.save(); g.translate(x, y); g.scale(s, s); g.rotate(rot || 0);
+    g.fillStyle = c1;
+    g.beginPath();
+    g.moveTo(-64, 0);
+    g.bezierCurveTo(-110, -88, -52, -182, 8, -240);
+    g.bezierCurveTo(52, -176, 102, -88, 64, 0);
+    g.closePath(); g.fill();
+    g.fillStyle = c2;
+    g.beginPath();
+    g.moveTo(4, 0); g.lineTo(8, -240);
+    g.bezierCurveTo(52, -176, 102, -88, 64, 0);
+    g.closePath(); g.fill();
+    // Window & Door
+    drawGlow(-24, -80, 48, '#ffdf90', 0.55);
+    g.fillStyle = '#ffe9ab';
+    g.beginPath(); g.ellipse(-24, -80, 16, 19, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = c1; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(-24, -99); g.lineTo(-24, -61); g.moveTo(-40, -80); g.lineTo(-8, -80); g.stroke();
+    g.fillStyle = '#ffdf90';
+    g.beginPath(); g.roundRect(10, -62, 34, 62, [17, 17, 0, 0]); g.fill();
+    g.restore();
+  }
+
+  function drawLumPlant(x, y, s, col, idx, t) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    const pulse = 0.55 + 0.45 * Math.sin(t / 850 + idx * 1.6);
+    [-1, 0, 1].forEach((d) => {
+      const topX = d * 18 + Math.sin(t / 1100 + idx) * 3;
+      const topY = -42 - (d === 0 ? 12 : 0);
+      g.strokeStyle = '#3c6a72'; g.lineWidth = 3.2;
+      g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(d * 6, -20, topX, topY); g.stroke();
+      drawGlow(topX, topY, 26, col, 0.75 * pulse);
+      g.fillStyle = col;
+      g.beginPath(); g.ellipse(topX, topY, 5.5, 7, 0, 0, Math.PI * 2); g.fill();
+    });
+    g.restore();
+  }
+
+  function drawSpaceship(x, y, s, fire, t) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    // Thruster flame during liftoff
+    if (fire > 0.02) {
+      drawGlow(0, 56, 110 * fire, '#ffb84d', 0.85 * fire);
+      g.fillStyle = '#ffe58f';
+      g.beginPath();
+      g.moveTo(-48, 12); g.quadraticCurveTo(0, 130 * fire + Math.sin(t / 40) * 18, 48, 12);
+      g.closePath(); g.fill();
+    }
+    // Landing legs
+    [[-120, -40, -155, 28], [120, -40, 155, 28], [0, -40, 0, 34]].forEach(([x1, y1, x2, y2]) => {
+      g.strokeStyle = '#7d8f9c'; g.lineWidth = 14; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+      g.fillStyle = '#647684';
+      g.beginPath(); g.ellipse(x2, y2 + 4, 26, 8, 0, 0, Math.PI * 2); g.fill();
+    });
+    // Glass dome
+    g.fillStyle = '#c4d3d6';
+    g.beginPath(); g.arc(0, -116, 112, Math.PI, 0); g.fill();
+    g.fillStyle = '#e8f5ef';
+    g.beginPath(); g.arc(-22, -122, 74, Math.PI * 1.04, Math.PI * 1.52); g.lineTo(-22, -122); g.fill();
+    // Hull saucer
+    g.fillStyle = '#9aaeb8';
+    g.beginPath(); g.ellipse(0, -78, 225, 62, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#b9cbd3';
+    g.beginPath(); g.ellipse(0, -90, 195, 42, 0, 0, Math.PI * 2); g.fill();
+    // Glowing portholes
+    for (let i = -2; i <= 2; i++) {
+      drawGlow(i * 58, -76, 26, '#ffe09a', 0.6);
+      g.fillStyle = '#fff0b8';
+      g.beginPath(); g.arc(i * 58, -76, 11, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  }
+
+  function drawEarth(x, y, r, t) {
+    drawGlow(x, y, r * 2.1, '#7dd3fc', 0.55);
+    g.save();
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.clip();
+    const gr = g.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+    gr.addColorStop(0, '#5ec6e8'); gr.addColorStop(1, '#1d5b96');
+    g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+    // Drifting continents
+    const drift = ((t / 65) % (r * 3)) - r * 1.5;
+    g.fillStyle = '#6ec278';
+    [[-0.3, -0.25, 0.42, 0.28], [0.35, 0.12, 0.36, 0.32], [-0.15, 0.48, 0.32, 0.18]].forEach(([dx, dy, rx, ry]) => {
+      g.beginPath();
+      g.ellipse(x + dx * r + drift * 0.22, y + dy * r, rx * r, ry * r, 0.3, 0, Math.PI * 2);
+      g.fill();
+    });
+    // Soft clouds
+    g.fillStyle = 'rgba(255,255,255,0.58)';
+    [[-0.2, -0.5, 0.48, 0.08], [0.25, 0.3, 0.44, 0.07], [-0.35, 0.08, 0.36, 0.06]].forEach(([dx, dy, rx, ry]) => {
+      g.beginPath(); g.ellipse(x + dx * r - drift * 0.15, y + dy * r, rx * r, ry * r, 0, 0, Math.PI * 2); g.fill();
+    });
+    g.restore();
+    g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 2.5;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke();
+  }
+
+  function drawAncientBook(t) {
+    const cx = W / 2, k = S.bookOpen;
+    // Pedestal
+    g.fillStyle = 'rgba(0,0,0,0.28)';
+    g.beginPath(); g.ellipse(cx, GY - 2, 118, 15, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#7d8f96';
+    g.beginPath();
+    g.moveTo(cx - 66, GY - 2); g.lineTo(cx - 46, GY - 106); g.lineTo(cx + 46, GY - 106); g.lineTo(cx + 66, GY - 2);
+    g.closePath(); g.fill();
+    g.fillStyle = '#96a8ad';
+    g.beginPath(); g.roundRect(cx - 84, GY - 122, 168, 22, 8); g.fill();
+    // Glowing golden light cone when book opens
+    if (k > 0.02) {
+      g.save(); g.globalAlpha = k * 0.85;
+      const cone = g.createLinearGradient(0, GY - 132, 0, 120);
+      cone.addColorStop(0, 'rgba(255, 236, 176, 0.72)');
+      cone.addColorStop(1, 'rgba(255, 236, 176, 0)');
+      g.fillStyle = cone;
+      g.beginPath();
+      g.moveTo(cx - 80, GY - 132); g.lineTo(cx + 80, GY - 132);
+      g.lineTo(cx + 290, 120); g.lineTo(cx - 290, 120);
+      g.closePath(); g.fill();
+      g.restore();
+    }
+    // Open leather book
+    g.save(); g.translate(cx, GY - 124);
+    const bw = 24 + 92 * k;
+    g.fillStyle = '#7a3f33';
+    g.beginPath(); g.roundRect(-bw - 6, -18, bw * 2 + 12, 20, 5); g.fill();
+    [-1, 1].forEach((d) => {
+      g.fillStyle = d < 0 ? '#f7edd2' : '#efe2c0';
+      g.beginPath();
+      g.moveTo(0, -16);
+      g.quadraticCurveTo(d * bw * 0.5, -40, d * bw, -24);
+      g.lineTo(d * bw, -5);
+      g.quadraticCurveTo(d * bw * 0.5, -18, 0, -4);
+      g.closePath(); g.fill();
+    });
+    g.restore();
+  }
+
+  function drawMythGem(i, x, y, alpha, nameAlpha, t) {
+    if (alpha < 0.02) return;
+    g.save(); g.globalAlpha = alpha;
+    const bob = Math.sin(t / 850 + i * 1.6) * 7;
+    const cy = y + bob;
+    drawGlow(x, cy, 88, GEM_COLS[i], 0.55);
+    const pts = [];
+    const n = 9;
+    for (let j = 0; j < n; j++) {
+      const ang = (j / n) * Math.PI * 2 + (t / 5500) * (i % 2 ? 1 : -1);
+      const rad = 32 + 7 * Math.sin(j * 2.1 + i * 1.9 + t / 1000) + 4.5 * Math.sin(j * 3.5 - t / 740 + i);
+      pts.push([x + Math.cos(ang) * rad, cy + Math.sin(ang) * rad * 1.06]);
+    }
+    g.fillStyle = GEM_COLS[i];
+    g.save(); g.globalAlpha *= 0.24;
+    g.beginPath(); pts.forEach((p, idx) => idx ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill();
+    g.restore();
+    g.strokeStyle = '#fff8e6'; g.lineWidth = 3; g.setLineDash([8, 7]);
+    g.beginPath(); pts.forEach((p, idx) => idx ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = '#fff8e6'; g.font = '900 32px "Noto Sans TC", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('？', x, cy + 2);
+
+    if (nameAlpha > 0.02) {
+      g.save(); g.globalAlpha = alpha * nameAlpha;
+      g.fillStyle = 'rgba(32, 24, 68, 0.86)';
+      g.beginPath(); g.roundRect(x - 52, cy + 46, 104, 30, 15); g.fill();
+      g.strokeStyle = GEM_COLS[i]; g.lineWidth = 1.8; g.stroke();
+      g.fillStyle = '#fff'; g.font = '800 18px "Noto Sans TC", sans-serif';
+      g.fillText(GEM_NAMES[i], x, cy + 61);
+      if (S.gemClues > 0.05) {
+        g.globalAlpha = alpha * S.gemClues;
+        g.fillStyle = '#fde68a'; g.font = '700 13.5px "Noto Sans TC", sans-serif';
+        g.fillText(GEM_CLUES[i], x, cy + 92);
+      }
+      g.restore();
+    }
+    g.restore();
+  }
+
+  function drawLifeBoard() {
+    if (S.lifeBoard < 0.02) return;
+    g.save(); g.globalAlpha = S.lifeBoard;
+    const bx = W / 2, by = 278;
+    g.fillStyle = 'rgba(20, 16, 42, 0.90)';
+    g.beginPath(); g.roundRect(bx - 270, by - 95, 540, 190, 20); g.fill();
+    g.strokeStyle = '#f6c667'; g.lineWidth = 3; g.stroke();
+    g.fillStyle = '#fde68a'; g.font = '900 22px "Noto Sans TC", sans-serif'; g.textAlign = 'center';
+    g.fillText('🔬 現場鑑定標準：四大生命現象', bx, by - 58);
+    const items = [
+      ['⚡ 代謝', '吸收養分與能量', '#fbbf24'],
+      ['🌱 生長', '細胞增多體積長大', '#4ade80'],
+      ['🎯 感應', '對環境刺激產生反應', '#38bdf8'],
+      ['🧬 繁殖', '產生新的下一代', '#f472b6']
+    ];
+    items.forEach(([t1, t2, col], idx) => {
+      const colI = idx % 2, rowI = Math.floor(idx / 2);
+      const ix = bx - 130 + colI * 260, iy = by - 8 + rowI * 62;
+      g.fillStyle = 'rgba(255,255,255,0.08)';
+      g.beginPath(); g.roundRect(ix - 114, iy - 24, 228, 48, 12); g.fill();
+      g.fillStyle = col; g.font = '900 18px "Noto Sans TC", sans-serif';
+      g.fillText(t1, ix, iy - 6);
+      g.fillStyle = '#e2e8f0'; g.font = '700 13.5px "Noto Sans TC", sans-serif';
+      g.fillText(t2, ix, iy + 14);
+    });
+    g.restore();
+  }
+
+  function drawPierentScene(t) {
+    // Purple-magenta alien night sky
+    const sky = g.createLinearGradient(0, 0, 0, GY);
+    sky.addColorStop(0, '#1c1846');
+    sky.addColorStop(0.65, '#64467d');
+    sky.addColorStop(1, '#a9709a');
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+
+    // Stars
+    STARS.forEach((s) => {
+      const a = 0.4 + 0.6 * Math.abs(Math.sin(t / 760 + s.ph));
+      g.fillStyle = `rgba(255, 243, 214, ${a.toFixed(2)})`;
+      g.beginPath(); g.arc(s.x, s.y, s.r, 0, Math.PI * 2); g.fill();
+    });
+
+    // Twin Moons of Pierent Planet
+    drawGlow(1000, 96, 210, '#ffe9b8', 0.34);
+    g.fillStyle = '#fbe7bd'; g.beginPath(); g.arc(1000, 96, 66, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#ecd09a';
+    [[978, 82, 12], [1018, 114, 16], [1026, 72, 8]].forEach(([mx, my, mr]) => {
+      g.beginPath(); g.arc(mx, my, mr, 0, Math.PI * 2); g.fill();
+    });
+    drawGlow(1135, 175, 100, '#b8f0dc', 0.42);
+    g.fillStyle = '#bfeede'; g.beginPath(); g.arc(1135, 175, 28, 0, Math.PI * 2); g.fill();
+
+    // Distant Violet Mountains
+    [[-120, 210, '#4d3f78'], [360, 265, '#44376e'], [860, 220, '#4d3f78'], [1340, 250, '#44376e']].forEach(([hx, hh, col]) => {
+      g.fillStyle = col;
+      g.beginPath(); g.moveTo(hx - 480, GY - 70);
+      g.quadraticCurveTo(hx, GY - hh - 40, hx + 480, GY - 70);
+      g.closePath(); g.fill();
+    });
+
+    // Pierent Glowing Leaf Houses
+    drawLeafHouse(40, GY - 82, 0.72, '#4f7f78', '#447069', -0.07);
+    drawLeafHouse(245, GY - 76, 0.90, '#b5654f', '#9d5444', 0.04);
+    drawLeafHouse(470, GY - 96, 0.56, '#6f8f4e', '#5f7f43', -0.03);
+    drawLeafHouse(800, GY - 96, 0.60, '#8a6aa8', '#775995', 0.06);
+    drawLeafHouse(1210, GY - 76, 0.85, '#6f8f4e', '#5f7f43', -0.05);
+
+    // Alien Ground
+    g.fillStyle = '#3a5563'; g.fillRect(0, GY - 88, W, H - GY + 90);
+    g.fillStyle = '#476874';
+    g.beginPath(); g.ellipse(W / 2, GY + 8, 360, 42, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#567c82';
+    g.beginPath(); g.ellipse(W / 2, GY + 8, 290, 30, 0, 0, Math.PI * 2); g.fill();
+
+    // Spaceship docked on right
+    drawSpaceship(1055, GY - 108 + S.shipY, 0.58, S.shipFire, t);
+
+    // Bioluminescent Alien Plants
+    [[90, -28, 0.95, '#ffd98a'], [395, -46, 0.82, '#a5f0dc'], [890, -52, 0.82, '#ffb8d0'], [1195, -24, 1.0, '#a5f0dc']].forEach(([px, py, ps, pc], i) => {
+      drawLumPlant(px, GY + py, ps, pc, i, t);
+    });
+
+    // Pedestal & Ancient Book
+    drawAncientBook(t);
+
+    // 4 Morphing Mystery Gems
+    if (S.gemsAlpha > 0.02) {
+      GEM_POS.forEach((gp, i) => {
+        const a = Math.max(0, Math.min(1, S.gemsAlpha * 1.4 - i * 0.12)) * (1 - S.earthAlpha) * (1 - S.lifeBoard);
+        drawMythGem(i, gp.x, gp.y, a, S.gemNames[i], t);
+      });
+    }
+
+    // Blue Earth Hologram
+    if (S.earthAlpha > 0.02) {
+      g.save(); g.globalAlpha = S.earthAlpha * (1 - S.lifeBoard);
+      drawEarth(W / 2, 265 + Math.sin(t / 1000) * 6, 86, t);
+      g.fillStyle = 'rgba(20, 30, 62, 0.84)';
+      g.beginPath(); g.roundRect(W / 2 - 78, 366, 156, 30, 15); g.fill();
+      g.fillStyle = '#bae6fd'; g.font = '800 17px "Noto Sans TC", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('🌍 藍色星球・地球', W / 2, 381);
+      g.restore();
+    }
+
+    // 4 Life Phenomena Holo Card
+    drawLifeBoard();
+
+    // Draw 4 Official Pierent Planet Character Sprites
+    ['guo', 'man', 'lian', 'maple'].forEach((k) => {
+      const a = S.actors[k];
+      const sp = SPRITES[k];
+      if (!a || a.vis < 0.02 || !sp || !sp.complete) return;
+      const isSpk = S.speaking === k;
+      const bob = Math.sin(t / (isSpk ? 180 : 620) + (k.length * 1.2)) * (isSpk ? 6 : 2.5);
+      const drawH = 325 * a.scale;
+      const drawW = (sp.width / sp.height) * drawH;
+      const cx = a.x, cy = GY + a.y - a.hop;
+
+      g.save();
+      g.globalAlpha = a.vis;
+      // Soft ground shadow
+      g.fillStyle = 'rgba(12, 18, 28, 0.36)';
+      g.beginPath(); g.ellipse(cx, GY + a.y + 4, drawW * 0.36, 10, 0, 0, Math.PI * 2); g.fill();
+      // Speaker aura spotlight
+      if (isSpk) {
+        drawGlow(cx, cy - drawH * 0.5, drawH * 0.65, CHAR_META[k].color, 0.42);
+      }
+      g.drawImage(sp, cx - drawW / 2, cy - drawH + bob, drawW, drawH);
+
+      // Camera slung on Lian when packing!
+      if (k === 'lian' && S.cameraOnLian > 0.02) {
+        g.save(); g.globalAlpha = a.vis * S.cameraOnLian;
+        const kx = cx + 6, ky = cy - drawH * 0.44 + bob;
+        g.strokeStyle = '#47362b'; g.lineWidth = 3.5;
+        g.beginPath(); g.moveTo(kx - 26, ky - 42); g.lineTo(kx - 14, ky - 6); g.moveTo(kx + 24, ky - 42); g.lineTo(kx + 14, ky - 6); g.stroke();
+        g.fillStyle = '#4d5b78'; g.beginPath(); g.roundRect(kx - 24, ky - 12, 48, 30, 6); g.fill();
+        g.fillStyle = '#e2e8f0'; g.beginPath(); g.arc(kx, ky + 3, 10, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#1e293b'; g.beginPath(); g.arc(kx, ky + 3, 6.5, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#facc15'; g.beginPath(); g.arc(kx + 16, ky - 6, 3, 0, Math.PI * 2); g.fill();
+        g.restore();
+      }
+      // Vintage suitcase next to Lian!
+      if (k === 'lian' && S.luggageOnLian > 0.02) {
+        g.save(); g.globalAlpha = a.vis * S.luggageOnLian;
+        const lx = cx + 70, ly = cy - 4;
+        g.strokeStyle = '#6e4531'; g.lineWidth = 5;
+        g.beginPath(); g.arc(lx, ly - 52, 12, Math.PI, 0); g.stroke();
+        g.fillStyle = '#8a5a40'; g.beginPath(); g.roundRect(lx - 42, ly - 52, 84, 52, 8); g.fill();
+        g.fillStyle = '#e0b45a';
+        g.fillRect(lx - 26, ly - 52, 8, 52); g.fillRect(lx + 18, ly - 52, 8, 52);
+        g.restore();
+      }
+      // Floating reaction badge
+      if (S.badge && S.badge.who === k) {
+        g.font = '34px "Noto Sans TC", sans-serif'; g.textAlign = 'center';
+        g.fillText(S.badge.icon, cx + 44, cy - drawH + 14 + bob);
+      }
+      g.restore();
+    });
+  }
+
+  function drawSpaceScene(t) {
+    const gr = g.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, '#0d102c'); gr.addColorStop(1, '#2a2154');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    STARS.forEach((s) => {
+      const a = 0.4 + 0.6 * Math.abs(Math.sin(t / 650 + s.ph));
+      g.fillStyle = `rgba(255, 246, 220, ${a.toFixed(2)})`;
+      g.beginPath(); g.arc(s.x, (s.y * 1.7) % H, s.r, 0, Math.PI * 2); g.fill();
+    });
+
+    // Pierent Planet (bottom-left)
+    const px = 220, py = 505, pr = 128;
+    drawGlow(px, py, pr * 1.8, '#c79ae0', 0.45);
+    g.save(); g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.clip();
+    g.fillStyle = '#7a62a8'; g.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+    g.fillStyle = '#5f9a86';
+    g.beginPath(); g.ellipse(px - 36, py - 28, 58, 30, 0.35, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(px + 42, py + 16, 46, 36, -0.3, 0, Math.PI * 2); g.fill();
+    g.restore();
+    g.fillStyle = '#e9d5ff'; g.font = '800 18px "Noto Sans TC", sans-serif'; g.textAlign = 'center';
+    g.fillText('🪐 皮倫特星', px, py + pr + 26);
+
+    // Blue Planet Earth (top-right)
+    const ex = 1040, ey = 210, er = 120;
+    drawEarth(ex, ey, er, t);
+    g.fillStyle = '#bae6fd'; g.font = '800 18px "Noto Sans TC", sans-serif'; g.textAlign = 'center';
+    g.fillText('🌍 藍色星球・地球', ex, ey + er + 28);
+
+    // Curved dotted golden flight path
+    const mx = 610, my = 240;
+    const curvePt = (u) => {
+      const v = 1 - u;
+      return [v*v*px + 2*v*u*mx + u*u*ex, v*v*py + 2*v*u*my + u*u*ey];
+    };
+    const steps = Math.floor(S.spaceFly * 26);
+    for (let i = 1; i < steps; i++) {
+      const [dx, dy] = curvePt(i / 26);
+      g.fillStyle = 'rgba(255, 230, 163, 0.85)';
+      g.beginPath(); g.arc(dx, dy, 4.5, 0, Math.PI * 2); g.fill();
+    }
+    const [sx, sy] = curvePt(S.spaceFly);
+    const sz = 0.28 * (0.55 + 0.45 * Math.sin(Math.PI * Math.min(1, S.spaceFly)));
+    drawSpaceship(sx, sy + Math.sin(t / 220) * 6, sz, 0.9, t);
+  }
+
+  function renderFrame(now) {
+    // Advance tweens
+    for (let i = tweens.length - 1; i >= 0; i--) {
+      const tw = tweens[i];
+      const u = Math.min(1, (now - tw.t0) / tw.ms);
+      const e = tw.ease(u);
+      for (const k in tw.target) tw.obj[k] = tw.start[k] + (tw.target[k] - tw.start[k]) * e;
+      if (u >= 1) { tweens.splice(i, 1); tw.resolve(); }
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = cv.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      const cw = Math.round(rect.width * dpr), ch = Math.round(rect.height * dpr);
+      if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+      g.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+      if (S.scene === 'space') drawSpaceScene(now);
+      else drawPierentScene(now);
+
+      if (S.fade > 0.01) {
+        g.fillStyle = `rgba(12, 6, 18, ${S.fade.toFixed(3)})`;
+        g.fillRect(0, 0, W, H);
+      }
+    }
+    requestAnimationFrame(renderFrame);
+  }
+  requestAnimationFrame(renderFrame);
+
+  // ── Story Sequencer & Interactive Dialogue Engine ──
+  let runId = 0;
+  let autoPace = false; // Default manual click-to-advance so students can read & think comfortably
+  let waitingAdvance = null;
+  let stats = { totalQ: 3, firstTryOk: 0, answered: 0 };
+
+  const TOTAL_BEATS = 14;
+  function renderProgress(idx) {
+    const strip = $('progStrip');
+    strip.innerHTML = '';
+    for (let i = 0; i < TOTAL_BEATS; i++) {
+      const d = document.createElement('span');
+      d.className = 'pdot' + (i < idx ? ' done' : i === idx ? ' now' : '');
+      strip.appendChild(d);
+    }
+  }
+
+  function sleep(ms, myRun) {
+    return new Promise((res, rej) => {
+      setTimeout(() => (myRun === runId ? res() : rej('stop')), ms);
+    });
+  }
+
+  function positionBubble(who) {
+    const b = $('bub'), tail = $('bubTail');
+    const a = S.actors[who];
+    if (!a) return;
+    const pctX = Math.max(22, Math.min(78, (a.x / W) * 100));
+    b.style.setProperty('--c', CHAR_META[who].color);
+    b.style.left = pctX + '%';
+    b.style.top = '15%';
+    const tailOffset = ((a.x / W) * 100 - pctX) * 2.2;
+    tail.style.left = Math.max(15, Math.min(85, 50 + tailOffset)) + '%';
+  }
+
+  async function say(who, text, myRun, opts = {}) {
+    if (myRun !== runId) throw 'stop';
+    S.speaking = who;
+    positionBubble(who);
+    const b = $('bub'), spkEl = $('bubSpk'), txtEl = $('bubTxt'), nx = $('nxBtn');
+    spkEl.textContent = CHAR_META[who].name;
+    txtEl.textContent = '';
+    b.classList.add('on');
+    b.classList.remove('wt');
+    nx.classList.add('show');
+    nx.classList.remove('ready');
+    nx.textContent = '快轉 ⏭';
+
+    let skipped = false;
+    const onSkip = () => { skipped = true; };
+    waitingAdvance = onSkip;
+
+    const perMs = CHAR_META[who].speed;
+    for (let i = 0; i < text.length; i++) {
+      if (myRun !== runId) throw 'stop';
+      if (skipped) { txtEl.textContent = text; break; }
+      txtEl.textContent += text[i];
+      if (i % 2 === 0 && !'，。！？…「」— '.includes(text[i])) SFX.voiceBlip(who, i);
+      await sleep(perMs, myRun);
+    }
+
+    S.speaking = null;
+    b.classList.add('wt');
+    nx.classList.add('ready');
+    nx.textContent = '下一句 ▶';
+
+    await new Promise((res, rej) => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        waitingAdvance = null;
+        if (myRun === runId) res(); else rej('stop');
+      };
+      waitingAdvance = finish;
+      if (autoPace) {
+        const hold = Math.max(1300, Math.min(2800, text.length * 65)) + (opts.hold || 0);
+        setTimeout(finish, hold);
+      }
+    });
+    SFX.pop();
+  }
+
+  function hideBubble() {
+    $('bub').classList.remove('on', 'wt');
+    $('nxBtn').classList.remove('show', 'ready');
+    S.speaking = null;
+  }
+
+  async function askInquiry(qObj, myRun) {
+    if (myRun !== runId) throw 'stop';
+    hideBubble();
+    $('askKicker').textContent = qObj.kicker;
+    $('askQ').textContent = qObj.question;
+    $('askBox').classList.add('on');
+    const box = $('optsBox');
+    box.innerHTML = '';
+    box.classList.add('on');
+
+    let firstTry = true;
+    let solved = false;
+    while (!solved) {
+      const pickedIdx = await new Promise((res, rej) => {
+        if (myRun !== runId) return rej('stop');
+        box.innerHTML = '';
+        qObj.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.textContent = opt.label;
+          btn.onclick = () => {
+            initAudio();
+            res(idx);
+          };
+          box.appendChild(btn);
+        });
+      });
+
+      const chosen = qObj.options[pickedIdx];
+      const allBtns = box.querySelectorAll('.opt-btn');
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === pickedIdx) b.classList.add(chosen.correct ? 'correct' : 'wrong');
+      });
+
+      if (chosen.correct) {
+        SFX.ok();
+        if (firstTry) stats.firstTryOk++;
+        stats.answered++;
+        hopActor(chosen.who, 44);
+        S.badge = { who: chosen.who, icon: '✨' };
+        await sleep(360, myRun);
+        $('askBox').classList.remove('on');
+        box.classList.remove('on');
+        box.innerHTML = '';
+        await say(chosen.who, chosen.reply, myRun);
+        S.badge = null;
+        solved = true;
+      } else {
+        firstTry = false;
+        SFX.hint();
+        S.badge = { who: chosen.who, icon: '💡' };
+        await sleep(280, myRun);
+        $('askBox').classList.remove('on');
+        box.classList.remove('on');
+        box.innerHTML = '';
+        await say(chosen.who, chosen.reply, myRun);
+        S.badge = null;
+        hideBubble();
+        $('askBox').classList.add('on');
+        box.classList.add('on');
+      }
+    }
+  }
+
+  // ── Full Segment 1 Playable Script (100% Aligned with ang7946.github.io/demo/ + 3-Phase Inquiry!) ──
+  async function playSegment1(myRun) {
+    resetWorld();
+    stats = { totalQ: 3, firstTryOk: 0, answered: 0 };
+    $('phaseBadge').textContent = '🎬 階段一｜情境導入：皮倫特星上的古書與四寶石傳說';
+    renderProgress(0);
+
+    // Beat 0: Open Ancient Book & Glow
+    await sleep(450, myRun);
+    SFX.page();
+    await tween(S, { bookOpen: 1 }, 900);
+    SFX.chime(0);
+    tween(S, { gemsAlpha: 1 }, 1800);
+    await say('maple', '古書上說，宇宙裡藏著四種寶石。', myRun);
+
+    // Beat 1: Reveal the 4 gem names one by one
+    renderProgress(1);
+    for (let i = 0; i < 4; i++) {
+      S.gemNames[i] = 1;
+      SFX.chime(i);
+      await sleep(380, myRun);
+    }
+    await say('guo', '長明石、無影石、流轉石、沉眠石——聽說湊齊四種，就能得到永恆的力量！', myRun);
+
+    // Beat 2: Lian asks for concrete evidence
+    renderProgress(2);
+    S.badge = { who: 'lian', icon: '❓' };
+    await say('lian', '那是什麼樣的力量？寶石又長什麼樣子？', myRun);
+    S.badge = null;
+
+    // Beat 3: Maple confirms no one has seen them
+    renderProgress(3);
+    await say('maple', '書上沒有寫。也沒有人真的看過。', myRun);
+
+    // Beat 4: Manman brings up the rumor about the Blue Planet (Earth!)
+    renderProgress(4);
+    SFX.pop();
+    hopActor('man', 34);
+    tween(S, { earthAlpha: 1 }, 900);
+    await say('man', '我聽說有一顆藍色的星球，上面什麼都有！一定也有寶石！', myRun);
+
+    // Beat 5: Guoguo & Manman classic banter
+    renderProgress(5);
+    await say('guo', '聽誰說的？', myRun);
+    hopActor('man', 26);
+    await say('man', '大家都這樣說啊！', myRun);
+
+    // Beat 6: INTERACTIVE CHECKPOINT #1 (Science Method Step 1: Rumor vs Evidence)
+    renderProgress(6);
+    await askInquiry({
+      kicker: '🔍 探究關卡 1 / 3｜科學方法：破除「聽說」迷思',
+      question: '蔓蔓說「大家都說藍色星球一定有寶石」！身為科學小偵探，第一步最應該怎麼做？',
+      options: [
+        {
+          label: 'A. 大家都這樣說就一定對，什麼都不準備直接衝去挖寶！',
+          correct: false, who: 'lian',
+          reply: '等一下喔！「大家都這樣說」只是傳聞，不能直接當成科學事實，我們再想想看更謹慎的做法吧！'
+        },
+        {
+          label: 'B. 先區分「傳聞」與「證據」，把傳說當成待驗證的假說，親自實地觀察！',
+          correct: true, who: 'maple',
+          reply: '太棒了！不盲信「聽說」，把好奇轉成「待驗證的假說」，親自觀察蒐集證據，正是科學方法的第一步！'
+        },
+        {
+          label: 'C. 古書都沒畫清楚，太麻煩了乾脆放棄不去。',
+          correct: false, who: 'guo',
+          reply: '別急著放棄呀！如果沒有保持好奇心去驗證，我們永遠不會發現宇宙裡真正神奇的事喔，再選一次！'
+        }
+      ]
+    }, myRun);
+
+    // Beat 7: Phase 2 — Clues from the 4 Gem Names
+    $('phaseBadge').textContent = '🔬 階段二｜對話探究：解碼四寶石線索 × 生命現象判準';
+    renderProgress(7);
+    await tween(S, { earthAlpha: 0 }, 650);
+    tween(S, { gemClues: 1 }, 900);
+    SFX.chime(2);
+    await say('maple', '出發前先看古書留下的名字線索：長明、無影、流轉、沉眠……大家有沒有覺得這些特質很奇妙？', myRun);
+
+    // Beat 8: Guoguo & Manman spark the "Living vs Non-living" inquiry
+    renderProgress(8);
+    await say('guo', '「長明」像持續獲得能量發光，「流轉」像生生不息傳承下去……這聽起來簡直像「活著的東西」會做的事耶！', myRun);
+    await say('man', '如果明天在地球撿到一顆「圓圓的、綠綠的」東西，我們要怎麼判斷它是沒有生命的寶石，還是地球上的生物呢？', myRun);
+
+    // Beat 9: INTERACTIVE CHECKPOINT #2 (4 Life Phenomena Criteria)
+    renderProgress(9);
+    await askInquiry({
+      kicker: '🔬 探究關卡 2 / 3｜核心概念：如何判斷是否具有「生命現象」？',
+      question: '如果在藍色星球撿到一顆「圓圓綠綠的東西」，哪一個觀察最能證明它是「生物」而非寶石？',
+      options: [
+        {
+          label: 'A. 它外皮圓圓光滑，在太陽底下會亮晶晶地反光。',
+          correct: false, who: 'man',
+          reply: '哇，玻璃珠或水晶石在太陽下也會亮晶晶反光喔！單靠外表閃亮不能證明有生命，再試一次！'
+        },
+        {
+          label: 'B. 它能吸收水分與養分、發芽生長，還會繁殖出新的下一代。',
+          correct: true, who: 'lian',
+          reply: '完全正確！能進行「代謝、生長、感應、繁殖」四大生命現象，就是我們現場鑑定生物最可靠的標準！'
+        },
+        {
+          label: 'C. 只要一陣強風吹過，它就會沿著草地斜坡滾動。',
+          correct: false, who: 'guo',
+          reply: '被風吹動只是外力推著走，就像小石子被踢會滾一樣，不是生物主動的代謝或感應喔！再想想看！'
+        }
+      ]
+    }, myRun);
+
+    // Beat 10: Show 4 Life Phenomena Holo Card & Lian gears up
+    renderProgress(10);
+    await tween(S, { lifeBoard: 1 }, 600);
+    await say('maple', '很好！我們已經把「代謝、生長、感應、繁殖」四大生命現象寫進探險手冊了！', myRun);
+    await tween(S, { lifeBoard: 0, gemsAlpha: 0, gemClues: 0 }, 600);
+
+    // Beat 11: Phase 3 — Lian packs camera & suitcase (Original Line!)
+    $('phaseBadge').textContent = '🚀 階段三｜評量歸納與登船啟程：前往藍色星球！';
+    renderProgress(11);
+    SFX.shutter();
+    S.cameraOnLian = 1;
+    S.luggageOnLian = 1;
+    hopActor('lian', 34);
+    await tween(S.actors.lian, { x: 840 }, 750);
+    await say('lian', '反正也不急，去看看吧。找到了就拍下來！', myRun);
+
+    // Beat 12: INTERACTIVE CHECKPOINT #3 (Assessment: Objective Observation & Recording)
+    renderProgress(12);
+    await askInquiry({
+      kicker: '📷 探究關卡 3 / 3｜評量：可靠的科學觀察紀錄',
+      question: '四人準備登船出發！為了把地球上的發現變成能被檢驗的科學證據，大家最應該做好哪一件事？',
+      options: [
+        {
+          label: 'A. 只記錄看起來像寶石的東西，不合猜想的結果就悄悄刪掉。',
+          correct: false, who: 'maple',
+          reply: '科學家不可以挑選或隱瞞數據喔！不符合猜想的現象，往往藏著更驚人的真相，再選一次！'
+        },
+        {
+          label: 'B. 拍照並如實記錄時間、地點、外觀與變化條件，不憑感覺腦補。',
+          correct: true, who: 'maple',
+          reply: '滿分！誠實且客觀地記錄觀察證據，就是最棒的科學家精神！皮倫特星遠征隊，登船出發！'
+        },
+        {
+          label: 'C. 不用帶相機和筆記本，全部靠腦袋硬背就好。',
+          correct: false, who: 'lian',
+          reply: '記憶久了會模糊失真！還是帶著我的相機跟紀錄本當場拍下來最可靠，再選一次！'
+        }
+      ]
+    }, myRun);
+
+    // Beat 13: Board Spaceship & Interstellar Flight to Blue Planet Earth!
+    renderProgress(13);
+    hideBubble();
+    await Promise.all([
+      tween(S.actors.guo, { x: 1030, vis: 0 }, 900),
+      tween(S.actors.man, { x: 1040, vis: 0 }, 950),
+      tween(S.actors.lian, { x: 1055, vis: 0 }, 850),
+      tween(S.actors.maple, { x: 1065, vis: 0 }, 850)
+    ]);
+    SFX.launch();
+    tween(S, { shipFire: 1 }, 350);
+    await tween(S, { shipY: -540 }, 1500, (t) => t * t * t);
+    await tween(S, { fade: 1 }, 420);
+
+    // Switch to Space Flight scene
+    S.scene = 'space';
+    S.spaceFly = 0.04;
+    await tween(S, { fade: 0 }, 450);
+    SFX.chime(3);
+    await tween(S, { spaceFly: 0.94 }, 2600);
+    await sleep(500, myRun);
+
+    // Finish & Show Completion Certificate!
+    showEndCard();
+  }
+
+  function showEndCard() {
+    document.body.classList.remove('on');
+    const acc = Math.round((stats.firstTryOk / stats.totalQ) * 100);
+    $('scoreSummary').innerHTML = `
+      <span class="score-pill">🎯 首答正確率：${stats.firstTryOk} / ${stats.totalQ}（${acc}%）</span>
+      <span class="score-pill">🔬 習得概念：科學方法 × 四大生命現象</span>
+      <span class="score-pill">🪐 進度：第 1 / 7 段完封</span>
+    `;
+    $('endCard').classList.remove('hide');
+  }
+
+  function startShow() {
+    initAudio();
+    runId++;
+    const myRun = runId;
+    $('introCard').classList.add('hide');
+    $('endCard').classList.add('hide');
+    $('askBox').classList.remove('on');
+    $('optsBox').classList.remove('on');
+    $('optsBox').innerHTML = '';
+    document.body.classList.add('on');
+    startAmbientBgm();
+    playSegment1(myRun).catch((err) => {
+      if (err !== 'stop') console.error(err);
+    });
+  }
+
+  // ── UI Event Bindings ──
+  $('startBtn').addEventListener('click', startShow);
+  $('againBtn').addEventListener('click', startShow);
+  $('replayBarBtn').addEventListener('click', startShow);
+
+  $('nxBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (waitingAdvance) waitingAdvance();
+  });
+  $('stageCanvas').addEventListener('click', () => {
+    if (waitingAdvance) waitingAdvance();
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.code === 'Space' || e.code === 'ArrowRight' || e.code === 'Enter') && waitingAdvance) {
+      e.preventDefault();
+      waitingAdvance();
+    }
+  });
+
+  $('paceBtn').addEventListener('click', () => {
+    autoPace = !autoPace;
+    $('paceBtn').textContent = autoPace ? '換句：自動' : '換句：自己按';
+    $('paceBtn').classList.toggle('active', autoPace);
+  });
+
+  $('sndBtn').addEventListener('click', () => {
+    soundOn = !soundOn;
+    if (masterGain && ac) masterGain.gain.setTargetAtTime(soundOn ? 0.8 : 0, ac.currentTime, 0.03);
+    $('sndBtn').textContent = soundOn ? '🔊 聲音：開' : '🔇 聲音：關';
+    $('sndBtn').classList.toggle('active', !soundOn);
+  });
+
+  function setFullscreen(on) {
+    $('screen').classList.toggle('full', on);
+    $('exitFsBtn').style.display = on ? 'inline-block' : 'none';
+    if (on) {
+      const req = $('screen').requestFullscreen || $('screen').webkitRequestFullscreen;
+      if (req) try { req.call($('screen')).catch(() => {}); } catch (e) {}
+    } else if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    }
+  }
+  $('fsBtn').addEventListener('click', () => setFullscreen(true));
+  $('exitFsBtn').addEventListener('click', () => setFullscreen(false));
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) {
+      $('screen').classList.remove('full');
+      $('exitFsBtn').style.display = 'none';
+    }
+  });
+
+  window.openArcModal = () => $('arcModal').classList.add('open');
+  window.closeArcModal = () => $('arcModal').classList.remove('open');
+
+  // Show preview pose behind intro curtain
+  S.bookOpen = 0.85;
+  S.gemsAlpha = 0.85;
+  S.gemNames = [1, 1, 1, 1];
+})();
+</script>
+</body>
+</html>
