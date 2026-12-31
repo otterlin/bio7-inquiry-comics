@@ -1,6 +1,6 @@
-// 皮倫特星球互動探究試片室 v2.0｜電影級 2D 骨架、運鏡與場景渲染引擎 (theater/engine.js)
+// 皮倫特星球互動探究試片室 v2.1｜全 7 段電影級 2D 骨架、運鏡與場景渲染引擎 (theater/engine.js)
 // 1920x1080 虛擬攝影機 ＋ Hybrid Sprite-Rig（動態雙眼/眨眼/4種微表情 ＋ 2關節 IK 手臂 ＋ 嚼豆臉頰）
-// ＋ 三大精雕場景（皮倫特星古書、星際航道、地球藍天野生豌豆草地）＋ 即時 Polaroid 拍立得底片膠卷
+// ＋ 全 9 大精雕場景（皮倫特星、星際航道、地球野生草地、海邊、雪地、雨天、飛船廚房、葉子屋豌豆田、35mm 膠卷長廊、深夜古書藤蔓＆破曉）
 
 (function () {
   const W = 1920, H = 1080, GY = 892, TX = 960;
@@ -54,7 +54,7 @@
 
   // Master Stage State
   const S = {
-    scene: 'pit', // 'pit' | 'space' | 'earth_wild'
+    scene: 'pit', // 'pit' | 'space' | 'earth_wild' | 'travel_beach' | 'travel_snow' | 'travel_rain' | 'travel_kitchen' | 'earth_farm' | 'film_reel' | 'night_book_vine'
     cam: { x: TX, y: 540, w: 1920 },
     fade: 0,
     flash: 0,
@@ -85,6 +85,27 @@
     sackN: 6,
     cameraOnLian: 0,
     suitcaseOnLian: 0,
+    // Segment 3 props (Travel & Kitchen & Luggage)
+    luggagePile: 0,     // 0..1 growing luggage mountain on Pierent Planet
+    cucumberSalt: 0,    // 0..1 osmosis cucumber water pooling in kitchen bowl
+    umbrellaOn: 0,      // 0..1 umbrellas during rain
+    // Segment 4 & 6 props (Leaf House Farm & Sunset)
+    houseAlpha: 1,      // 0..1 transplanted Leaf House
+    houseDropY: 0,      // landing drop offset
+    farmGrow: 0,        // 0..1 pea rows sprouting -> climbing -> flowering -> fruiting
+    watering: 0,        // 0..1 watering shower particles
+    butterflyAlpha: 0,  // 0..1 butterfly fluttering across blossoms
+    butterflyT: 0,
+    seedHandAlpha: 0,   // 0..1 dried pea seeds in Guoguo's palm (Ep 6)
+    photoFanAlpha: 0,   // 0..1 fan of Polaroid photos in Lian's hand (Ep 6)
+    // Segment 5 props (35mm Film Reel)
+    reelPos: 0,         // 0..1 scrolling position across 12 biology frames
+    reelFocus: -1,      // highlighted frame index
+    // Segment 7 props (Midnight Book + Vine + 4 Gem Blooms + Dawn)
+    vineProg: 0,        // 0..1 pea vine climbing onto open ancient book
+    gemBloom: [0, 0, 0, 0], // 0..1 each of the 4 gem outlines blooming with light
+    dawn: 0,            // 0..1 starry night -> golden rose sunrise
+    endCaptionAlpha: 0, // 0..1 poetic closing caption
     // Polaroid filmstrip
     stripAlpha: 0,
     photoFly: 1,
@@ -109,10 +130,22 @@
       S.actors.man.x = 1420; S.actors.man.vis = 0;
       S.actors.lian.x = 1540; S.actors.lian.vis = 0;
       S.actors.maple.x = 1600; S.actors.maple.vis = 0;
+    } else if (preset === 'farm') {
+      S.actors.guo.x = 640; S.actors.man.x = 850;
+      S.actors.lian.x = 1120; S.actors.maple.x = 1360;
+    } else if (preset === 'kitchen') {
+      S.actors.guo.x = 760; S.actors.man.x = 520;
+      S.actors.lian.x = 1160; S.actors.maple.x = 1400;
+    } else if (preset === 'reel') {
+      S.actors.guo.x = 540; S.actors.man.x = 790;
+      S.actors.lian.x = 1070; S.actors.maple.x = 1330;
+      ['guo', 'man', 'lian', 'maple'].forEach((k) => { S.actors[k].scale = 0.66; S.actors[k].y = 85; });
+    } else if (preset === 'hidden_all') {
+      ['guo', 'man', 'lian', 'maple'].forEach((k) => { S.actors[k].vis = 0; });
     }
   }
 
-  function resetAll() {
+  function resetAll(keepPhotos = false) {
     tweens.length = 0;
     S.scene = 'pit';
     S.cam = { x: TX, y: 540, w: 1920 };
@@ -123,7 +156,13 @@
     S.tod = 0.34; S.wildAlpha = 1; S.podPicked = 0; S.podOpen = 0;
     S.peaTaken = 0; S.guoPea = 0; S.chewOn = 0; S.chewPh = 0; S.sparkle = 0;
     S.sackAlpha = 0; S.sackN = 6; S.cameraOnLian = 0; S.suitcaseOnLian = 0;
-    S.stripAlpha = 0; S.photoFly = 1; S.photos = [];
+    S.luggagePile = 0; S.cucumberSalt = 0; S.umbrellaOn = 0;
+    S.houseAlpha = 1; S.houseDropY = 0; S.farmGrow = 0; S.watering = 0;
+    S.butterflyAlpha = 0; S.butterflyT = 0; S.seedHandAlpha = 0; S.photoFanAlpha = 0;
+    S.reelPos = 0; S.reelFocus = -1;
+    S.vineProg = 0; S.gemBloom = [0, 0, 0, 0]; S.dawn = 0; S.endCaptionAlpha = 0;
+    S.stripAlpha = 0; S.photoFly = 1;
+    if (!keepPhotos) S.photos = [];
     resetActorsFor('pit');
   }
 
@@ -753,6 +792,36 @@
       g.restore();
     }
 
+    // Optional Pea Sack & Growing Luggage Mountain on Pierent Planet (Segment 3!)
+    drawPeaSack(680, GY + 10);
+    if (S.luggagePile > 0.02) {
+      g.save(); g.globalAlpha = S.luggagePile;
+      const lx = 1230, ly = GY + 6;
+      el(lx, ly + 4, 210, 22, 'rgba(0,0,0,0.28)');
+      // Stack of travel trunks, pea sacks, beach umbrella, saucepan, snow shovel, watering can!
+      const boxes = [
+        [-140, -76, 130, 76, '#8a5a40', '#e0b45a'],
+        [-15, -88, 145, 88, '#4e6f8c', '#f5c768'],
+        [108, -70, 118, 70, '#7c5385', '#f2d394'],
+        [-92, -148, 116, 72, '#a86448', '#f0cf86'],
+        [16, -154, 112, 66, '#5c8c68', '#f7df9c'],
+        [-36, -214, 96, 60, '#b57b42', '#fff0be']
+      ];
+      boxes.forEach(([dx, dy, bw, bh, c1, c2]) => {
+        g.fillStyle = c1; g.beginPath(); g.roundRect(lx + dx, ly + dy, bw, bh, 9); g.fill();
+        g.fillStyle = c2; g.fillRect(lx + dx + bw * 0.22, ly + dy, 9, bh); g.fillRect(lx + dx + bw * 0.72, ly + dy, 9, bh);
+      });
+      // Sticking-out red-white beach umbrella & green pea pod!
+      tube([lx + 96, ly - 150], [lx + 158, ly - 252], 7, 7, '#d9b583');
+      g.fillStyle = '#e06055';
+      g.beginPath(); g.moveTo(lx + 122, ly - 228); g.quadraticCurveTo(lx + 168, ly - 275, lx + 206, ly - 216); g.closePath(); g.fill();
+      drawHangingPod(lx - 102, ly - 208, 0.7, -0.25);
+      // Shimmering saucepan on top
+      g.fillStyle = '#cfd9df'; g.beginPath(); g.roundRect(lx - 16, ly - 250, 56, 36, 7); g.fill();
+      tube([lx + 40, ly - 236], [lx + 84, ly - 246], 7, 7, '#64748b');
+      g.restore();
+    }
+
     // Actors
     ['guo', 'man', 'lian', 'maple'].forEach((k) => drawActor(k, now));
   }
@@ -849,6 +918,711 @@
     drawOpenPeaPod(now);
   }
 
+  // ── WORLD 4: Sunny Ocean Beach (Segment 3a) ──
+  function drawWorldBeach(now) {
+    const sky = g.createLinearGradient(0, -180, 0, GY);
+    sky.addColorStop(0, '#44b4e6'); sky.addColorStop(0.62, '#a7e4f2'); sky.addColorStop(1, '#fff3d4');
+    g.fillStyle = sky; g.fillRect(-600, -400, 3120, 1800);
+    glow(1540, 165, 310, '#fff2b2', 0.85);
+    el(1540, 165, 68, 68, '#ffe27a');
+    for (let i = 0; i < 4; i++) drawCloud(((now / 38 + i * 620) % 2700) - 350, 155 + (i % 2) * 70, 1.15);
+
+    // Sparkling turquoise sea & gentle waves
+    const sea = g.createLinearGradient(0, 540, 0, 745);
+    sea.addColorStop(0, '#1e88b5'); sea.addColorStop(1, '#4dc7d9');
+    g.fillStyle = sea; g.fillRect(-600, 540, 3120, 220);
+    for (let i = 0; i < 9; i++) {
+      const wx = -300 + i * 290 + Math.sin(now / 720 + i) * 28;
+      const wy = 590 + (i % 3) * 44;
+      g.strokeStyle = 'rgba(255,255,255,0.68)'; g.lineWidth = 6; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(wx - 58, wy); g.quadraticCurveTo(wx, wy - 10, wx + 58, wy); g.stroke();
+    }
+    // White surf foam line
+    g.fillStyle = 'rgba(255,255,255,0.78)';
+    g.beginPath(); g.moveTo(-600, 738);
+    for (let x = -600; x <= 2520; x += 120) g.quadraticCurveTo(x + 60, 718 + Math.sin(now / 520 + x * 0.01) * 12, x + 120, 738);
+    g.lineTo(2520, 790); g.lineTo(-600, 790); g.closePath(); g.fill();
+
+    // Warm golden sandy shore
+    const sand = g.createLinearGradient(0, 735, 0, 1200);
+    sand.addColorStop(0, '#f5dca4'); sand.addColorStop(1, '#dfb874');
+    g.fillStyle = sand; g.fillRect(-600, 735, 3120, 620);
+
+    // Swaying Palm Tree on left
+    const sway = Math.sin(now / 1100) * 10;
+    g.strokeStyle = '#996b45'; g.lineWidth = 34; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(220, GY + 15); g.quadraticCurveTo(170, 560, 275 + sway, 310); g.stroke();
+    [-2.4, -1.6, -0.7, 0.2, 0.9].forEach((a) => {
+      g.save(); g.translate(275 + sway, 310); g.rotate(a + sway * 0.008);
+      g.fillStyle = '#5fa852';
+      g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(95, -45, 195, 14); g.quadraticCurveTo(95, -8, 0, 14); g.closePath(); g.fill();
+      g.restore();
+    });
+
+    // Beach Umbrella & Starfish & Scuttling Crab
+    tube([1560, GY - 15], [1595, GY - 275], 12, 12, '#e2d1b3');
+    g.fillStyle = '#ef6b5b';
+    g.beginPath(); g.arc(1595, GY - 265, 145, Math.PI, 0); g.fill();
+    g.fillStyle = '#fff5df';
+    g.beginPath(); g.moveTo(1595, GY - 410); g.quadraticCurveTo(1555, GY - 320, 1525, GY - 265); g.lineTo(1665, GY - 265); g.quadraticCurveTo(1635, GY - 320, 1595, GY - 410); g.fill();
+    // Cute crab scuttling near right foreground
+    const crabX = 1280 + Math.sin(now / 900) * 55;
+    el(crabX, GY + 34, 24, 15, '#e85d4a');
+    el(crabX - 9, GY + 20, 4, 4, '#1e293b'); el(crabX + 9, GY + 20, 4, 4, '#1e293b');
+    // Seashells
+    el(420, GY + 32, 18, 12, '#fff0d8', 0.2);
+    el(1080, GY + 46, 15, 10, '#f7c5cc', -0.3);
+
+    ['guo', 'man', 'lian', 'maple'].forEach((k) => drawActor(k, now));
+    drawPeaSack(1450, GY + 12);
+  }
+
+  // ── WORLD 5: Snowy Pine Forest & Snowman (Segment 3b) ──
+  const FLAKES = Array.from({ length: 90 }, (_, i) => ({
+    x: (i * 211) % 2400 - 200,
+    y: (i * 137) % 1080,
+    r: 2.5 + (i % 4) * 1.4,
+    sp: 0.045 + (i % 5) * 0.014
+  }));
+
+  function drawWorldSnow(now) {
+    const sky = g.createLinearGradient(0, -180, 0, GY);
+    sky.addColorStop(0, '#5a80ad'); sky.addColorStop(0.65, '#b6d2e8'); sky.addColorStop(1, '#eaf4fb');
+    g.fillStyle = sky; g.fillRect(-600, -400, 3120, 1800);
+
+    // Snow-capped peaks
+    [[-120, 420], [580, 500], [1340, 460], [2020, 430]].forEach(([mx, mh]) => {
+      poly([[mx - 420, GY - 90], [mx, GY - 90 - mh], [mx + 420, GY - 90]], '#98b4d0');
+      poly([[mx - 150, GY - 90 - mh * 0.64], [mx, GY - 90 - mh], [mx + 150, GY - 90 - mh * 0.64], [mx + 45, GY - 90 - mh * 0.56], [mx - 40, GY - 90 - mh * 0.68]], '#f4f9fd');
+    });
+
+    // Snow-dusted pine trees
+    [120, 310, 1580, 1790].forEach((px, idx) => {
+      const h = 240 + (idx % 2) * 55;
+      g.fillStyle = '#6d4c3d'; g.fillRect(px - 14, GY - 110, 28, 70);
+      for (let t = 0; t < 3; t++) {
+        const y0 = GY - 105 - t * (h * 0.28);
+        const w = 105 - t * 22;
+        poly([[px - w, y0], [px, y0 - h * 0.42], [px + w, y0]], '#3f6e5c');
+        poly([[px - w * 0.52, y0 - h * 0.20], [px, y0 - h * 0.42], [px + w * 0.52, y0 - h * 0.20]], '#f2f8fc');
+      }
+    });
+
+    // Snowy ground hills
+    g.fillStyle = '#eef6fc'; g.fillRect(-600, GY - 100, 3120, 720);
+    el(TX, GY + 15, 920, 70, '#e0eef8');
+
+    // Adorable 3-tier Snowman in center-right!
+    const smX = 1140, smY = GY + 4;
+    el(smX, smY + 4, 82, 16, 'rgba(65,98,132,0.2)');
+    el(smX, smY - 58, 66, 60, '#ffffff');
+    el(smX, smY - 142, 48, 46, '#ffffff');
+    el(smX, smY - 208, 34, 32, '#ffffff');
+    // Red knitted scarf & carrot nose & coal eyes
+    g.fillStyle = '#e05353'; g.beginPath(); g.roundRect(smX - 38, smY - 182, 76, 16, 8); g.fill();
+    g.beginPath(); g.roundRect(smX + 12, smY - 172, 16, 48, 7); g.fill();
+    poly([[smX, smY - 208], [smX + 34, smY - 202], [smX, smY - 196]], '#f58220');
+    el(smX - 11, smY - 216, 4.5, 4.5, '#1e293b'); el(smX + 11, smY - 216, 4.5, 4.5, '#1e293b');
+    tube([smX - 44, smY - 148], [smX - 96, smY - 186], 6, 5, '#6b4c3b');
+    tube([smX + 44, smY - 148], [smX + 94, smY - 180], 6, 5, '#6b4c3b');
+
+    ['guo', 'man', 'lian', 'maple'].forEach((k) => drawActor(k, now));
+
+    // Gently falling snowflakes
+    g.fillStyle = 'rgba(255,255,255,0.88)';
+    FLAKES.forEach((f) => {
+      const fy = (f.y + now * f.sp) % (H + 80) - 40;
+      const fx = f.x + Math.sin(now / 700 + f.y) * 24;
+      el(fx, fy, f.r, f.r, 'rgba(255,255,255,0.88)');
+    });
+  }
+
+  // ── WORLD 6a: Rainy Path with Umbrellas (Segment 3c) ──
+  function drawWorldRain(now) {
+    const sky = g.createLinearGradient(0, -180, 0, GY);
+    sky.addColorStop(0, '#3a4e68'); sky.addColorStop(0.65, '#698099'); sky.addColorStop(1, '#9ab0bf');
+    g.fillStyle = sky; g.fillRect(-600, -400, 3120, 1800);
+    // Rain clouds
+    for (let i = 0; i < 6; i++) {
+      const cx = ((now / 55 + i * 440) % 2600) - 300;
+      el(cx, 130 + (i % 2) * 45, 160, 56, 'rgba(72, 90, 114, 0.72)');
+    }
+    // Wet green hillside & rain path
+    g.fillStyle = '#53785a'; g.fillRect(-600, GY - 110, 3120, 740);
+    el(TX, GY + 24, 880, 56, '#6e7c82');
+    // Spaceship waiting on right
+    drawSpaceship(1650, GY - 140, 0.80, 0, 1, now);
+    // Expanding rain ripples in puddles
+    [460, 820, 1190].forEach((px, i) => {
+      const rp = ((now / 900 + i * 0.35) % 1);
+      g.strokeStyle = `rgba(218, 238, 250, ${(1 - rp) * 0.65})`; g.lineWidth = 3;
+      g.beginPath(); g.ellipse(px, GY + 26 + (i % 2) * 14, 18 + rp * 54, 6 + rp * 16, 0, 0, Math.PI * 2); g.stroke();
+    });
+
+    ['guo', 'man', 'lian', 'maple'].forEach((k) => drawActor(k, now));
+
+    // Colorful Umbrellas hovering over characters!
+    if (S.umbrellaOn > 0.05) {
+      const uCols = { guo: '#7eb856', man: '#a682d6', lian: '#e87696', maple: '#e89d3c' };
+      ['guo', 'man', 'lian', 'maple'].forEach((k) => {
+        const a = S.actors[k];
+        if (!a || a.vis < 0.1) return;
+        const ux = a.x, uy = GY + a.y - a.hop - 395;
+        g.save(); g.globalAlpha = S.umbrellaOn * a.vis;
+        tube([ux, uy], [ux, uy + 145], 6, 6, '#334155');
+        g.fillStyle = uCols[k];
+        g.beginPath(); g.arc(ux, uy + 16, 108, Math.PI, 0); g.fill();
+        g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 3; g.stroke();
+        g.restore();
+      });
+    }
+
+    // Slanted falling rain streaks
+    g.strokeStyle = 'rgba(215, 236, 252, 0.56)'; g.lineWidth = 2.6;
+    g.beginPath();
+    for (let i = 0; i < 110; i++) {
+      const rx = ((i * 193 + now * 0.18) % 2400) - 200;
+      const ry = ((i * 127 + now * 1.15) % 1200) - 100;
+      g.moveTo(rx, ry); g.lineTo(rx - 14, ry + 38);
+    }
+    g.stroke();
+  }
+
+  // ── WORLD 6b: Cozy Spaceship Kitchen — Pea Soup & Salted Cucumber Osmosis! (Segment 3d) ──
+  function drawWorldKitchen(now) {
+    // Warm curved spaceship cabin interior
+    const wall = g.createLinearGradient(0, 0, 0, H);
+    wall.addColorStop(0, '#302744'); wall.addColorStop(0.55, '#4c3e66'); wall.addColorStop(1, '#3c3152');
+    g.fillStyle = wall; g.fillRect(-600, -400, 3120, 1800);
+    // Warm overhead pendant lamps
+    [600, 1320].forEach((lx) => {
+      tube([lx, -20], [lx, 120], 6, 6, '#8c7ea6');
+      glow(lx, 175, 240, '#ffdf9a', 0.45);
+      g.fillStyle = '#f2c166'; g.beginPath(); g.arc(lx, 155, 48, Math.PI, 0); g.fill();
+    });
+    // Round Starry Porthole Window in center-back
+    g.save();
+    g.beginPath(); g.arc(TX, 320, 145, 0, Math.PI * 2); g.fillStyle = '#141736'; g.fill();
+    g.clip();
+    STARS.slice(0, 35).forEach((s) => el(TX - 145 + (s.x % 290), 175 + (s.y % 290), s.r, s.r, '#fff5d6'));
+    drawEarthGlobe(TX + 46, 360, 72, now);
+    g.restore();
+    g.strokeStyle = '#9aaeb8'; g.lineWidth = 18; g.beginPath(); g.arc(TX, 320, 148, 0, Math.PI * 2); g.stroke();
+
+    // Wooden Cabin Floor
+    g.fillStyle = '#5e463a'; g.fillRect(-600, GY - 90, 3120, 700);
+
+    // Actors standing behind the kitchen counter
+    ['guo', 'man', 'lian', 'maple'].forEach((k) => drawActor(k, now));
+
+    // Foreground Kitchen Island Counter
+    g.fillStyle = '#b9cbd3'; g.beginPath(); g.roundRect(380, GY - 155, 1160, 195, 18); g.fill();
+    g.fillStyle = '#e0ebf0'; g.fillRect(380, GY - 155, 1160, 26);
+
+    // Left: Steaming Pea Soup Pot!
+    const potX = 630, potY = GY - 155;
+    // Rising steam curls
+    for (let i = 0; i < 4; i++) {
+      const ph = ((now / 1400 + i * 0.25) % 1);
+      g.save(); g.globalAlpha = (1 - ph) * 0.55;
+      el(potX - 36 + i * 24 + Math.sin(now / 360 + i) * 12, potY - 90 - ph * 110, 16 + ph * 14, 14 + ph * 10, '#fff7e6');
+      g.restore();
+    }
+    g.fillStyle = '#64748b'; g.beginPath(); g.roundRect(potX - 88, potY - 92, 176, 92, [8, 8, 22, 22]); g.fill();
+    el(potX, potY - 92, 88, 18, '#8cc44f');
+    // Bubbling green peas on soup surface
+    [-46, -16, 18, 48].forEach((dx, i) => {
+      const bob = Math.sin(now / 260 + i * 1.4) * 4;
+      el(potX + dx, potY - 92 + bob, 11, 9, '#b5e374');
+    });
+
+    // Center-Right: Salted Cucumber Osmosis Bowl!
+    const bx = 1045, by = GY - 155;
+    // Glass bowl with pooled osmosis water rising as S.cucumberSalt -> 1!
+    g.fillStyle = 'rgba(186, 230, 253, 0.36)';
+    g.beginPath(); g.arc(bx, by - 58, 78, 0, Math.PI); g.closePath(); g.fill();
+    if (S.cucumberSalt > 0.02) {
+      g.save();
+      g.beginPath(); g.arc(bx, by - 58, 73, 0, Math.PI); g.clip();
+      const wh = 48 * S.cucumberSalt;
+      g.fillStyle = 'rgba(125, 211, 252, 0.72)';
+      g.fillRect(bx - 80, by - wh + 14, 160, wh + 10);
+      g.restore();
+    }
+    // Cucumber slices shrinking slightly as salt pulls out water!
+    const shrink = 1 - S.cucumberSalt * 0.24;
+    [-34, -10, 14, 36].forEach((dx, i) => {
+      el(bx + dx, by - 46 + (i % 2) * 12, 20 * shrink, 13 * shrink, '#4d9a4c', (i - 1.5) * 0.25);
+      el(bx + dx, by - 46 + (i % 2) * 12, 13 * shrink, 8 * shrink, '#c9f0b4', (i - 1.5) * 0.25);
+    });
+    // Salt crystals glittering on top
+    if (S.cucumberSalt > 0.05) {
+      for (let i = 0; i < 12; i++) el(bx - 42 + (i * 19) % 86, by - 64 + (i * 11) % 26, 2.8, 2.8, '#ffffff');
+    }
+    g.strokeStyle = 'rgba(255,255,255,0.68)'; g.lineWidth = 4;
+    g.beginPath(); g.arc(bx, by - 58, 78, 0, Math.PI); g.stroke();
+    // Salt shaker next to bowl
+    g.fillStyle = '#f8fafc'; g.beginPath(); g.roundRect(bx + 102, by - 54, 28, 54, 7); g.fill();
+    g.fillStyle = '#94a3b8'; g.beginPath(); g.roundRect(bx + 100, by - 64, 32, 12, 4); g.fill();
+  }
+
+  // ── WORLD 7: Leaf House Settlement & 3-Row Pea Field (Segments 4 & 6, Dynamic Time-of-Day!) ──
+  function rgbLerp(c1, c2, t) {
+    const r = Math.round(lerp(c1[0], c2[0], t));
+    const gr = Math.round(lerp(c1[1], c2[1], t));
+    const b = Math.round(lerp(c1[2], c2[2], t));
+    return `rgb(${r},${gr},${b})`;
+  }
+
+  function drawWorldFarm(now) {
+    // S.tod: 0.30 = bright morning/day, 0.78 = golden amber sunset, 1.0 = twilight night
+    const sunMix = clamp((S.tod - 0.36) / 0.42);
+    const nightMix = clamp((S.tod - 0.76) / 0.24);
+    const topCol = nightMix > 0.01
+      ? rgbLerp([186, 102, 118], [26, 24, 68], nightMix)
+      : rgbLerp([96, 178, 224], [186, 102, 118], sunMix);
+    const midCol = nightMix > 0.01
+      ? rgbLerp([244, 166, 114], [74, 58, 118], nightMix)
+      : rgbLerp([184, 228, 238], [244, 166, 114], sunMix);
+    const botCol = nightMix > 0.01
+      ? rgbLerp([255, 214, 148], [116, 86, 138], nightMix)
+      : rgbLerp([242, 238, 208], [255, 214, 148], sunMix);
+
+    const sky = g.createLinearGradient(0, -180, 0, GY);
+    sky.addColorStop(0, topCol); sky.addColorStop(0.62, midCol); sky.addColorStop(1, botCol);
+    g.fillStyle = sky; g.fillRect(-600, -400, 3120, 1800);
+
+    // Stars emerge during twilight
+    if (nightMix > 0.08) {
+      STARS.forEach((s) => {
+        const a = nightMix * (0.4 + 0.6 * Math.abs(Math.sin(now / 740 + s.ph)));
+        el(s.x, s.y, s.r, s.r, `rgba(255,244,214,${a.toFixed(2)})`);
+      });
+    }
+
+    // Arcing Sun / Sunset Disc
+    const sunX = lerp(340, 1520, clamp((S.tod - 0.2) / 0.72));
+    const sunY = 420 - Math.sin(clamp((S.tod - 0.12) / 0.8) * Math.PI) * 280;
+    if (nightMix < 0.85) {
+      const sa = 1 - nightMix;
+      glow(sunX, sunY, 320, sunMix > 0.4 ? '#ffae66' : '#fff0b2', 0.82 * sa);
+      el(sunX, sunY, 68, 68, sunMix > 0.4 ? '#ffb868' : '#fde283');
+    }
+
+    for (let i = 0; i < 4; i++) {
+      const cx = ((now / 48 + i * 560) % 2700) - 350;
+      g.save(); g.globalAlpha = 0.85 - nightMix * 0.55;
+      drawCloud(cx, 150 + (i % 2) * 65, 1.15);
+      g.restore();
+    }
+
+    // Rolling hills tinted by time of day
+    const hill1 = nightMix > 0.01 ? rgbLerp([148, 146, 102], [58, 76, 86], nightMix) : rgbLerp([166, 206, 144], [148, 146, 102], sunMix);
+    const hill2 = nightMix > 0.01 ? rgbLerp([128, 134, 86], [46, 66, 74], nightMix) : rgbLerp([142, 192, 114], [128, 134, 86], sunMix);
+    [[-200, 240], [660, 315], [1560, 265], [2280, 300]].forEach(([hx, hh]) => {
+      g.fillStyle = hill1; g.beginPath(); g.moveTo(hx - 820, GY - 60); g.quadraticCurveTo(hx, GY - hh - 150, hx + 820, GY - 60); g.closePath(); g.fill();
+    });
+    [[-120, 175], [960, 165], [1820, 195]].forEach(([hx, hh]) => {
+      g.fillStyle = hill2; g.beginPath(); g.moveTo(hx - 820, GY - 50); g.quadraticCurveTo(hx, GY - hh - 125, hx + 820, GY - 50); g.closePath(); g.fill();
+    });
+
+    // Meadow ground
+    const gnd = nightMix > 0.01 ? rgbLerp([124, 142, 82], [44, 68, 66], nightMix) : rgbLerp([138, 190, 102], [124, 142, 82], sunMix);
+    g.fillStyle = gnd; g.fillRect(-600, GY - 105, 3120, 760);
+
+    // Transplanted Pierent Leaf House on the left hill!
+    if (S.houseAlpha > 0.02) {
+      g.save(); g.globalAlpha = S.houseAlpha;
+      // Soft chimney hearth puffs
+      for (let i = 0; i < 3; i++) {
+        const ph = ((now / 2200 + i * 0.33) % 1);
+        g.save(); g.globalAlpha *= (1 - ph) * 0.45;
+        el(365 + ph * 45, GY - 480 - ph * 110, 18 + ph * 22, 14 + ph * 16, '#fff3dc');
+        g.restore();
+      }
+      drawLeafHouse(330, GY - 56 + S.houseDropY, 1.38, '#588d67', '#467454', -0.02);
+      g.restore();
+    }
+
+    // Wooden Garden Fence in back
+    g.fillStyle = '#9a714f';
+    g.fillRect(580, GY - 118, 860, 10); g.fillRect(580, GY - 90, 860, 10);
+    for (let x = 600; x <= 1420; x += 90) g.fillRect(x, GY - 134, 16, 62);
+
+    // 3 Rows of Pea Garden Beds (Growing from 0 -> 1!)
+    const rows = [
+      { y: GY - 42, x0: 660, cnt: 5, sc: 0.72 },
+      { y: GY - 10, x0: 630, cnt: 6, sc: 0.85 },
+      { y: GY + 24, x0: 600, cnt: 6, sc: 0.96 }
+    ];
+    rows.forEach((row, rIdx) => {
+      // Tilled dark soil bed
+      el(row.x0 + row.cnt * 64, row.y + 8, row.cnt * 76, 15, '#6e4e38');
+      for (let i = 0; i < row.cnt; i++) {
+        const px = row.x0 + i * 128;
+        const gProg = clamp((S.farmGrow - rIdx * 0.06 - i * 0.015) * 1.25);
+        if (gProg < 0.03) {
+          // Planted seed mound
+          el(px, row.y + 2, 10, 5, '#593d2b');
+          continue;
+        }
+        // Bamboo trellis stake
+        if (gProg > 0.25) tube([px, row.y + 4], [px, row.y - 210 * row.sc * clamp(gProg * 1.2)], 5, 4, '#c4a673');
+        const vh = 205 * row.sc * gProg;
+        const sw = Math.sin(now / 1100 + i + rIdx) * 6 * gProg;
+        g.strokeStyle = '#6da84b'; g.lineWidth = 6 * row.sc; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(px, row.y + 2); g.quadraticCurveTo(px + sw, row.y - vh * 0.5, px + sw * 1.2, row.y - vh); g.stroke();
+        // Leaves
+        const nLeaves = Math.floor(gProg * 5);
+        for (let l = 1; l <= nLeaves; l++) {
+          const lt = l / 5.2, dir = l % 2 ? 1 : -1;
+          el(px + sw * lt + dir * 18 * row.sc, row.y - vh * lt, 18 * row.sc, 8 * row.sc, l % 2 ? '#84be5a' : '#6fa848', dir * -0.35);
+        }
+        // Purple & White Mendelian Pea Blossoms!
+        if (gProg > 0.65) {
+          const fSc = clamp((gProg - 0.65) / 0.25) * 0.62 * row.sc;
+          if ((i + rIdx) % 3 === 0) {
+            // White pea flower
+            g.save(); g.translate(px + 16 * row.sc, row.y - vh * 0.84); g.scale(fSc, fSc);
+            el(0, -10, 16, 14, '#fffdf5'); el(-9, 2, 10, 11, '#f4f0e0', -0.3); el(9, 2, 10, 11, '#f4f0e0', 0.3);
+            g.restore();
+          } else {
+            drawPeaFlower(px + 16 * row.sc, row.y - vh * 0.84, fSc, 0.15);
+          }
+        }
+        // Plump Hanging Pods!
+        if (gProg > 0.82) {
+          const pSc = clamp((gProg - 0.82) / 0.18) * 0.58 * row.sc;
+          drawHangingPod(px - 15 * row.sc, row.y - vh * 0.58, pSc, -0.18);
+        }
+      }
+    });
+
+    // Wooden Crate with Open Ancient Book on right side of field (foreshadows Segment 7!)
+    const cx = 1585, cy = GY + 6;
+    g.fillStyle = '#8b6240'; g.beginPath(); g.roundRect(cx - 72, cy - 84, 144, 84, 8); g.fill();
+    g.strokeStyle = '#69472c'; g.lineWidth = 4; g.strokeRect(cx - 64, cy - 76, 128, 68);
+    // Open book resting on crate
+    g.fillStyle = '#7a3f33'; g.beginPath(); g.roundRect(cx - 58, cy - 96, 116, 16, 4); g.fill();
+    g.fillStyle = '#f6ebd0'; g.beginPath(); g.moveTo(cx, cy - 94); g.quadraticCurveTo(cx - 28, cy - 110, cx - 54, cy - 98); g.lineTo(cx - 54, cy - 86); g.lineTo(cx + 54, cy - 86); g.lineTo(cx + 54, cy - 98); g.quadraticCurveTo(cx + 28, cy - 110, cx, cy - 94); g.fill();
+
+    // Actors
+    ['guo', 'man', 'lian', 'maple'].forEach((k) => drawActor(k, now));
+
+    // Watering shower droplets when S.watering > 0
+    if (S.watering > 0.05) {
+      g.save(); g.globalAlpha = S.watering;
+      g.strokeStyle = '#7dd3fc'; g.lineWidth = 3.5; g.lineCap = 'round';
+      for (let i = 0; i < 24; i++) {
+        const dp = ((now / 420 + i * 0.13) % 1);
+        const wx = 720 + (i * 27) % 340;
+        const wy = GY - 230 + dp * 220;
+        g.beginPath(); g.moveTo(wx, wy); g.lineTo(wx + 6, wy + 18); g.stroke();
+      }
+      g.restore();
+    }
+
+    // Fluttering Butterfly visiting the purple pea flowers!
+    if (S.butterflyAlpha > 0.02) {
+      const bx = lerp(520, 1460, S.butterflyT);
+      const by = GY - 235 + Math.sin(S.butterflyT * Math.PI * 5) * 44;
+      const flap = Math.abs(Math.sin(now / 72));
+      g.save(); g.globalAlpha = S.butterflyAlpha;
+      g.translate(bx, by);
+      el(-12 * flap, -8, 18 * flap, 13, '#f7c244', -0.4);
+      el(12 * flap, -8, 18 * flap, 13, '#f7c244', 0.4);
+      el(-9 * flap, 8, 12 * flap, 10, '#f09436', 0.3);
+      el(9 * flap, 8, 12 * flap, 10, '#f09436', -0.3);
+      el(0, 0, 3.5, 13, '#3b2416');
+      g.restore();
+    }
+
+    // Segment 6: Dried Pea Seeds in Guoguo's Hand & Photo Fan in Lian's Hand
+    if (S.seedHandAlpha > 0.05) {
+      const [, , w] = getArmPointsWorld('guo', 1);
+      g.save(); g.globalAlpha = S.seedHandAlpha;
+      [[-10, -8], [4, -12], [14, -4], [-2, 4]].forEach(([dx, dy]) => {
+        el(w[0] + dx, w[1] + dy, 8, 8, '#c5be74');
+        el(w[0] + dx - 2.5, w[1] + dy - 2.5, 2.5, 2, '#f4f0c4');
+      });
+      g.restore();
+    }
+    if (S.photoFanAlpha > 0.05) {
+      const [, , w] = getArmPointsWorld('lian', 0);
+      g.save(); g.globalAlpha = S.photoFanAlpha;
+      [-0.28, -0.05, 0.20].forEach((rot, i) => {
+        g.save(); g.translate(w[0] - 8, w[1] - 10); g.rotate(rot);
+        g.fillStyle = '#fffdf5'; g.fillRect(-24, -34, 48, 56);
+        g.fillStyle = ['#7ec8e3', '#95c972', '#f4b47c'][i]; g.fillRect(-20, -30, 40, 36);
+        g.restore();
+      });
+      g.restore();
+    }
+  }
+
+  // ── WORLD 8: 35mm Cinema Film Reel Gallery (Segment 5!) ──
+  const REEL_FRAMES = [
+    { tag: '七上 1-2', title: '複式顯微鏡觀察細胞', bg: '#203a52', icon: 'microscope' },
+    { tag: '七上 1-4', title: '植物無「器官系統」', bg: '#254a3c', icon: 'levels' },
+    { tag: '七上 2-3', title: '葉綠體光合作用工廠', bg: '#1e4d34', icon: 'photo' },
+    { tag: '七上 3-4', title: '心肺雙循環與紅血球', bg: '#4e2436', icon: 'heart' },
+    { tag: '七上 4-2', title: '脊髓縮手反射 vs 接尺', bg: '#3e2c59', icon: 'reflex' },
+    { tag: '七下 2-2', title: '孟德爾豌豆紫白花遺傳', bg: '#452b54', icon: 'mendel' },
+    { tag: '七下 4-3', title: '菜園食物網 10% 能量塔', bg: '#2c4728', icon: 'pyramid' },
+    { tag: '七下 5-2', title: '生物多樣性與永續地球', bg: '#1d4356', icon: 'earth' }
+  ];
+
+  function drawReelArt(icon, cx, cy, now) {
+    if (icon === 'microscope') {
+      // Onion skin cell grid with stained nuclei
+      for (let r = -1; r <= 1; r++) for (let c = -1; c <= 1; c++) {
+        const x = cx + c * 74 + (r % 2) * 18, y = cy + r * 46;
+        g.strokeStyle = '#9be3a8'; g.lineWidth = 3; g.strokeRect(x - 34, y - 20, 68, 40);
+        el(x + 8, y, 8, 8, '#fde083');
+      }
+    } else if (icon === 'levels') {
+      ['細胞', '組織', '器官', '個體'].forEach((lbl, i) => {
+        const x = cx - 105 + i * 70;
+        el(x, cy, 24, 24, ['#7dd3fc', '#86efac', '#fde083', '#f9a8d4'][i]);
+        g.fillStyle = '#0f172a'; g.font = '800 15px "Noto Sans TC", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(lbl, x, cy + 1);
+      });
+    } else if (icon === 'photo') {
+      el(cx, cy, 92, 54, '#5fa852');
+      el(cx - 26, cy - 8, 22, 12, '#86efac'); el(cx + 20, cy + 10, 22, 12, '#86efac');
+      glow(cx - 75, cy - 52, 48, '#fde083', 0.85); el(cx - 75, cy - 52, 18, 18, '#fde083');
+      g.fillStyle = '#fff'; g.font = '800 16px "Noto Sans TC", sans-serif'; g.textAlign = 'center';
+      g.fillText('光能 + CO₂ + H₂O → 葡萄糖 + O₂', cx, cy + 68);
+    } else if (icon === 'heart') {
+      el(cx - 22, cy - 6, 30, 34, '#e11d48'); el(cx + 22, cy - 6, 30, 34, '#2563eb');
+      g.strokeStyle = '#fda4af'; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy - 2, 68, 0, Math.PI * 2); g.stroke();
+      const ang = now / 450;
+      el(cx + Math.cos(ang) * 68, cy - 2 + Math.sin(ang) * 68, 9, 9, '#ff5c77');
+    } else if (icon === 'reflex') {
+      // Steaming hot pot + lightning bolt reflex arc!
+      g.fillStyle = '#94a3b8'; g.beginPath(); g.roundRect(cx - 98, cy - 10, 74, 46, 8); g.fill();
+      poly([[cx - 10, cy - 20], [cx + 18, cy - 42], [cx + 6, cy - 6], [cx + 38, cy - 16], [cx - 2, cy + 28], [cx + 8, cy - 2]], '#fde047');
+      g.fillStyle = '#f8fafc'; g.font = '800 16px "Noto Sans TC", sans-serif'; g.textAlign = 'center';
+      g.fillText('脊髓瞬間縮手 ⚡', cx + 56, cy + 44);
+    } else if (icon === 'mendel') {
+      drawPeaFlower(cx - 56, cy - 8, 1.35, -0.1);
+      g.save(); g.translate(cx + 56, cy - 8); g.scale(1.35, 1.35);
+      el(0, -14, 18, 16, '#fffdf5'); el(-11, 2, 11, 13, '#efeae0', -0.35); el(11, 2, 11, 13, '#efeae0', 0.35);
+      g.restore();
+      g.fillStyle = '#fde68a'; g.font = '800 17px "Noto Sans TC", sans-serif'; g.textAlign = 'center';
+      g.fillText('Tt × Tt → 3 : 1', cx, cy + 56);
+    } else if (icon === 'pyramid') {
+      const cols = ['#84cc16', '#facc15', '#fb923c', '#f87171'];
+      const lbls = ['豌豆 100%', '菜青蟲 10%', '麻雀 1%', '老鷹 0.1%'];
+      for (let i = 0; i < 4; i++) {
+        const w = 115 - i * 24, y = cy + 46 - i * 32;
+        poly([[cx - w, y], [cx + w, y], [cx + w - 18, y - 28], [cx - w + 18, y - 28]], cols[i]);
+        g.fillStyle = '#0f172a'; g.font = '800 13.5px "Noto Sans TC", sans-serif'; g.textAlign = 'center';
+        g.fillText(lbls[i], cx, y - 10);
+      }
+    } else {
+      drawEarthGlobe(cx, cy, 56, now);
+    }
+  }
+
+  function drawWorldFilmReel(now) {
+    // Warm darkroom screening backdrop
+    const bg = g.createRadialGradient(TX, 400, 80, TX, 460, 1150);
+    bg.addColorStop(0, '#3e2948'); bg.addColorStop(0.65, '#1e1429'); bg.addColorStop(1, '#100a18');
+    g.fillStyle = bg; g.fillRect(-600, -400, 3120, 1800);
+
+    // Spinning Cinema Projector Reels in top corners
+    [[210, 150, 1], [1710, 150, -1]].forEach(([rx, ry, dir]) => {
+      g.save(); g.translate(rx, ry); g.rotate((now / 1200) * dir);
+      g.strokeStyle = 'rgba(246, 198, 103, 0.35)'; g.lineWidth = 10;
+      g.beginPath(); g.arc(0, 0, 86, 0, Math.PI * 2); g.stroke();
+      for (let i = 0; i < 4; i++) {
+        g.rotate(Math.PI / 2);
+        el(42, 0, 18, 18, 'rgba(246, 198, 103, 0.22)');
+      }
+      g.restore();
+    });
+
+    // Giant Horizontal 35mm Cinema Filmstrip Band!
+    const bandY = 230, bandH = 380;
+    g.fillStyle = '#120f17'; g.fillRect(-400, bandY, 2720, bandH);
+    // Sprocket holes moving with S.reelPos
+    const scrollPx = S.reelPos * 2380;
+    for (let sx = -400 - (scrollPx % 64); sx < 2400; sx += 64) {
+      g.fillStyle = '#efe2c6';
+      g.beginPath(); g.roundRect(sx, bandY + 14, 34, 20, 4); g.fill();
+      g.beginPath(); g.roundRect(sx, bandY + bandH - 34, 34, 20, 4); g.fill();
+    }
+
+    // Filmstrip Frames (Illustrated Curriculum Frames + Any Live Captured Polaroids!)
+    const fw = 360, fh = 282, gap = 42;
+    const baseX = 240 - scrollPx;
+    REEL_FRAMES.forEach((fr, idx) => {
+      const fx = baseX + idx * (fw + gap);
+      const fy = bandY + 49;
+      if (fx + fw < -200 || fx > 2120) return;
+      const isFocus = Math.round(S.reelFocus) === idx;
+      g.save();
+      if (isFocus) glow(fx + fw / 2, fy + fh / 2, 240, '#f6c667', 0.45);
+      g.fillStyle = fr.bg; g.beginPath(); g.roundRect(fx, fy, fw, fh, 12); g.fill();
+      g.strokeStyle = isFocus ? '#fde047' : 'rgba(255,244,218,0.45)'; g.lineWidth = isFocus ? 6 : 3; g.stroke();
+      // Frame number + tag
+      g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.roundRect(fx + 14, fy + 12, 108, 28, 14); g.fill();
+      g.fillStyle = '#fde68a'; g.font = '800 16px "Noto Sans TC", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(`#${String(idx * 7 + 1).padStart(2, '0')} ${fr.tag}`, fx + 68, fy + 26);
+      // Bespoke science illustration
+      drawReelArt(fr.icon, fx + fw / 2, fy + fh / 2 - 4, now);
+      // Caption strip
+      g.fillStyle = 'rgba(14, 10, 22, 0.72)'; g.fillRect(fx, fy + fh - 44, fw, 44);
+      g.fillStyle = '#fff'; g.font = '800 20px "Noto Sans TC", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(fr.title, fx + fw / 2, fy + fh - 22);
+      g.restore();
+    });
+
+    // Subtle darkroom wooden floor & characters watching the film reel!
+    g.fillStyle = '#241932'; g.fillRect(-600, GY - 15, 3120, 420);
+    ['guo', 'man', 'lian', 'maple'].forEach((k) => drawActor(k, now));
+  }
+
+  // ── WORLD 9: Midnight Quietude, Climbing Pea Vine Lighting 4 Gems & Golden Dawn Finale (Segment 7!) ──
+  function drawWorldNightBookVine(now) {
+    const d = S.dawn; // 0 = starry midnight, 1 = golden rose morning
+    const topC = rgbLerp([14, 16, 48], [108, 174, 226], d);
+    const midC = rgbLerp([38, 34, 84], [244, 194, 164], d);
+    const botC = rgbLerp([64, 54, 102], [255, 240, 198], d);
+    const sky = g.createLinearGradient(0, -180, 0, GY);
+    sky.addColorStop(0, topC); sky.addColorStop(0.62, midC); sky.addColorStop(1, botC);
+    g.fillStyle = sky; g.fillRect(-600, -400, 3120, 1800);
+
+    // Stars fade as dawn rises
+    if (d < 0.85) {
+      STARS.forEach((s) => {
+        const a = (1 - d) * (0.45 + 0.55 * Math.abs(Math.sin(now / 720 + s.ph)));
+        el(s.x, s.y, s.r, s.r, `rgba(255,244,218,${a.toFixed(2)})`);
+      });
+    }
+
+    // Rising Dawn Sun behind hills!
+    if (d > 0.05) {
+      const sy = lerp(GY - 30, 260, d);
+      glow(TX, sy, 460 * d, '#ffe49e', 0.85 * d);
+      el(TX, sy, 86 * d, 86 * d, '#fff1b8');
+    } else {
+      // Crescent moon at midnight
+      glow(1560, 170, 190, '#fff2c4', 0.32);
+      el(1560, 170, 56, 56, '#fbf0cc');
+      el(1582, 156, 48, 48, topC);
+    }
+
+    // Rolling hills & cozy Leaf House in background
+    const hc = rgbLerp([34, 54, 62], [148, 196, 120], d);
+    g.fillStyle = hc; g.fillRect(-600, GY - 150, 3120, 820);
+    drawLeafHouse(310, GY - 120, 1.15, d > 0.4 ? '#5c9168' : '#3a6258', d > 0.4 ? '#4b7a56' : '#2d4f48', -0.02);
+
+    // Hero Wooden Crate & Close-Up Open Ancient Pierent Book in Center!
+    const bx = TX, by = GY - 30;
+    g.fillStyle = rgbLerp([76, 52, 38], [148, 102, 68], d);
+    g.beginPath(); g.roundRect(bx - 390, by - 120, 780, 210, 14); g.fill();
+    g.strokeStyle = rgbLerp([54, 36, 26], [112, 74, 48], d); g.lineWidth = 6;
+    g.strokeRect(bx - 372, by - 104, 744, 178);
+
+    // Open Leather Book Cover & Large Cream Parchment Spread!
+    g.fillStyle = '#6c342a';
+    g.beginPath(); g.roundRect(bx - 320, by - 390, 640, 300, 14); g.fill();
+    // Left & Right Parchment Pages
+    g.fillStyle = rgbLerp([224, 210, 178], [250, 240, 214], d);
+    g.beginPath(); g.roundRect(bx - 300, by - 374, 294, 268, 8); g.fill();
+    g.fillStyle = rgbLerp([212, 197, 164], [244, 232, 202], d);
+    g.beginPath(); g.roundRect(bx + 6, by - 374, 294, 268, 8); g.fill();
+    // Center book spine shadow
+    g.fillStyle = 'rgba(72, 42, 28, 0.25)'; g.fillRect(bx - 8, by - 374, 16, 268);
+
+    // 4 Faded Gem Outlines inside the Open Book Pages!
+    const pageGems = [
+      { x: bx - 210, y: by - 260, name: '長明石', sub: '光合能量', col: '#ffdf78' },
+      { x: bx - 88,  y: by - 210, name: '無影石', sub: '感應恆定', col: '#8ff0e4' },
+      { x: bx + 92,  y: by - 210, name: '流轉石', sub: '遺傳循環', col: '#7ec8ff' },
+      { x: bx + 214, y: by - 260, name: '沉眠石', sub: '休眠適應', col: '#f5b57c' }
+    ];
+    pageGems.forEach((pg, i) => {
+      const bl = S.gemBloom[i] || 0;
+      g.save();
+      if (bl > 0.02) {
+        glow(pg.x, pg.y, 118 * bl, pg.col, 0.85 * bl);
+      }
+      // Dashed ancient outline
+      g.strokeStyle = bl > 0.2 ? pg.col : 'rgba(110, 82, 58, 0.55)';
+      g.lineWidth = bl > 0.2 ? 4 : 2.5;
+      g.setLineDash(bl > 0.6 ? [] : [6, 5]);
+      g.beginPath(); g.arc(pg.x, pg.y, 38, 0, Math.PI * 2); g.stroke();
+      g.setLineDash([]);
+      // Glowing botanical blossom blooming right inside the gem outline!
+      if (bl > 0.05) {
+        g.save(); g.translate(pg.x, pg.y); g.scale(bl, bl);
+        for (let p = 0; p < 5; p++) {
+          const ang = (p / 5) * Math.PI * 2 + now / 2600;
+          el(Math.cos(ang) * 16, Math.sin(ang) * 16, 13, 10, pg.col, ang);
+        }
+        el(0, 0, 12, 12, '#ffffff');
+        g.restore();
+      }
+      // Ancient ink label + awakened biology meaning!
+      g.fillStyle = bl > 0.4 ? '#3b2010' : 'rgba(92, 66, 46, 0.72)';
+      g.font = '900 18px "Noto Sans TC", sans-serif'; g.textAlign = 'center';
+      g.fillText(pg.name, pg.x, pg.y + 62);
+      if (bl > 0.5) {
+        g.save(); g.globalAlpha = clamp((bl - 0.5) * 2);
+        g.fillStyle = '#5b21b6'; g.font = '800 14.5px "Noto Sans TC", sans-serif';
+        g.fillText(pg.sub, pg.x, pg.y + 84);
+        g.restore();
+      }
+      g.restore();
+    });
+
+    // Silently Climbing Pea Vine Weaving Across the Open Book! (S.vineProg 0 -> 1)
+    if (S.vineProg > 0.02) {
+      const pts = [
+        [bx - 420, by + 40], [bx - 340, by - 90], [bx - 270, by - 190],
+        [bx - 210, by - 260], [bx - 140, by - 245], [bx - 88, by - 210],
+        [bx, by - 188], [bx + 92, by - 210], [bx + 155, by - 238], [bx + 214, by - 260], [bx + 285, by - 295]
+      ];
+      const maxSeg = (pts.length - 1) * S.vineProg;
+      g.save();
+      g.strokeStyle = '#6db852'; g.lineWidth = 8; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) {
+        if (i <= maxSeg) {
+          g.lineTo(pts[i][0], pts[i][1]);
+        } else if (i - 1 < maxSeg) {
+          const frac = maxSeg - (i - 1);
+          g.lineTo(lerp(pts[i - 1][0], pts[i][0], frac), lerp(pts[i - 1][1], pts[i][1], frac));
+        }
+      }
+      g.stroke();
+      // Little fresh green leaves popping out along the vine
+      for (let i = 1; i < Math.floor(maxSeg); i++) {
+        const [vx, vy] = pts[i];
+        const dir = i % 2 ? 1 : -1;
+        el(vx + dir * 16, vy - 12, 16, 8, '#8ad468', dir * -0.4);
+      }
+      g.restore();
+    }
+
+    // Floating fireflies in midnight quietude
+    if (d < 0.7) {
+      for (let i = 0; i < 16; i++) {
+        const fx = 280 + ((i * 117) % 1360) + Math.sin(now / 950 + i) * 32;
+        const fy = 260 + ((i * 89) % 480) + Math.cos(now / 820 + i) * 24;
+        const fa = (1 - d) * (0.35 + 0.65 * Math.abs(Math.sin(now / 520 + i * 1.4)));
+        glow(fx, fy, 24, '#ffe88a', fa);
+        el(fx, fy, 4, 4, `rgba(255,250,210,${fa.toFixed(2)})`);
+      }
+    }
+
+    // Morning Actors (Manman bursts out at dawn!)
+    ['guo', 'man', 'lian', 'maple'].forEach((k) => drawActor(k, now));
+  }
+
   // ── Live Polaroid Snapshot & Bottom 35mm Cinema Filmstrip ──
   let pendingSnap = false;
   function capturePolaroid() {
@@ -938,12 +1712,32 @@
 
         if (S.scene === 'space') drawWorldSpace(now);
         else if (S.scene === 'earth_wild') drawWorldEarthWild(now);
+        else if (S.scene === 'travel_beach') drawWorldBeach(now);
+        else if (S.scene === 'travel_snow') drawWorldSnow(now);
+        else if (S.scene === 'travel_rain') drawWorldRain(now);
+        else if (S.scene === 'travel_kitchen') drawWorldKitchen(now);
+        else if (S.scene === 'earth_farm') drawWorldFarm(now);
+        else if (S.scene === 'film_reel') drawWorldFilmReel(now);
+        else if (S.scene === 'night_book_vine') drawWorldNightBookVine(now);
         else drawWorldPit(now);
 
         if (pendingSnap) { pendingSnap = false; capturePolaroid(); }
 
-        // Screen-space overlays (filmstrip, camera flash, scene fade)
+        // Screen-space overlays (filmstrip, poetic finale caption, camera flash, scene fade)
         drawFilmstripOverlay(cw, ch);
+        if (S.endCaptionAlpha > 0.02) {
+          g.save();
+          g.setTransform(1, 0, 0, 1, 0, 0);
+          g.globalAlpha = S.endCaptionAlpha;
+          const bw = cw * 0.68, bh = ch * 0.16;
+          g.fillStyle = 'rgba(20, 12, 32, 0.78)';
+          g.beginPath(); g.roundRect((cw - bw) / 2, ch * 0.11, bw, bh, 18); g.fill();
+          g.strokeStyle = 'rgba(246, 198, 103, 0.85)'; g.lineWidth = 3; g.stroke();
+          g.fillStyle = '#fff5d6'; g.font = `900 ${Math.round(ch * 0.052)}px "Noto Sans TC", sans-serif`;
+          g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.fillText('「寶石還沒有找到。——真的嗎？」', cw / 2, ch * 0.19);
+          g.restore();
+        }
         if (S.flash > 0.01) {
           g.setTransform(1, 0, 0, 1, 0, 0);
           g.fillStyle = `rgba(255, 254, 246, ${S.flash.toFixed(3)})`;

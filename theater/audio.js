@@ -1,5 +1,5 @@
-// 皮倫特星球互動探究試片室 v2.0｜雙軌聲音引擎 (theater/audio.js)
-// Track A: 原片風格 Web Audio 四角色語音合成 ＋ 情緒轉折配樂（外星玻璃鐘琴 × 地球陶笛）＋ 擬真音效庫
+// 皮倫特星球互動探究試片室 v2.1｜全 7 段雙軌聲音引擎 (theater/audio.js)
+// Track A: 原片風格 Web Audio 四角色語音合成 ＋ 7 種情緒轉折配樂 ＋ 22 種擬真環境音效庫
 // Track B: 一鍵切換 Web Speech API 繁中語音朗讀（zh-TW）
 // 支援「角色與音效」與「情境配樂」獨立雙滑桿（localStorage 記憶）
 
@@ -11,7 +11,7 @@
     fxVol: 75,          // 0..100
     bgmVol: 65,         // 0..100
     muted: false,
-    theme: 'pit',       // 'pit' | 'space' | 'earth' | 'end'
+    theme: 'pit',       // 'pit' | 'space' | 'earth' | 'travel' | 'reel' | 'sunset' | 'night' | 'dawn'
     speaking: false
   };
 
@@ -92,7 +92,6 @@
     }
     g.connect(bus);
 
-    // Subtle maple echo
     if (opts.echo && ac.createDelay) {
       const d = ac.createDelay(), dg = ac.createGain();
       d.delayTime.value = 0.17; dg.gain.value = 0.14;
@@ -180,12 +179,16 @@
     try { window.speechSynthesis.speak(u); } catch (e) {}
   }
 
-  // ── Procedural Emotional Soundtrack (Alien Glass Chimes <-> Earth Ocarina) ──
-  // 4-note alien signature: D5(74) - A5(81) - D6(86) - G5(79)
-  const ALIEN_MEL = [74, 0, 81, 0, 86, 0, 79, 0, 76, 0, 81, 0, 79, 76, 74, 0];
-  const EARTH_MEL = [74, 76, 79, 0, 81, 79, 76, 0, 74, 71, 69, 0, 71, 74, 76, 0];
-  const SPACE_MEL = [74, 0, 0, 81, 0, 0, 86, 0, 88, 0, 86, 0, 81, 0, 79, 0];
-  const BASS_LINE = [50, 0, 0, 0, 55, 0, 0, 0, 52, 0, 0, 0, 50, 0, 0, 0];
+  // ── 7 Emotional Procedural Soundtracks ──
+  const ALIEN_MEL  = [74, 0, 81, 0, 86, 0, 79, 0, 76, 0, 81, 0, 79, 76, 74, 0];
+  const EARTH_MEL  = [74, 76, 79, 0, 81, 79, 76, 0, 74, 71, 69, 0, 71, 74, 76, 0];
+  const SPACE_MEL  = [74, 0, 0, 81, 0, 0, 86, 0, 88, 0, 86, 0, 81, 0, 79, 0];
+  const TRAVEL_MEL = [74, 78, 81, 78, 83, 81, 78, 0, 79, 81, 86, 81, 78, 76, 74, 0];
+  const REEL_MEL   = [81, 0, 79, 78, 74, 0, 71, 74, 76, 0, 78, 79, 81, 0, 74, 0];
+  const SUNSET_MEL = [74, 0, 76, 0, 78, 0, 81, 0, 79, 0, 76, 0, 74, 0, 69, 0];
+  const NIGHT_MEL  = [86, 0, 0, 81, 0, 0, 79, 0, 74, 0, 0, 76, 0, 0, 74, 0];
+  const DAWN_MEL   = [74, 78, 81, 86, 88, 0, 86, 81, 83, 86, 90, 0, 86, 81, 78, 0];
+  const BASS_LINE  = [50, 0, 0, 0, 55, 0, 0, 0, 52, 0, 0, 0, 50, 0, 0, 0];
 
   function startBgm(theme) {
     state.theme = theme || 'pit';
@@ -205,11 +208,39 @@
       } else if (state.theme === 'earth') {
         const m = EARTH_MEL[i];
         if (m) {
-          // Warm Earth ocarina + gentle wood harp
           tone(midiHz(m), 0.92, 0.15, { type: 'triangle', bus: 'bgm', cut: 2200, vib: 0.007, atk: 0.045 });
           if (i % 4 === 0) tone(midiHz(m - 12), 0.55, 0.08, { type: 'sine', bus: 'bgm' });
         }
         if (b) tone(midiHz(b + 12), 1.6, 0.11, { type: 'sine', bus: 'bgm', cut: 900 });
+      } else if (state.theme === 'travel') {
+        const m = TRAVEL_MEL[i];
+        if (m) tone(midiHz(m), 0.42, 0.14, { type: 'triangle', bus: 'bgm', cut: 2800, atk: 0.012 });
+        if (i % 2 === 0) tone(midiHz(50 + (i % 8 === 4 ? 7 : 0)), 0.36, 0.09, { type: 'sine', bus: 'bgm' });
+      } else if (state.theme === 'reel') {
+        const m = REEL_MEL[i];
+        if (m) {
+          tone(midiHz(m), 0.95, 0.13, { type: 'sine', bus: 'bgm', echo: true });
+          tone(midiHz(m + 12), 0.48, 0.03, { type: 'triangle', bus: 'bgm' });
+        }
+        if (b) tone(midiHz(b + 12), 1.8, 0.09, { type: 'triangle', bus: 'bgm', cut: 780 });
+      } else if (state.theme === 'sunset') {
+        const m = SUNSET_MEL[i];
+        if (m) tone(midiHz(m), 1.5, 0.13, { type: 'triangle', bus: 'bgm', cut: 1500, vib: 0.008, atk: 0.08 });
+        if (b) tone(midiHz(b), 2.8, 0.14, { type: 'sine', bus: 'bgm', cut: 620, atk: 0.22 });
+      } else if (state.theme === 'night') {
+        const m = NIGHT_MEL[i];
+        if (m) {
+          tone(midiHz(m), 2.2, 0.12, { type: 'sine', bus: 'bgm', echo: true, atk: 0.12 });
+          tone(midiHz(m - 12), 2.4, 0.06, { type: 'sine', bus: 'bgm', atk: 0.2 });
+        }
+        if (b && i % 8 === 0) tone(midiHz(b), 3.4, 0.11, { type: 'sine', bus: 'bgm', cut: 480, atk: 0.4 });
+      } else if (state.theme === 'dawn') {
+        const m = DAWN_MEL[i];
+        if (m) {
+          tone(midiHz(m), 1.15, 0.14, { type: 'triangle', bus: 'bgm', cut: 2800, vib: 0.005 });
+          tone(midiHz(m - 12), 0.85, 0.06, { type: 'sine', bus: 'bgm' });
+        }
+        if (b) tone(midiHz(b + 12), 2.0, 0.12, { type: 'triangle', bus: 'bgm', cut: 1100 });
       } else if (state.theme === 'space') {
         const m = SPACE_MEL[i];
         if (m) tone(midiHz(m), 1.8, 0.13, { type: 'sine', bus: 'bgm', echo: true });
@@ -222,7 +253,7 @@
   function setTheme(theme) { state.theme = theme; }
   function stopBgm() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
 
-  // ── Foley SFX Library ──
+  // ── Complete 22-Sound Foley SFX Library ──
   const SFX = {
     page: () => {
       noiseBurst(0.16, 0.12, 1800, 1.2, 0);
@@ -267,6 +298,45 @@
     surprise: () => {
       tone(520, 0.38, 0.12, { type: 'sine', slideTo: 180 });
       tone(988, 0.55, 0.15, { type: 'triangle', delay: 0.48 });
+    },
+    // Segments 3-7 Environmental Foley!
+    wave: () => {
+      noiseBurst(0.95, 0.13, 520, 0.7, 0);
+      noiseBurst(0.7, 0.09, 980, 0.9, 0.25);
+    },
+    snow: () => {
+      [1174, 1396, 1760].forEach((f, i) => tone(f, 0.52, 0.07, { type: 'sine', delay: i * 0.09 }));
+      noiseBurst(0.22, 0.08, 2800, 1.8, 0);
+    },
+    rain: () => {
+      for (let i = 0; i < 6; i++) noiseBurst(0.14, 0.07, 2400 + i * 180, 1.6, i * 0.12);
+    },
+    bubble: () => {
+      [0, 0.16, 0.34, 0.52].forEach((d, i) => tone(240 + i * 55, 0.11, 0.11, { type: 'sine', slideTo: 560 + i * 70, delay: d }));
+    },
+    water: () => {
+      noiseBurst(0.55, 0.12, 3200, 1.2, 0);
+      [587, 698, 880].forEach((f, i) => tone(f, 0.28, 0.06, { type: 'sine', delay: i * 0.12 }));
+    },
+    reel: () => {
+      for (let i = 0; i < 5; i++) {
+        tone(680, 0.03, 0.09, { type: 'square', delay: i * 0.075 });
+        noiseBurst(0.03, 0.06, 2200, 2.0, i * 0.075);
+      }
+    },
+    bloom: (idx = 0) => {
+      const chords = [
+        [587.3, 739.9, 880.0, 1174.6],
+        [659.3, 784.0, 987.8, 1318.5],
+        [587.3, 784.0, 987.8, 1174.6],
+        [659.3, 880.0, 1108.7, 1318.5]
+      ];
+      (chords[idx % 4]).forEach((f, i) => tone(f, 1.4, 0.11, { type: 'sine', echo: true, delay: i * 0.07 }));
+    },
+    dawn: () => {
+      [293.7, 440.0, 587.3, 739.9, 880.0, 1174.6].forEach((f, i) => {
+        tone(f, 2.1, 0.10, { type: 'triangle', cut: 2600, atk: 0.18, delay: i * 0.09 });
+      });
     }
   };
 
