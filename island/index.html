@@ -330,6 +330,7 @@ footer a { color: #fde68a; }
   <a class="active" href="./">🏝️ 群島登入入口（學生／老師）</a>
   <a href="../theater/?season=s2">🎬 互動試片室 v3.1</a>
   <a href="../">📖 64 頁探究彩漫館</a>
+  <a href="../quiz-battle/" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border-color:transparent;">⚡ 素養搶答大作戰</a>
   <div class="nav-right">
     <button type="button" class="fb-pill local" id="fbModePill" onclick="openSetupModal()">🟡 本機體驗模式・設定 Firebase</button>
     <div class="user-chip" id="userChip">
@@ -501,6 +502,29 @@ footer a { color: #fde68a; }
           <div class="island-prog">
             <div class="prog-track"><div class="prog-fill" id="barComics" style="width:100%;background:#f59e0b;"></div></div>
             <div class="island-cta" style="background:linear-gradient(135deg,#f59e0b,#ea580c);">📚 進入 64 頁彩漫館</div>
+          </div>
+        </a>
+
+        <!-- Island 5: Pierent Quizizz-Style Live Quiz Battle Arena -->
+        <a class="island-node" id="linkQuizBattle" href="../quiz-battle/" style="animation-delay:-0.6s;">
+          <div class="island-art">
+            <svg viewBox="0 0 160 106" width="150" height="100">
+              <ellipse cx="80" cy="84" rx="68" ry="18" fill="#0ea5e9" opacity="0.28"/>
+              <path d="M20 76 Q80 40 140 76 Q80 96 20 76 Z" fill="#581c87"/>
+              <path d="M30 72 Q80 46 130 72 Q80 86 30 72 Z" fill="#9333ea"/>
+              <!-- Podium & Lightning Trophy -->
+              <rect x="46" y="54" width="20" height="18" rx="3" fill="#cbd5e1"/>
+              <rect x="70" y="42" width="22" height="30" rx="3" fill="#facc15"/>
+              <rect x="96" y="58" width="20" height="14" rx="3" fill="#fb923c"/>
+              <polygon points="81,14 70,32 80,32 76,42 93,26 83,26" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="island-tag" style="background:#fae8ff;color:#7e22ce;">⚡ 仿 Quizizz・59 單元 × 10 題</span>
+          <h3>素養搶答競技島</h3>
+          <p>老師派送 QR Code 開房、學生免登入自取名稱！皮倫特星角色輪番出題＋加倍・限時・迷霧干擾＋前三名彩帶頒獎台！</p>
+          <div class="island-prog">
+            <div class="prog-track"><div class="prog-fill" style="width:100%;background:linear-gradient(90deg,#9333ea,#ec4899);"></div></div>
+            <div class="island-cta" style="background:linear-gradient(135deg,#7c3aed,#ec4899);">⚡ 進入搶答競技場</div>
           </div>
         </a>
       </div>
@@ -685,6 +709,13 @@ service cloud.firestore {
       allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
       allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isTeacher());
       allow update, delete: if isTeacher();
+    }
+    // 仿 Quizizz 皮倫特素養搶答房間（學生免登入自取名稱即時連線）
+    match /quiz_rooms/{roomCode} {
+      allow read, write: if true;
+      match /players/{playerId} {
+        allow read, write: if true;
+      }
     }
   }
 }</pre>

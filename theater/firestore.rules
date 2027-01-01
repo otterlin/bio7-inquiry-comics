@@ -20,5 +20,13 @@ service cloud.firestore {
       allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isTeacher());
       allow update, delete: if isTeacher();
     }
+
+    // 仿 Quizizz 皮倫特素養搶答房間（學生免登入、掃碼自取名稱即時連線）
+    match /quiz_rooms/{roomCode} {
+      allow read, write: if true;
+      match /players/{playerId} {
+        allow read, write: if true;
+      }
+    }
   }
 }

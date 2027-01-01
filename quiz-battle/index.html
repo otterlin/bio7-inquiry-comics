@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#2e1065">
+<title>⚡ 皮倫特星球素養搶答大作戰｜全站 59 單元 × 10 題即時連線競賽（Quizizz 模式）</title>
+<meta name="description" content="仿 Quizizz 全班即時素養搶答競賽：59 單元各 10 題素養題、皮倫特星四角色出題、QR Code 3 秒免登入自取名稱進房、老師即時派送加倍／限時／迷霧模糊干擾與前 3 名狙擊、第 3→2→1 名彩帶頒獎台！">
+<style>
+* { box-sizing: border-box; margin: 0; }
+:root {
+  --bg1: #1e0b36;
+  --bg2: #3b0764;
+  --card: rgba(255,255,255,0.97);
+  --ink: #0f172a;
+  --gold: #f59e0b;
+  --qA: #e11d48;
+  --qB: #2563eb;
+  --qC: #d97706;
+  --qD: #16a34a;
+}
+body {
+  min-height: 100svh;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  background: radial-gradient(circle at 20% 15%, #581c87 0%, #2e1065 45%, #120624 100%);
+  color: #fff;
+  display: flex; flex-direction: column;
+  overflow-x: hidden;
+}
+#confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 900; }
+
+/* Top Nav */
+.top-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(18, 6, 36, 0.94); backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.16);
+  padding: 7px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px;
+}
+.top-nav a, .top-nav button.np {
+  color: #f3e8ff; text-decoration: none; padding: 5px 11px; border-radius: 999px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+  font-weight: 800; font-size: 12.5px; cursor: pointer; font-family: inherit; transition: 0.14s;
+}
+.top-nav a:hover, .top-nav button.np:hover { background: rgba(255,255,255,0.22); }
+.top-nav a.active { background: linear-gradient(135deg,#f59e0b,#ec4899); color: #fff; border-color: transparent; }
+.nav-right { margin-left: auto; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.net-pill { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.net-pill.cloud { background: rgba(34,197,94,0.25); color: #86efac; border: 1px solid #4ade80; }
+.net-pill.local { background: rgba(245,158,11,0.25); color: #fde68a; border: 1px solid #fbbf24; }
+
+.wrap { max-width: 1220px; width: 100%; margin: 0 auto; padding: 16px 14px 44px; flex: 1; position: relative; z-index: 5; }
+.view { display: none; }
+.view.show { display: block; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 18px; border-radius: 13px; border: none; cursor: pointer;
+  font: inherit; font-weight: 900; font-size: 14.5px; text-decoration: none; transition: 0.14s;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.25);
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.07); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-gold { background: linear-gradient(135deg,#f59e0b,#ea580c); color: #fff; }
+.btn-green { background: linear-gradient(135deg,#22c55e,#0d9488); color: #fff; }
+.btn-pink { background: linear-gradient(135deg,#ec4899,#9333ea); color: #fff; }
+.btn-blue { background: linear-gradient(135deg,#3b82f6,#4f46e5); color: #fff; }
+.btn-red { background: linear-gradient(135deg,#ef4444,#b91c1c); color: #fff; }
+.btn-soft { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.26); box-shadow: none; }
+
+/* Cards */
+.glass-panel {
+  background: rgba(255,255,255,0.09); backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255,255,255,0.18); border-radius: 22px;
+  padding: 18px 20px; margin-bottom: 16px;
+  box-shadow: 0 18px 44px rgba(8, 2, 20, 0.45);
+}
+.white-card {
+  background: var(--card); color: var(--ink); border-radius: 22px; padding: 20px 22px;
+  box-shadow: 0 18px 42px rgba(8, 2, 20, 0.45); margin-bottom: 16px;
+}
+
+/* Host Setup Studio */
+.hero-bar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 16px;
+}
+.hero-bar h1 { font-size: clamp(22px, 3.6vw, 34px); font-weight: 900; text-shadow: 0 4px 16px rgba(0,0,0,0.45); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 12px; }
+.chip {
+  padding: 6px 13px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.24);
+  background: rgba(255,255,255,0.08); color: #f3e8ff; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer;
+}
+.chip.active { background: #f59e0b; color: #2e1065; border-color: #fde68a; }
+.search-box {
+  margin-left: auto; flex: 1 1 200px; padding: 8px 13px; border-radius: 11px;
+  border: 1.5px solid rgba(255,255,255,0.28); background: rgba(15, 6, 30, 0.7);
+  color: #fff; font: inherit; font-size: 13.5px;
+}
+.unit-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
+  max-height: 360px; overflow-y: auto; padding-right: 4px;
+}
+.unit-opt {
+  background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.16);
+  border-radius: 14px; padding: 11px 13px; cursor: pointer; transition: 0.14s; text-align: left;
+  color: #fff; font: inherit;
+}
+.unit-opt:hover { background: rgba(255,255,255,0.16); }
+.unit-opt.selected { background: rgba(245,158,11,0.25); border-color: #fde047; box-shadow: 0 0 0 2px rgba(253,224,71,0.35); }
+.unit-opt .utag { font-size: 11px; font-weight: 800; color: #fde68a; margin-bottom: 3px; }
+.unit-opt .utitle { font-size: 14px; font-weight: 900; line-height: 1.35; }
+
+.cfg-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.16);
+}
+.seg-toggle { display: inline-flex; background: rgba(0,0,0,0.35); padding: 4px; border-radius: 12px; gap: 4px; }
+.seg-toggle button {
+  padding: 7px 14px; border-radius: 9px; border: none; background: transparent; color: #cbd5e1;
+  font: inherit; font-weight: 800; font-size: 13px; cursor: pointer;
+}
+.seg-toggle button.on { background: linear-gradient(135deg,#ec4899,#8b5cf6); color: #fff; }
+
+/* Waiting Lobby */
+.lobby-grid { display: grid; grid-template-columns: 360px 1fr; gap: 18px; align-items: start; }
+@media (max-width: 860px) { .lobby-grid { grid-template-columns: 1fr; } }
+.qr-stage {
+  background: #fff; color: #0f172a; border-radius: 22px; padding: 20px; text-align: center;
+  box-shadow: 0 20px 44px rgba(0,0,0,0.45);
+}
+.room-code-big {
+  font-size: clamp(38px, 5vw, 54px); font-weight: 900; letter-spacing: 6px;
+  color: #4c1d95; background: #f3e8ff; border: 3px dashed #8b5cf6; border-radius: 16px;
+  padding: 8px 12px; margin: 8px 0 12px; font-variant-numeric: tabular-nums;
+}
+.qr-stage img { width: 230px; height: 230px; border: 2px solid #e2e8f0; border-radius: 14px; padding: 6px; background: #fff; }
+.player-bubbles { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.p-bubble {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px;
+  border-radius: 999px; background: rgba(255,255,255,0.14); border: 1.5px solid rgba(253,230,138,0.5);
+  font-weight: 900; font-size: 14.5px; animation: popIn 0.35s cubic-bezier(.22,1,.36,1);
+}
+.p-bubble img { width: 34px; height: 34px; border-radius: 50%; object-fit: contain; background: #fff3d6; padding: 2px; }
+@keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Student Join Card */
+.join-box { max-width: 480px; margin: 18px auto; }
+.avatar-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 14px; }
+.av-opt {
+  border: 2.5px solid #e2e8f0; border-radius: 14px; padding: 8px 4px; text-align: center;
+  cursor: pointer; background: #f8fafc; transition: 0.14s;
+}
+.av-opt img { width: 58px; height: 58px; object-fit: contain; display: block; margin: 0 auto 4px; }
+.av-opt span { font-size: 12.5px; font-weight: 900; color: #334155; }
+.av-opt.on { border-color: #9333ea; background: #f3e8ff; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(147,51,234,0.25); }
+.big-input {
+  width: 100%; padding: 12px 14px; border-radius: 13px; border: 2px solid #cbd5e1;
+  font: inherit; font-size: 17px; font-weight: 800; margin-bottom: 10px; text-align: center;
+}
+
+/* Gameplay Arena (Pierent Host + Question + 4 Colored Quizizz Tiles) */
+.host-stage-grid { display: grid; grid-template-columns: 1fr 330px; gap: 16px; align-items: start; }
+@media (max-width: 960px) { .host-stage-grid { grid-template-columns: 1fr; } }
+
+.pierent-host-bar {
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,0.12); border: 1.5px solid rgba(253,230,138,0.45);
+  border-radius: 20px; padding: 10px 16px; margin-bottom: 12px;
+}
+.pierent-host-bar img {
+  width: 78px; height: 78px; object-fit: contain; flex-shrink: 0;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+  animation: hostBob 2.6s ease-in-out infinite;
+}
+@keyframes hostBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.host-speech { font-size: clamp(13.5px, 1.4vw, 16px); font-weight: 800; color: #fef3c7; line-height: 1.45; }
+.host-name-tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 900; margin-right: 6px; color: #fff; }
+
+.timer-strip { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.timer-track { flex: 1; height: 14px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; }
+.timer-fill { height: 100%; background: linear-gradient(90deg,#22c55e,#facc15,#ef4444); transition: width 0.25s linear; }
+.timer-num { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; min-width: 58px; text-align: right; color: #fde047; }
+.timer-num.urgent { color: #fb7185; animation: pulseFast 0.45s infinite; }
+@keyframes pulseFast { 50% { transform: scale(1.16); } }
+
+.scenario-pill {
+  background: rgba(56, 189, 248, 0.16); border-left: 4px solid #38bdf8;
+  border-radius: 10px; padding: 9px 12px; font-size: 13.5px; color: #e0f2fe; line-height: 1.5; margin-bottom: 10px;
+}
+.q-stem-big {
+  font-size: clamp(18px, 2.3vw, 26px); font-weight: 900; line-height: 1.45; color: #fff;
+  margin-bottom: 14px; text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+
+/* Quizizz 4-Color Answer Tiles */
+.opt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 640px) { .opt-grid { grid-template-columns: 1fr; } }
+.q-tile {
+  position: relative; text-align: left; width: 100%; min-height: 76px;
+  padding: 14px 16px; border-radius: 16px; border: 3px solid rgba(255,255,255,0.22);
+  color: #fff; font: inherit; font-weight: 900; font-size: clamp(15px, 1.6vw, 19px);
+  display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.14s;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.32);
+}
+.q-tile.c0 { background: linear-gradient(135deg,#e11d48,#be123c); }
+.q-tile.c1 { background: linear-gradient(135deg,#2563eb,#1d4ed8); }
+.q-tile.c2 { background: linear-gradient(135deg,#d97706,#b45309); }
+.q-tile.c3 { background: linear-gradient(135deg,#16a34a,#15803d); }
+.q-tile:hover:not(:disabled) { transform: translateY(-3px); filter: brightness(1.08); }
+.q-tile:disabled { cursor: default; }
+.q-tile .sym {
+  width: 34px; height: 34px; border-radius: 10px; background: rgba(0,0,0,0.25);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+}
+.q-tile.picked { outline: 4px solid #fde047; transform: scale(1.01); }
+.q-tile.is-correct { outline: 5px solid #86efac; box-shadow: 0 0 28px rgba(74,222,128,0.75); }
+.q-tile.is-dim { opacity: 0.35; filter: grayscale(0.5); }
+
+/* Live Power-Up & Sabotage Overlays on Student Screen! */
+#stuBattleCard { position: relative; overflow: hidden; transition: box-shadow 0.25s; }
+#stuBattleCard.fx-double { box-shadow: 0 0 0 4px #facc15, 0 0 42px rgba(250, 204, 21, 0.7); }
+#stuBattleCard.fx-rush { box-shadow: 0 0 0 4px #fb7185, 0 0 42px rgba(244, 63, 94, 0.75); }
+.fx-banner {
+  display: none; padding: 9px 14px; border-radius: 12px; font-weight: 900; font-size: 14.5px;
+  text-align: center; margin-bottom: 10px; animation: popIn 0.28s;
+}
+.fx-banner.show { display: block; }
+.fx-banner.double { background: linear-gradient(90deg,#f59e0b,#eab308); color: #451a03; }
+.fx-banner.rush { background: linear-gradient(90deg,#e11d48,#f97316); color: #fff; }
+.fx-banner.fog { background: linear-gradient(90deg,#475569,#6366f1); color: #fff; }
+
+/* Interactive Fog Sabotage Wiper Layer! */
+#fogTargetWrap { position: relative; transition: filter 0.22s; }
+#fogOverlay {
+  display: none; position: absolute; inset: -6px; z-index: 20; border-radius: 18px;
+  background: rgba(203, 213, 225, 0.38); backdrop-filter: blur(11px); -webkit-backdrop-filter: blur(11px);
+  border: 2.5px dashed rgba(255,255,255,0.75);
+  flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  text-align: center; padding: 18px; cursor: pointer; user-select: none; touch-action: none;
+}
+#fogOverlay.active { display: flex; }
+.fog-pill {
+  background: rgba(15, 23, 42, 0.88); color: #fde68a; padding: 10px 18px; border-radius: 14px;
+  font-weight: 900; font-size: 16px; box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+}
+
+/* Teacher Power-Up Control Panel */
+.sabotage-deck {
+  background: rgba(15, 6, 34, 0.84); border: 2px solid rgba(245,158,11,0.55);
+  border-radius: 20px; padding: 14px 16px;
+}
+.sabotage-deck h3 { font-size: 15.5px; color: #fde68a; margin-bottom: 10px; }
+.pw-btn {
+  width: 100%; margin-bottom: 8px; padding: 11px 12px; border-radius: 13px; border: none;
+  font: inherit; font-weight: 900; font-size: 14px; color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; transition: 0.14s;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+}
+.pw-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.pw-double { background: linear-gradient(135deg,#eab308,#d97706); color: #291202; }
+.pw-rush { background: linear-gradient(135deg,#ef4444,#db2777); }
+.pw-fog { background: linear-gradient(135deg,#6366f1,#475569); }
+.pw-clear { background: rgba(255,255,255,0.14); color: #e2e8f0; box-shadow: none; }
+
+/* Live Leaderboard Rows */
+.lb-row {
+  display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 12px;
+  background: rgba(255,255,255,0.09); margin-bottom: 6px; font-weight: 800; font-size: 13.5px;
+}
+.lb-row.top1 { background: rgba(250,204,21,0.22); border: 1px solid #facc15; }
+.lb-row.top2 { background: rgba(203,213,225,0.2); border: 1px solid #cbd5e1; }
+.lb-row.top3 { background: rgba(217,119,6,0.22); border: 1px solid #fb923c; }
+.lb-row img { width: 32px; height: 32px; border-radius: 50%; object-fit: contain; background: #fff4d6; padding: 2px; }
+.lb-score { margin-left: auto; color: #fde047; font-variant-numeric: tabular-nums; }
+
+/* Olympic Top-3 Podium Finale! */
+.podium-stage {
+  display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px, 2.5vw, 26px);
+  min-height: 330px; padding: 24px 8px 8px; margin: 12px 0 20px;
+}
+.pod-col {
+  flex: 0 1 220px; display: flex; flex-direction: column; align-items: center; text-align: center;
+  opacity: 0; transform: translateY(44px); transition: opacity 0.6s, transform 0.65s cubic-bezier(.22,1,.36,1);
+}
+.pod-col.show { opacity: 1; transform: translateY(0); }
+.pod-avatar {
+  width: 92px; height: 92px; object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.45));
+  margin-bottom: 4px;
+}
+.pod-col.r1 .pod-avatar { width: 112px; height: 112px; animation: hostBob 2.1s infinite; }
+.pod-name { font-size: clamp(16px, 2vw, 21px); font-weight: 900; color: #fff; margin-bottom: 2px; }
+.pod-pts { font-size: 15px; font-weight: 900; color: #fde047; margin-bottom: 8px; }
+.pod-block {
+  width: 100%; border-radius: 18px 18px 6px 6px; padding: 14px 8px; font-weight: 900;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.42);
+}
+.pod-col.r1 .pod-block { height: 175px; background: linear-gradient(180deg,#facc15,#ca8a04); color: #422006; font-size: 30px; }
+.pod-col.r2 .pod-block { height: 132px; background: linear-gradient(180deg,#e2e8f0,#94a3b8); color: #0f172a; font-size: 26px; }
+.pod-col.r3 .pod-block { height: 102px; background: linear-gradient(180deg,#fb923c,#c2410c); color: #fff; font-size: 24px; }
+
+footer {
+  text-align: center; padding: 16px 14px 22px; font-size: 12.5px; color: #d8b4fe;
+  background: rgba(12, 4, 24, 0.72); position: relative; z-index: 5;
+}
+footer a { color: #fde68a; }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<nav class="top-nav">
+  <a href="https://otterlin.github.io/bio7-srl-hub/">🧬 生物入口</a>
+  <a href="../island/">🏝️ 皮倫特群島</a>
+  <a href="../theater/">🎬 互動試片室</a>
+  <a class="active" href="./">⚡ 素養搶答大作戰</a>
+  <div class="nav-right">
+    <span class="net-pill local" id="netStatusPill">連線初始化中…</span>
+    <button type="button" class="np" id="muteBtn" onclick="toggleMute()">🔊 音效：開</button>
+    <button type="button" class="np" onclick="openJoinModal()">🎮 學生輸房號加入</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- =================================================================== -->
+  <!-- VIEW 1: TEACHER SETUP STUDIO (PICK ANY OF 59 UNITS + DUAL MODE)     -->
+  <!-- =================================================================== -->
+  <section id="vHostSetup" class="view show">
+    <div class="hero-bar">
+      <div>
+        <h1>⚡ 皮倫特星球素養搶答大作戰（仿 Quizizz）</h1>
+        <p style="color:#e9d5ff;font-size:14px;margin-top:4px;">全站 59 單元 × 每單元 10 題素養題（590 題）｜四位皮倫特星人物輪番出題｜老師即時派送⚡加倍・⏱️限時・🌫️迷霧干擾！</p>
+      </div>
+      <button type="button" class="btn btn-pink" onclick="showView('vStuJoin')">🎮 我是學生：輸入房號進場</button>
+    </div>
+
+    <div class="glass-panel">
+      <div class="chip-row">
+        <button type="button" class="chip active" onclick="filterSubj('all',this)">全部 (59)</button>
+        <button type="button" class="chip" onclick="filterSubj('bio',this)">🧬 生物 (34)</button>
+        <button type="button" class="chip" onclick="filterSubj('phychem',this)">⚛️ 理化 (16)</button>
+        <button type="button" class="chip" onclick="filterSubj('earth',this)">🌍 地科 (5)</button>
+        <button type="button" class="chip" onclick="filterSubj('maker',this)">🛠️ 創客 (4)</button>
+        <input class="search-box" id="unitKw" placeholder="搜尋單元名稱或章節（如：細胞、光合、光學、3D）…" oninput="renderUnitPicker()">
+      </div>
+      <div class="unit-grid" id="unitGrid"></div>
+
+      <div class="cfg-bar">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <span style="font-weight:800;font-size:13.5px;color:#fde68a;">🎮 競賽節奏：</span>
+          <div class="seg-toggle">
+            <button type="button" id="mSync" class="on" onclick="setPaceMode('sync')">🎯 同步控場（全班同題）</button>
+            <button type="button" id="mSelf" onclick="setPaceMode('self')">🚀 各自衝刺（Quizizz 節奏）</button>
+          </div>
+          <label style="font-size:13px;font-weight:800;color:#e9d5ff;">
+            每題秒數：
+            <select id="secSel" style="padding:6px 9px;border-radius:8px;font-weight:800;">
+              <option value="20">20 秒（極速）</option>
+              <option value="25" selected>25 秒（標準）</option>
+              <option value="35">35 秒（素養閱讀）</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="btn btn-gold" style="font-size:16px;padding:12px 24px;" onclick="hostCreateRoom()">🚀 建立房間並產生投影 QR Code</button>
+      </div>
+    </div>
+
+    <div id="rulesHintBox" class="glass-panel" style="display:none;border-color:#fbbf24;background:rgba(245,158,11,0.14);">
+      <div style="font-weight:900;color:#fde68a;margin-bottom:6px;">⚠️ 偵測到 Firestore 安全規則尚未開放 <code>quiz_rooms</code> 跨裝置寫入（目前自動切為本機單機測試模式）</div>
+      <p style="font-size:13px;color:#fef3c7;line-height:1.6;">若要讓全班學生用自己手機掃 QR 連線搶答，請前往 <a href="https://console.firebase.google.com/project/otterlin-bedbc/firestore/rules" target="_blank" style="color:#fff;font-weight:900;">Firebase Console → Firestore Rules</a> 貼上新版規則並按發布：</p>
+      <button type="button" class="btn btn-soft" style="margin-top:8px;font-size:12.5px;" onclick="copyQuizRules()">📋 一鍵複製含 quiz_rooms 之新版 firestore.rules</button>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 2: TEACHER WAITING LOBBY (GIANT QR + LIVE PLAYER BUBBLES)      -->
+  <!-- =================================================================== -->
+  <section id="vHostLobby" class="view">
+    <div class="lobby-grid">
+      <div class="qr-stage">
+        <div style="font-size:13px;font-weight:900;color:#7c3aed;">📱 學生掃描 QR Code・免登入自取名稱加入</div>
+        <div class="room-code-big" id="lobbyCode">------</div>
+        <img id="lobbyQrImg" src="" alt="Room QR Code">
+        <div id="lobbyUrlTxt" style="font-size:11.5px;color:#64748b;word-break:break-all;margin:8px 0;"></div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-blue" style="font-size:13px;padding:7px 13px;" onclick="copyJoinLink()">📋 複製進房連結</button>
+          <a id="openStuTabBtn" href="#" target="_blank" class="btn btn-soft" style="font-size:13px;padding:7px 13px;color:#1e293b;background:#e2e8f0;">🧪 開分頁模擬學生</a>
+        </div>
+      </div>
+
+      <div class="glass-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:12.5px;font-weight:800;color:#fde68a;" id="lobbyModeTag">🎯 同步控場模式｜共 10 題素養題</div>
+            <h2 id="lobbyUnitTitle" style="font-size:clamp(18px,2.4vw,26px);margin-top:2px;"></h2>
+          </div>
+          <div style="font-size:20px;font-weight:900;background:rgba(34,197,94,0.25);border:1.5px solid #4ade80;padding:6px 14px;border-radius:999px;" id="lobbyCount">👥 0 人已進房</div>
+        </div>
+
+        <div class="pierent-host-bar">
+          <img src="../theater/sprites/man.png" alt="蔓蔓">
+          <div class="host-speech">
+            <span class="host-name-tag" style="background:#7c3aed;">✨ 蔓蔓主持中</span>
+            歡迎來到皮倫特素養競技場！同學掃碼取個響亮的暱稱進來集合，全員到齊就請老師按下開始鍵吧！
+          </div>
+        </div>
+
+        <div class="player-bubbles" id="lobbyPlayers">
+          <div style="color:#d8b4fe;font-size:14px;">等待第一位同學掃碼登島中…（老師也可點下方「🤖 +3 位 AI 模擬學生」課前單機預演！）</div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.16);">
+          <button type="button" class="btn btn-green" style="font-size:17px;padding:12px 28px;" onclick="hostStartGame()">🎬 全員到齊・開始 10 題競賽！</button>
+          <button type="button" class="btn btn-pink" onclick="addAiBots()">🤖 +3 位 AI 模擬學生（課前試玩）</button>
+          <button type="button" class="btn btn-soft" onclick="backToSetup()">⬅️ 更換單元</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 3: TEACHER LIVE CONTROL ROOM (PROJECTOR + SABOTAGE DECK)       -->
+  <!-- =================================================================== -->
+  <section id="vHostGame" class="view">
+    <div class="host-stage-grid">
+      <!-- Main Projector Question / Race Board -->
+      <div class="glass-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <span style="font-weight:900;color:#fde68a;font-size:15px;" id="hostQProg">第 1 / 10 題</span>
+          <span style="font-weight:800;font-size:13.5px;background:rgba(255,255,255,0.12);padding:4px 12px;border-radius:999px;" id="hostAnsStat">已作答 0 / 0 人</span>
+          <span style="font-weight:900;font-size:13px;color:#86efac;" id="hostRoomMini">房號：------</span>
+        </div>
+
+        <div id="hostSyncStage">
+          <div class="timer-strip">
+            <div class="timer-track"><div class="timer-fill" id="hostTimerBar" style="width:100%;"></div></div>
+            <div class="timer-num" id="hostTimerNum">25s</div>
+          </div>
+
+          <div class="pierent-host-bar">
+            <img id="hostCharImg" src="../theater/sprites/maple.png" alt="出題官">
+            <div class="host-speech">
+              <span class="host-name-tag" id="hostCharTag" style="background:#c96009;">🍁 楓公爵出題</span>
+              <span id="hostCharLine">仔細觀察情境與證據，選出最正確的科學推論！</span>
+            </div>
+          </div>
+
+          <div id="hostScenario" class="scenario-pill" style="display:none;"></div>
+          <div id="hostStem" class="q-stem-big"></div>
+          <div id="hostOpts" class="opt-grid"></div>
+          <div id="hostRevealBox" style="display:none;margin-top:12px;padding:12px 15px;border-radius:14px;background:rgba(22,163,74,0.22);border:1.5px solid #4ade80;font-size:14.5px;line-height:1.55;"></div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <button type="button" class="btn btn-gold" id="btnRevealQ" onclick="hostRevealQuestion()">📊 結束本題・揭曉答案與排行</button>
+            <button type="button" class="btn btn-green" id="btnNextQ" style="display:none;" onclick="hostNextQuestion()">下一題 ▶</button>
+            <button type="button" class="btn btn-pink" onclick="hostFinishPodium()">🏆 立即結算前三名頒獎台</button>
+          </div>
+        </div>
+
+        <div id="hostSelfStage" style="display:none;">
+          <div class="pierent-host-bar">
+            <img src="../theater/sprites/lian.png" alt="蓮">
+            <div class="host-speech">
+              <span class="host-name-tag" style="background:#c85a7c;">🚀 各自衝刺模式進行中</span>
+              全班同學正以各自速度挑戰 10 道素養題！老師可隨時從右側派送⚡加倍・⏱️限時・🌫️迷霧干擾，干擾會即時炸到學生手機！
+            </div>
+          </div>
+          <div id="selfRaceBoard"></div>
+          <div style="margin-top:14px;">
+            <button type="button" class="btn btn-gold" onclick="hostFinishPodium()">🏆 結束全班競賽・揭曉前三名頒獎台！</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Teacher Live Interference / Sabotage Deck + Top 5 -->
+      <div>
+        <div class="sabotage-deck" style="margin-bottom:14px;">
+          <h3>🎛️ 老師即時干擾／道具派送台</h3>
+          <div class="seg-toggle" style="width:100%;margin-bottom:10px;">
+            <button type="button" id="tgtAll" class="on" style="flex:1;" onclick="setEffectTarget('all')">🌐 投放全班</button>
+            <button type="button" id="tgtTop3" style="flex:1;" onclick="setEffectTarget('top3')">🎯 只狙擊前 3 名</button>
+          </div>
+          <div id="targetPreview" style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">目標：全班所有參賽學生</div>
+
+          <button type="button" class="pw-btn pw-double" onclick="sendPowerEffect('double')">
+            <span>⚡ 分數加倍 2×</span><span style="font-size:12px;">下題答對雙倍分</span>
+          </button>
+          <button type="button" class="pw-btn pw-rush" onclick="sendPowerEffect('rush')">
+            <span>⏱️ 急迫限時干擾</span><span style="font-size:12px;">強制縮為 8 秒！</span>
+          </button>
+          <button type="button" class="pw-btn pw-fog" onclick="sendPowerEffect('fog')">
+            <span>🌫️ 迷霧模糊干擾</span><span style="font-size:12px;">須手動擦除迷霧</span>
+          </button>
+          <button type="button" class="pw-btn pw-clear" onclick="sendPowerEffect('none')">
+            <span>✨ 清除所有干擾效果</span><span>還原</span>
+          </button>
+          <div id="hostFxStatus" style="font-size:12px;font-weight:800;color:#86efac;min-height:18px;margin-top:4px;"></div>
+        </div>
+
+        <div class="glass-panel" style="padding:14px 16px;">
+          <h3 style="font-size:15px;color:#fde68a;margin-bottom:10px;">🏅 即時積分排行榜（Top 6）</h3>
+          <div id="hostLiveLb"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 4: STUDENT 3-SECOND JOIN SCREEN                                -->
+  <!-- =================================================================== -->
+  <section id="vStuJoin" class="view">
+    <div class="white-card join-box">
+      <div style="text-align:center;margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:900;color:#7c3aed;">⚡ 皮倫特星球素養搶答大作戰</div>
+        <h2 style="font-size:24px;font-weight:900;color:#1e1b4b;margin-top:2px;">3 秒免登入・自取名稱進場！</h2>
+      </div>
+      <label style="font-weight:800;font-size:13.5px;color:#334155;">1. 房間代碼（6 位數字）：</label>
+      <input class="big-input" id="joinCodeInput" maxlength="6" placeholder="輸入 6 碼房號" inputmode="numeric">
+
+      <label style="font-weight:800;font-size:13.5px;color:#334155;">2. 自取你的響亮遊戲暱稱：</label>
+      <input class="big-input" id="joinNickInput" maxlength="14" placeholder="例如：細胞小神童、閃電豌豆王">
+
+      <label style="font-weight:800;font-size:13.5px;color:#334155;">3. 挑選你的皮倫特星參賽夥伴：</label>
+      <div class="avatar-picker" id="avatarPicker">
+        <div class="av-opt on" data-av="man" onclick="pickAvatar('man',this)"><img src="../theater/sprites/man.png" alt="蔓蔓"><span>蔓蔓</span></div>
+        <div class="av-opt" data-av="guo" onclick="pickAvatar('guo',this)"><img src="../theater/sprites/guo.png" alt="果果"><span>果果</span></div>
+        <div class="av-opt" data-av="lian" onclick="pickAvatar('lian',this)"><img src="../theater/sprites/lian.png" alt="蓮"><span>蓮</span></div>
+        <div class="av-opt" data-av="maple" onclick="pickAvatar('maple',this)"><img src="../theater/sprites/maple.png" alt="楓公爵"><span>楓公爵</span></div>
+      </div>
+
+      <button type="button" class="btn btn-green" style="width:100%;font-size:17px;padding:13px;" onclick="studentJoinRoom()">🚀 立即進入遊戲大廳！</button>
+      <div id="joinErr" style="color:#dc2626;font-size:13px;font-weight:800;text-align:center;margin-top:8px;"></div>
+      <div style="text-align:center;margin-top:12px;">
+        <button type="button" class="btn btn-soft" style="color:#475569;background:#f1f5f9;" onclick="showView('vHostSetup')">👩‍🏫 我是老師：前往開房控制台</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 5: STUDENT WAITING LOBBY                                       -->
+  <!-- =================================================================== -->
+  <section id="vStuWait" class="view">
+    <div class="glass-panel" style="max-width:560px;margin:28px auto;text-align:center;padding:30px 22px;">
+      <img id="stuWaitImg" src="../theater/sprites/man.png" alt="角色" style="width:120px;height:120px;object-fit:contain;animation:hostBob 2s infinite;">
+      <h2 id="stuWaitName" style="font-size:26px;margin:8px 0 4px;color:#fde047;"></h2>
+      <div id="stuWaitUnit" style="font-size:15px;font-weight:800;color:#e9d5ff;margin-bottom:14px;"></div>
+      <div style="display:inline-block;padding:10px 20px;border-radius:999px;background:rgba(34,197,94,0.24);border:1.5px solid #4ade80;font-weight:900;">
+        ✅ 你已成功登島！等待老師按下「開始競賽」…
+      </div>
+      <div id="stuWaitCount" style="margin-top:14px;font-size:13.5px;color:#cbd5e1;"></div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 6: STUDENT LIVE BATTLE SCREEN (WITH INTERACTIVE FOG WIPER!)    -->
+  <!-- =================================================================== -->
+  <section id="vStuGame" class="view">
+    <div id="stuBattleCard" class="glass-panel" style="max-width:860px;margin:0 auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:900;">
+          <img id="stuHudImg" src="../theater/sprites/man.png" alt="" style="width:34px;height:34px;border-radius:50%;background:#fff3d6;object-fit:contain;">
+          <span id="stuHudNick">玩家</span>
+          <span id="stuStreakBadge" style="display:none;background:#ea580c;padding:2px 8px;border-radius:999px;font-size:12px;">🔥 0 連對</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;font-weight:900;">
+          <span style="color:#fde047;font-size:18px;" id="stuHudScore">0 分</span>
+          <span style="background:rgba(255,255,255,0.14);padding:4px 10px;border-radius:999px;font-size:13px;" id="stuHudProg">Q1 / 10</span>
+        </div>
+      </div>
+
+      <!-- Live Effect Alert Banner -->
+      <div id="stuFxBanner" class="fx-banner"></div>
+
+      <div class="timer-strip">
+        <div class="timer-track"><div class="timer-fill" id="stuTimerBar" style="width:100%;"></div></div>
+        <div class="timer-num" id="stuTimerNum">25s</div>
+      </div>
+
+      <div id="stuQuestionArea">
+        <div class="pierent-host-bar">
+          <img id="stuHostImg" src="../theater/sprites/maple.png" alt="出題官">
+          <div class="host-speech">
+            <span class="host-name-tag" id="stuHostTag" style="background:#c96009;">🍁 楓公爵出題</span>
+            <span id="stuHostLine">準備好搶答了嗎？</span>
+          </div>
+        </div>
+
+        <!-- Blur Fog Target Container -->
+        <div id="fogTargetWrap">
+          <div id="fogOverlay" onclick="wipeFog()" ontouchmove="wipeFogTouch(event)">
+            <div class="fog-pill" id="fogPillTxt">🌫️ 遭老師派送【迷霧模糊干擾】！<br>快速連點或滑動螢幕擦開迷霧（0 / 4）</div>
+          </div>
+          <div id="stuScenario" class="scenario-pill" style="display:none;"></div>
+          <div id="stuStem" class="q-stem-big"></div>
+          <div id="stuOpts" class="opt-grid"></div>
+        </div>
+      </div>
+
+      <div id="stuFeedbackArea" style="display:none;text-align:center;padding:18px 10px;">
+        <div id="stuFbIcon" style="font-size:52px;margin-bottom:4px;">🎉</div>
+        <h2 id="stuFbTitle" style="font-size:26px;font-weight:900;margin-bottom:6px;"></h2>
+        <div id="stuFbPts" style="font-size:20px;font-weight:900;color:#fde047;margin-bottom:10px;"></div>
+        <div id="stuFbExp" style="max-width:640px;margin:0 auto 14px;background:rgba(255,255,255,0.12);padding:12px 15px;border-radius:14px;font-size:14px;line-height:1.6;text-align:left;"></div>
+        <div id="stuFbWaitTxt" style="font-size:14px;font-weight:800;color:#bae6fd;"></div>
+        <button type="button" class="btn btn-gold" id="stuNextSelfBtn" style="display:none;margin-top:10px;" onclick="studentNextSelfQ()">下一題 ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 7: GRAND TOP-3 OLYMPIC PODIUM & CONFETTI FINALE                -->
+  <!-- =================================================================== -->
+  <section id="vPodium" class="view">
+    <div class="glass-panel" style="text-align:center;">
+      <div style="font-size:14px;font-weight:900;color:#fde68a;">🏆 皮倫特星球素養搶答大作戰・榮耀時刻</div>
+      <h2 id="podiumUnitTitle" style="font-size:clamp(22px,3.2vw,34px);margin:4px 0 8px;">前三名最高分得主揭曉！</h2>
+      <div id="podiumMyRank" style="display:none;font-size:16px;font-weight:900;color:#86efac;margin-bottom:8px;"></div>
+
+      <!-- 2nd | 1st | 3rd Olympic Podium -->
+      <div class="podium-stage">
+        <div class="pod-col r2" id="pod2">
+          <img class="pod-avatar" id="pod2Img" src="../theater/sprites/lian.png" alt="">
+          <div class="pod-name" id="pod2Name">--</div>
+          <div class="pod-pts" id="pod2Pts">0 分</div>
+          <div class="pod-block">🥈<span style="font-size:14px;margin-top:4px;" id="pod2Acc">第 2 名</span></div>
+        </div>
+        <div class="pod-col r1" id="pod1">
+          <div style="font-size:32px;margin-bottom:-6px;">👑</div>
+          <img class="pod-avatar" id="pod1Img" src="../theater/sprites/maple.png" alt="">
+          <div class="pod-name" id="pod1Name">--</div>
+          <div class="pod-pts" id="pod1Pts">0 分</div>
+          <div class="pod-block">🥇<span style="font-size:15px;margin-top:4px;" id="pod1Acc">總冠軍</span></div>
+        </div>
+        <div class="pod-col r3" id="pod3">
+          <img class="pod-avatar" id="pod3Img" src="../theater/sprites/guo.png" alt="">
+          <div class="pod-name" id="pod3Name">--</div>
+          <div class="pod-pts" id="pod3Pts">0 分</div>
+          <div class="pod-block">🥉<span style="font-size:14px;margin-top:4px;" id="pod3Acc">第 3 名</span></div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
+        <button type="button" class="btn btn-green" onclick="exportBattleCsv()">⬇️ 匯出全班戰績 CSV</button>
+        <button type="button" class="btn btn-gold" onclick="location.href='./'">🔄 換個單元再戰一場</button>
+        <a class="btn btn-soft" href="../island/">🏝️ 回到皮倫特群島</a>
+      </div>
+
+      <div style="max-width:740px;margin:0 auto;text-align:left;">
+        <h3 style="font-size:15.5px;color:#fde68a;margin-bottom:8px;">📋 全班完整排行榜</h3>
+        <div id="podiumFullList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  作者：臺中市大雅國中林永祥老師｜信箱：<a href="mailto:9502@tyjh.tc.edu.tw">9502@tyjh.tc.edu.tw</a>｜皮倫特星球素養搶答大作戰（59 單元 × 10 題即時連線競技）
+  <div class="cc-license-strip" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.16);font-size:12px;opacity:0.92;line-height:1.6;">
+    © 2025–2027 臺中市大雅國中林永祥老師｜本站原創教材、互動工具與 AI 輔助繪製學習單採
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="license noopener" style="color:#fde68a;font-weight:700;text-decoration:underline;">CC BY-NC-SA 4.0（姓名標示－非商業性－相同方式分享）</a>
+    授權｜<a href="https://otterlin.github.io/bio7-srl-hub/copyright.html" target="_blank" rel="noopener" style="color:#93c5fd;font-weight:700;text-decoration:underline;">📜 完整版權與 CC 授權聲明</a>
+  </div>
+</footer>
+
+<script src="../theater/firebase_config.js"></script>
+<script src="./questions_59x10.js"></script>
+<script src="./battle_audio.js"></script>
+<script src="./battle_net.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const BANK = window.PIERENT_QUIZ_BATTLE_BANK || { units: [] };
+  const SFX = window.BATTLE_AUDIO;
+  const NET = window.BATTLE_NET;
+  const REMOTE_BASE = 'https://otterlin.github.io/bio7-inquiry-comics/quiz-battle/';
+  const SYMS = ['◆ A', '▲ B', '● C', '■ D'];
+
+  const CHARS = {
+    maple: { name: '🍁 楓公爵', color: '#c96009', img: '../theater/sprites/maple.png', lines: ['用客觀證據推理，這題陷阱藏在細節裡！', '冷靜分析數據與變因，一定難不倒你！', '先知出題時間！看準關鍵字再出手！'] },
+    lian:  { name: '📷 蓮',     color: '#c85a7c', img: '../theater/sprites/lian.png',  lines: ['我的底片拍下關鍵線索了，快來驗證假說！', '實證派挑戰！哪一個選項最符合實驗事實？', '仔細比對對照組，別被表面現象騙了！'] },
+    guo:   { name: '🫛 果果',   color: '#557a1c', img: '../theater/sprites/guo.png',   lines: ['這題跟生活超有關！答對請你吃鮮甜豌豆！', '動動腦筋想想看，答案就在我們日常裡！', '哇這題好有趣，快搶答拿速度加成！'] },
+    man:   { name: '✨ 蔓蔓',   color: '#675c8c', img: '../theater/sprites/man.png',   lines: ['衝呀衝呀！誰是這一題的最快閃電手？', '這題超級精彩，千萬別掉進我的迷思陷阱喔！', '準備好了嗎？全速搶分登上前三名！'] }
+  };
+  const SUBJ_LBL = { bio: '🧬 生物', phychem: '⚛️ 理化', earth: '🌍 地科', maker: '🛠️ 創客' };
+
+  // App State
+  let curSubj = 'all';
+  let selectedUnit = BANK.units[0] || null;
+  let paceMode = 'sync'; // 'sync' | 'self'
+  let effectTarget = 'all'; // 'all' | 'top3'
+  let role = 'host'; // 'host' | 'student'
+  let roomCode = '';
+  let roomData = null;
+  let players = [];
+  let unsub = null;
+
+  // Student local gameplay state
+  let myPlayer = null;
+  let myAvatar = 'man';
+  let mySelfQIdx = 0;
+  let myAnsweredMap = {}; // qIdx -> true
+  let lastEffectId = 0;
+  let activeDouble = false;
+  let fogWipes = 4; // 4 = clear, 0..3 = foggy
+  let lastTouchWipeMs = 0;
+  let studentRushDeadline = 0;
+  let timerHandle = null;
+  let botTimers = [];
+  let podiumShown = false;
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+  function showView(id) {
+    document.querySelectorAll('.view').forEach((v) => v.classList.remove('show'));
+    $(id).classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  window.showView = showView;
+
+  window.toggleMute = () => {
+    const nxt = !SFX.isMuted();
+    SFX.setMuted(nxt);
+    $('muteBtn').textContent = nxt ? '🔇 音效：關' : '🔊 音效：開';
+  };
+  window.openJoinModal = () => showView('vStuJoin');
+
+  // ── 1. Teacher Setup Picker ──
+  window.filterSubj = (s, el) => {
+    curSubj = s;
+    document.querySelectorAll('#vHostSetup .chip').forEach((c) => c.classList.remove('active'));
+    el.classList.add('active');
+    renderUnitPicker();
+  };
+  window.setPaceMode = (m) => {
+    paceMode = m;
+    $('mSync').classList.toggle('on', m === 'sync');
+    $('mSelf').classList.toggle('on', m === 'self');
+  };
+
+  function renderUnitPicker() {
+    const kw = ($('unitKw').value || '').trim().toLowerCase();
+    const list = BANK.units.filter((u) => {
+      if (curSubj !== 'all' && u.subject !== curSubj) return false;
+      if (kw && !(u.title + ' ' + u.chapter + ' ' + u.slug).toLowerCase().includes(kw)) return false;
+      return true;
+    });
+    const grid = $('unitGrid');
+    grid.innerHTML = list.map((u) => {
+      const sel = selectedUnit && selectedUnit.slug === u.slug ? 'selected' : '';
+      return `<button type="button" class="unit-opt ${sel}" onclick="pickUnit('${u.slug}')">
+        <div class="utag">${SUBJ_LBL[u.subject] || ''} #${String(u.unitId).padStart(2,'0')}｜${esc(u.chapter)}（10 題）</div>
+        <div class="utitle">${esc(u.title)}</div>
+      </button>`;
+    }).join('') || '<div style="padding:14px;color:#e9d5ff;">找不到符合關鍵字的單元。</div>';
+  }
+  window.renderUnitPicker = renderUnitPicker;
+  window.pickUnit = (slug) => {
+    selectedUnit = BANK.units.find((u) => u.slug === slug) || selectedUnit;
+    renderUnitPicker();
+  };
+
+  // ── 2. Host Room Creation & Waiting Lobby ──
+  window.hostCreateRoom = async () => {
+    if (!selectedUnit) { alert('請先選擇一個單元！'); return; }
+    role = 'host';
+    podiumShown = false;
+    const dur = Number($('secSel').value || 25);
+    const res = await NET.createRoom({
+      unitSlug: selectedUnit.slug,
+      unitTitle: selectedUnit.title,
+      subject: selectedUnit.subject,
+      chapter: selectedUnit.chapter,
+      paceMode,
+      qDurationSec: dur
+    });
+    roomCode = res.code;
+    roomData = res.data;
+    if (!res.cloud && res.fallbackReason) {
+      $('rulesHintBox').style.display = 'block';
+    }
+    const joinUrl = (location.protocol.startsWith('http') ? location.origin + location.pathname : REMOTE_BASE) + '?room=' + roomCode;
+    $('lobbyCode').textContent = roomCode.slice(0, 3) + ' ' + roomCode.slice(3);
+    $('lobbyUrlTxt').textContent = joinUrl;
+    $('lobbyQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=' + encodeURIComponent(joinUrl);
+    $('openStuTabBtn').href = joinUrl;
+    $('lobbyModeTag').textContent = (paceMode === 'sync' ? '🎯 同步控場模式' : '🚀 各自衝刺模式') + `｜每題 ${dur} 秒｜共 10 道素養題`;
+    $('lobbyUnitTitle').textContent = `#${String(selectedUnit.unitId).padStart(2,'0')} ${selectedUnit.title}`;
+    $('hostRoomMini').textContent = '房號：' + roomCode;
+
+    if (unsub) unsub();
+    unsub = NET.subscribeRoom(roomCode, onHostRoomUpdate, onHostPlayersUpdate);
+    SFX.start();
+    showView('vHostLobby');
+  };
+
+  window.copyJoinLink = () => {
+    navigator.clipboard.writeText($('lobbyUrlTxt').textContent).then(() => alert('已複製學生免登入進房連結！'));
+  };
+  window.backToSetup = () => {
+    if (unsub) { unsub(); unsub = null; }
+    clearTimers();
+    showView('vHostSetup');
+  };
+
+  let prevPlayerCount = 0;
+  function onHostPlayersUpdate(list) {
+    players = list.sort((a, b) => (b.score || 0) - (a.score || 0));
+    if (players.length > prevPlayerCount) SFX.join();
+    prevPlayerCount = players.length;
+
+    $('lobbyCount').textContent = `👥 ${players.length} 人已進房`;
+    if (players.length) {
+      $('lobbyPlayers').innerHTML = players.map((p) => {
+        const ch = CHARS[p.avatar] || CHARS.man;
+        return `<div class="p-bubble"><img src="${ch.img}" alt=""><span>${esc(p.nickname)}${p.isBot ? ' 🤖' : ''}</span></div>`;
+      }).join('');
+    }
+    if (roomData && (roomData.status === 'question' || roomData.status === 'reveal')) {
+      renderHostLivePanels();
+    }
+    if (roomData && roomData.status === 'podium') {
+      renderPodiumView();
+    }
+  }
+
+  function onHostRoomUpdate(r) {
+    roomData = r;
+    if (r.status === 'question' || r.status === 'reveal') {
+      renderHostLivePanels();
+    } else if (r.status === 'podium') {
+      renderPodiumView();
+    }
+  }
+
+  // AI Simulation Bots for Solo Teacher Rehearsal!
+  window.addAiBots = async () => {
+    if (!roomCode) return;
+    const bots = [
+      { nickname: '星際學霸・阿布', avatar: 'maple', isBot: true },
+      { nickname: '豌豆閃電手', avatar: 'guo', isBot: true },
+      { nickname: '古書偵探喵', avatar: 'lian', isBot: true }
+    ];
+    for (const b of bots) {
+      await NET.joinPlayer(roomCode, b);
+    }
+  };
+
+  function scheduleBotsForSyncQ(qIdx) {
+    clearBotTimers();
+    const q = selectedUnit.questions[qIdx];
+    if (!q) return;
+    players.filter((p) => p.isBot).forEach((bot, bi) => {
+      const delay = 2200 + Math.random() * 5200 + bi * 700;
+      const h = setTimeout(async () => {
+        if (!roomData || roomData.status !== 'question' || roomData.qIdx !== qIdx) return;
+        const isRight = Math.random() < (0.78 - bi * 0.1);
+        const pick = isRight ? q.ans : (q.ans + 1 + Math.floor(Math.random() * 3)) % 4;
+        const mult = (roomData.effect && roomData.effect.type === 'double' && Date.now() < roomData.effect.expiresAt) ? 2 : 1;
+        const delta = isRight ? Math.round((1000 + Math.max(0, 500 - delay / 20) + (bot.streak || 0) * 100) * mult) : 0;
+        const newStreak = isRight ? (bot.streak || 0) + 1 : 0;
+        await NET.updatePlayer(roomCode, bot.id, {
+          score: (bot.score || 0) + delta,
+          streak: newStreak,
+          maxStreak: Math.max(bot.maxStreak || 0, newStreak),
+          correctCount: (bot.correctCount || 0) + (isRight ? 1 : 0),
+          answeredCount: (bot.answeredCount || 0) + 1,
+          lastQIdx: qIdx, lastCorrect: isRight, lastDelta: delta,
+          answers: { ['q' + qIdx]: { pick, correct: isRight, delta } }
+        });
+      }, delay);
+      botTimers.push(h);
+    });
+  }
+
+  function scheduleBotsForSelfMode() {
+    clearBotTimers();
+    players.filter((p) => p.isBot).forEach((bot, bi) => {
+      let qi = 0, sc = 0, st = 0, corr = 0;
+      const step = () => {
+        if (!roomData || roomData.status !== 'question' || qi >= 10) return;
+        const isRight = Math.random() < (0.8 - bi * 0.12);
+        const delta = isRight ? (1150 + st * 100) : 0;
+        sc += delta; st = isRight ? st + 1 : 0; if (isRight) corr++;
+        qi++;
+        NET.updatePlayer(roomCode, bot.id, {
+          score: sc, streak: st, correctCount: corr, answeredCount: qi,
+          finished: qi >= 10, lastQIdx: qi - 1, lastCorrect: isRight, lastDelta: delta
+        });
+        if (qi < 10) botTimers.push(setTimeout(step, 3200 + Math.random() * 3500));
+      };
+      botTimers.push(setTimeout(step, 2500 + bi * 900));
+    });
+  }
+
+  function clearBotTimers() { botTimers.forEach(clearTimeout); botTimers = []; }
+  function clearTimers() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } clearBotTimers(); }
+
+  // ── 3. Host Live Gameplay Control ──
+  window.hostStartGame = async () => {
+    if (!roomCode) return;
+    if (!players.length) {
+      if (!confirm('目前大廳還沒有學生加入，要直接開始（或先點「+3 位 AI 模擬學生」預演）嗎？')) return;
+    }
+    SFX.start();
+    showView('vHostGame');
+    await NET.updateRoom(roomCode, {
+      status: 'question',
+      qIdx: 0,
+      qStartAt: Date.now(),
+      effect: { id: 0, type: 'none', target: 'all', targetIds: [], issuedAt: 0, expiresAt: 0 }
+    });
+    if (paceMode === 'sync') {
+      startHostQuestionUI(0);
+      scheduleBotsForSyncQ(0);
+    } else {
+      $('hostSyncStage').style.display = 'none';
+      $('hostSelfStage').style.display = 'block';
+      scheduleBotsForSelfMode();
+    }
+  };
+
+  function startHostQuestionUI(qIdx) {
+    $('hostSyncStage').style.display = 'block';
+    $('hostSelfStage').style.display = 'none';
+    const q = selectedUnit.questions[qIdx];
+    const ch = CHARS[q.host] || CHARS.maple;
+    $('hostQProg').textContent = `第 ${qIdx + 1} / 10 題｜PISA ${q.pisa}`;
+    $('hostCharImg').src = ch.img;
+    $('hostCharTag').textContent = ch.name + ' 出題';
+    $('hostCharTag').style.background = ch.color;
+    $('hostCharLine').textContent = ch.lines[qIdx % ch.lines.length];
+
+    if (q.scenario) { $('hostScenario').style.display = 'block'; $('hostScenario').textContent = q.scenario; }
+    else $('hostScenario').style.display = 'none';
+
+    $('hostStem').textContent = q.stem;
+    $('hostOpts').innerHTML = q.options.map((op, i) => `
+      <div class="q-tile c${i}" id="hopt-${i}"><span class="sym">${SYMS[i]}</span><span>${esc(op)}</span></div>
+    `).join('');
+    $('hostRevealBox').style.display = 'none';
+    $('btnRevealQ').style.display = 'inline-flex';
+    $('btnNextQ').style.display = 'none';
+
+    if (timerHandle) clearInterval(timerHandle);
+    const totalSec = roomData.qDurationSec || 25;
+    const t0 = Date.now();
+    timerHandle = setInterval(() => {
+      if (!roomData || roomData.status !== 'question') { clearInterval(timerHandle); return; }
+      let remain = totalSec - (Date.now() - t0) / 1000;
+      if (roomData.effect && roomData.effect.type === 'rush' && roomData.effect.target === 'all') {
+        const rushRem = (roomData.effect.expiresAt - Date.now()) / 1000;
+        if (rushRem > 0) remain = Math.min(remain, rushRem);
+      }
+      remain = Math.max(0, remain);
+      $('hostTimerNum').textContent = Math.ceil(remain) + 's';
+      $('hostTimerNum').classList.toggle('urgent', remain <= 6);
+      $('hostTimerBar').style.width = Math.max(0, (remain / totalSec) * 100) + '%';
+      if (remain <= 5 && remain > 0) SFX.tick();
+      if (remain <= 0) {
+        clearInterval(timerHandle);
+        hostRevealQuestion();
+      }
+    }, 250);
+  }
+
+  window.hostRevealQuestion = async () => {
+    if (timerHandle) clearInterval(timerHandle);
+    const qIdx = roomData.qIdx || 0;
+    const q = selectedUnit.questions[qIdx];
+    await NET.updateRoom(roomCode, { status: 'reveal' });
+    SFX.correct(2);
+    for (let i = 0; i < 4; i++) {
+      const el = $('hopt-' + i);
+      if (el) el.classList.add(i === q.ans ? 'is-correct' : 'is-dim');
+    }
+    $('hostRevealBox').style.display = 'block';
+    $('hostRevealBox').innerHTML = `<b>✅ 正確答案：${SYMS[q.ans]}（${esc(q.options[q.ans])}）</b><br>🍁 楓公爵解析：${esc(q.explain || '善用科學證據推理！')}`;
+    $('btnRevealQ').style.display = 'none';
+    $('btnNextQ').style.display = 'inline-flex';
+    $('btnNextQ').textContent = qIdx < 9 ? `進入第 ${qIdx + 2} 題 ▶` : '🏆 揭曉前三名頒獎台！';
+  };
+
+  window.hostNextQuestion = async () => {
+    const nextIdx = (roomData.qIdx || 0) + 1;
+    if (nextIdx >= 10) { hostFinishPodium(); return; }
+    await NET.updateRoom(roomCode, {
+      status: 'question',
+      qIdx: nextIdx,
+      qStartAt: Date.now(),
+      effect: { id: 0, type: 'none', target: 'all', targetIds: [], issuedAt: 0, expiresAt: 0 }
+    });
+    startHostQuestionUI(nextIdx);
+    scheduleBotsForSyncQ(nextIdx);
+  };
+
+  window.hostFinishPodium = async () => {
+    clearTimers();
+    await NET.updateRoom(roomCode, { status: 'podium', finishedAtMs: Date.now() });
+    renderPodiumView();
+  };
+
+  // Teacher Power-Up & Sabotage Broadcast!
+  window.setEffectTarget = (t) => {
+    effectTarget = t;
+    $('tgtAll').classList.toggle('on', t === 'all');
+    $('tgtTop3').classList.toggle('on', t === 'top3');
+    updateTargetPreview();
+  };
+  function updateTargetPreview() {
+    if (effectTarget === 'all') {
+      $('targetPreview').textContent = '目標：🌐 全班所有參賽學生';
+    } else {
+      const names = players.slice(0, 3).map((p) => p.nickname).join('、') || '尚無領先者';
+      $('targetPreview').textContent = '狙擊目標：🎯 ' + names;
+    }
+  }
+
+  window.sendPowerEffect = async (type) => {
+    if (!roomCode || !roomData) return;
+    const top3Ids = players.slice(0, 3).map((p) => p.id);
+    const now = Date.now();
+    const durMs = type === 'rush' ? 8500 : 22000;
+    const effect = {
+      id: now,
+      type,
+      target: effectTarget,
+      targetIds: effectTarget === 'top3' ? top3Ids : [],
+      issuedAt: now,
+      expiresAt: type === 'none' ? 0 : now + durMs
+    };
+    await NET.updateRoom(roomCode, { effect });
+    if (type === 'double') SFX.powerDouble();
+    else if (type === 'rush') SFX.powerRush();
+    else if (type === 'fog') SFX.powerFog();
+    const labels = { double: '⚡ 分數加倍 2×', rush: '⏱️ 急迫限時 8秒', fog: '🌫️ 迷霧模糊干擾', none: '✨ 已清除全部干擾' };
+    const scope = type === 'none' ? '' : (effectTarget === 'top3' ? '（已精準狙擊前 3 名！）' : '（已同步廣播全班！）');
+    $('hostFxStatus').textContent = `✅ ${labels[type]} ${scope}`;
+  };
+
+  function renderHostLivePanels() {
+    updateTargetPreview();
+    if (roomData.paceMode === 'sync') {
+      const answeredNow = players.filter((p) => p.lastQIdx === roomData.qIdx).length;
+      $('hostAnsStat').textContent = `本題已作答 ${answeredNow} / ${players.length} 人`;
+    } else {
+      const doneCnt = players.filter((p) => p.finished).length;
+      $('hostAnsStat').textContent = `已完賽 ${doneCnt} / ${players.length} 人`;
+      $('selfRaceBoard').innerHTML = players.map((p, idx) => {
+        const ch = CHARS[p.avatar] || CHARS.man;
+        const pct = Math.round(((p.answeredCount || 0) / 10) * 100);
+        return `<div class="lb-row ${idx < 3 ? 'top' + (idx + 1) : ''}">
+          <span style="width:24px;">#${idx + 1}</span>
+          <img src="${ch.img}" alt="">
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;">
+              <span>${esc(p.nickname)} ${p.streak >= 2 ? '🔥' + p.streak : ''}</span>
+              <span style="color:#fde047;">${(p.score || 0).toLocaleString()} 分 (${p.answeredCount || 0}/10)</span>
+            </div>
+            <div style="height:7px;background:rgba(255,255,255,0.16);border-radius:999px;overflow:hidden;margin-top:4px;">
+              <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#22c55e,#facc15);"></div>
+            </div>
+          </div>
+        </div>`;
+      }).join('') || '<div style="color:#d8b4fe;">尚無參賽學生。</div>';
+    }
+
+    $('hostLiveLb').innerHTML = players.slice(0, 6).map((p, idx) => {
+      const ch = CHARS[p.avatar] || CHARS.man;
+      const medal = ['🥇', '🥈', '🥉'][idx] || `#${idx + 1}`;
+      return `<div class="lb-row ${idx < 3 ? 'top' + (idx + 1) : ''}">
+        <span style="width:24px;">${medal}</span>
+        <img src="${ch.img}" alt="">
+        <span>${esc(p.nickname)}</span>
+        <span class="lb-score">${(p.score || 0).toLocaleString()}</span>
+      </div>`;
+    }).join('') || '<div style="color:#cbd5e1;font-size:13px;">等待分數進帳…</div>';
+  }
+
+  // ── 4. Student Join & Live Gameplay ──
+  window.pickAvatar = (av, el) => {
+    myAvatar = av;
+    document.querySelectorAll('#avatarPicker .av-opt').forEach((x) => x.classList.remove('on'));
+    el.classList.add('on');
+  };
+
+  window.studentJoinRoom = async () => {
+    const code = ($('joinCodeInput').value || '').replace(/\D/g, '').trim();
+    const nick = ($('joinNickInput').value || '').trim();
+    $('joinErr').textContent = '';
+    if (code.length !== 6) { $('joinErr').textContent = '請輸入正確的 6 位數房間代碼！'; return; }
+    if (!nick) { $('joinErr').textContent = '請幫自己取一個遊戲暱稱喔！'; return; }
+
+    const check = await NET.getRoomOnce(code);
+    if (!check.exists || !check.data) {
+      $('joinErr').textContent = '找不到此房間代碼，請確認老師是否已開房（或是否在同一 Firebase 專案）。';
+      return;
+    }
+    role = 'student';
+    podiumShown = false;
+    roomCode = code;
+    roomData = check.data;
+    selectedUnit = BANK.units.find((u) => u.slug === roomData.unitSlug) || BANK.units[0];
+    myAnsweredMap = {};
+    mySelfQIdx = 0;
+
+    const jRes = await NET.joinPlayer(code, { nickname: nick, avatar: myAvatar });
+    myPlayer = jRes.player;
+
+    const ch = CHARS[myAvatar] || CHARS.man;
+    $('stuWaitImg').src = ch.img;
+    $('stuWaitName').textContent = nick;
+    $('stuWaitUnit').textContent = `${selectedUnit.title}（10 道素養題）`;
+    $('stuHudImg').src = ch.img;
+    $('stuHudNick').textContent = nick;
+
+    if (unsub) unsub();
+    unsub = NET.subscribeRoom(code, onStudentRoomUpdate, onStudentPlayersUpdate);
+    SFX.join();
+    if (roomData.status === 'question') startStudentBattle();
+    else showView('vStuWait');
+  };
+
+  function onStudentPlayersUpdate(list) {
+    players = list.sort((a, b) => (b.score || 0) - (a.score || 0));
+    $('stuWaitCount').textContent = `目前大廳已有 ${players.length} 位皮倫特夥伴集合中！`;
+    const me = players.find((p) => myPlayer && p.id === myPlayer.id);
+    if (me) {
+      myPlayer = me;
+      $('stuHudScore').textContent = (me.score || 0).toLocaleString() + ' 分';
+      if (me.streak >= 2) {
+        $('stuStreakBadge').style.display = 'inline';
+        $('stuStreakBadge').textContent = `🔥 ${me.streak} 連對`;
+      } else {
+        $('stuStreakBadge').style.display = 'none';
+      }
+    }
+    if (roomData && roomData.status === 'podium') renderPodiumView();
+  }
+
+  let stuRenderedQIdx = -1;
+  function onStudentRoomUpdate(r) {
+    roomData = r;
+    // Check live Teacher Power-Up / Sabotage Effects!
+    if (r.effect && r.effect.id && r.effect.id !== lastEffectId) {
+      lastEffectId = r.effect.id;
+      applyStudentEffect(r.effect);
+    }
+
+    if (r.status === 'lobby') {
+      showView('vStuWait');
+    } else if (r.status === 'question') {
+      if (r.paceMode === 'sync') {
+        if (stuRenderedQIdx !== r.qIdx) {
+          stuRenderedQIdx = r.qIdx;
+          showView('vStuGame');
+          renderStudentQuestion(r.qIdx);
+        }
+      } else {
+        if (!$('vStuGame').classList.contains('show')) {
+          showView('vStuGame');
+          renderStudentQuestion(mySelfQIdx);
+        }
+      }
+    } else if (r.status === 'reveal' && r.paceMode === 'sync') {
+      showStudentSyncReveal(r.qIdx);
+    } else if (r.status === 'podium') {
+      clearTimers();
+      renderPodiumView();
+    }
+  }
+
+  function startStudentBattle() {
+    showView('vStuGame');
+    if (roomData.paceMode === 'sync') {
+      stuRenderedQIdx = roomData.qIdx || 0;
+      renderStudentQuestion(stuRenderedQIdx);
+    } else {
+      mySelfQIdx = 0;
+      renderStudentQuestion(0);
+    }
+  }
+
+  function applyStudentEffect(fx) {
+    const card = $('stuBattleCard'), ban = $('stuFxBanner');
+    card.classList.remove('fx-double', 'fx-rush');
+    ban.className = 'fx-banner';
+
+    if (!fx || fx.type === 'none' || Date.now() > fx.expiresAt) {
+      activeDouble = false;
+      clearFogVisual();
+      return;
+    }
+    const targeted = fx.target === 'all' || (myPlayer && Array.isArray(fx.targetIds) && fx.targetIds.includes(myPlayer.id));
+    if (!targeted) return;
+
+    const snipePrefix = fx.target === 'top3' ? '🎯【前 3 名狙擊警報】' : '📢 老師派送道具：';
+    if (fx.type === 'double') {
+      activeDouble = true;
+      card.classList.add('fx-double');
+      ban.className = 'fx-banner show double';
+      ban.textContent = `${snipePrefix}⚡ 分數加倍 2× 啟動！本題答對積分翻倍！`;
+      SFX.powerDouble();
+    } else if (fx.type === 'rush') {
+      card.classList.add('fx-rush');
+      ban.className = 'fx-banner show rush';
+      ban.textContent = `${snipePrefix}⏱️ 急迫限時！剩餘時間壓縮為 8 秒快衝！`;
+      studentRushDeadline = Date.now() + 8000;
+      SFX.powerRush();
+    } else if (fx.type === 'fog') {
+      ban.className = 'fx-banner show fog';
+      ban.textContent = `${snipePrefix}🌫️ 迷霧模糊干擾！快用手連點或滑動螢幕擦開迷霧！`;
+      activateFogVisual();
+      SFX.powerFog();
+    }
+  }
+
+  function activateFogVisual() {
+    fogWipes = 0;
+    $('fogOverlay').classList.add('active');
+    $('fogOverlay').style.backdropFilter = 'blur(11px)';
+    $('fogOverlay').style.webkitBackdropFilter = 'blur(11px)';
+    $('fogPillTxt').innerHTML = '🌫️ 遭老師派送【迷霧模糊干擾】！<br>快速連點或滑動螢幕擦開迷霧（0 / 4）';
+  }
+  function clearFogVisual() {
+    fogWipes = 4;
+    $('fogOverlay').classList.remove('active');
+  }
+  window.wipeFog = () => {
+    if (fogWipes >= 4) return;
+    fogWipes++;
+    SFX.wipe(fogWipes);
+    if (fogWipes >= 4) {
+      clearFogVisual();
+    } else {
+      const px = [11, 7.5, 4, 1.5][fogWipes] || 0;
+      $('fogOverlay').style.backdropFilter = `blur(${px}px)`;
+      $('fogOverlay').style.webkitBackdropFilter = `blur(${px}px)`;
+      $('fogPillTxt').innerHTML = `✨ 繼續擦拭迷霧！（${fogWipes} / 4）`;
+    }
+  };
+  window.wipeFogTouch = (ev) => {
+    ev.preventDefault();
+    const now = Date.now();
+    if (now - lastTouchWipeMs > 180) {
+      lastTouchWipeMs = now;
+      window.wipeFog();
+    }
+  };
+
+  let curQStartMs = 0;
+  function renderStudentQuestion(qIdx) {
+    if (qIdx >= 10) {
+      $('stuQuestionArea').style.display = 'none';
+      $('stuFeedbackArea').style.display = 'block';
+      $('stuFbIcon').textContent = '🏁';
+      $('stuFbTitle').textContent = '恭喜你完成全部 10 道素養題！';
+      $('stuFbPts').textContent = `目前總積分：${(myPlayer?.score || 0).toLocaleString()} 分`;
+      $('stuFbExp').textContent = '請稍候全班同學完賽，老師即將揭曉最終前三名榮耀頒獎台！';
+      $('stuFbWaitTxt').textContent = '⏳ 等待老師按下「揭曉頒獎台」…';
+      $('stuNextSelfBtn').style.display = 'none';
+      return;
+    }
+
+    const q = selectedUnit.questions[qIdx];
+    const ch = CHARS[q.host] || CHARS.maple;
+    curQStartMs = Date.now();
+    studentRushDeadline = 0;
+
+    $('stuHudProg').textContent = `Q${qIdx + 1} / 10`;
+    $('stuQuestionArea').style.display = 'block';
+    $('stuFeedbackArea').style.display = 'none';
+    $('stuHostImg').src = ch.img;
+    $('stuHostTag').textContent = ch.name + ' 出題';
+    $('stuHostTag').style.background = ch.color;
+    $('stuHostLine').textContent = ch.lines[qIdx % ch.lines.length];
+
+    if (q.scenario) { $('stuScenario').style.display = 'block'; $('stuScenario').textContent = q.scenario; }
+    else $('stuScenario').style.display = 'none';
+
+    $('stuStem').textContent = q.stem;
+    $('stuOpts').innerHTML = q.options.map((op, i) => `
+      <button type="button" class="q-tile c${i}" id="sopt-${i}" onclick="studentPick(${qIdx}, ${i})">
+        <span class="sym">${SYMS[i]}</span><span>${esc(op)}</span>
+      </button>
+    `).join('');
+
+    if (timerHandle) clearInterval(timerHandle);
+    const totalSec = roomData.qDurationSec || 25;
+    timerHandle = setInterval(() => {
+      if (myAnsweredMap[qIdx]) { clearInterval(timerHandle); return; }
+      let remain = totalSec - (Date.now() - curQStartMs) / 1000;
+      if (studentRushDeadline > 0) remain = Math.min(remain, (studentRushDeadline - Date.now()) / 1000);
+      remain = Math.max(0, remain);
+      $('stuTimerNum').textContent = Math.ceil(remain) + 's';
+      $('stuTimerNum').classList.toggle('urgent', remain <= 6);
+      $('stuTimerBar').style.width = Math.max(0, (remain / totalSec) * 100) + '%';
+      if (remain <= 0) {
+        clearInterval(timerHandle);
+        studentPick(qIdx, -1); // Timeout!
+      }
+    }, 200);
+  }
+
+  window.studentPick = async (qIdx, pickIdx) => {
+    if (myAnsweredMap[qIdx] || !myPlayer) return;
+    myAnsweredMap[qIdx] = true;
+    if (timerHandle) clearInterval(timerHandle);
+    clearFogVisual();
+
+    const q = selectedUnit.questions[qIdx];
+    const isRight = pickIdx === q.ans;
+    const elapsedMs = Date.now() - curQStartMs;
+    const totalMs = (roomData.qDurationSec || 25) * 1000;
+    const speedBonus = Math.round(Math.max(0, 1 - elapsedMs / totalMs) * 500);
+    const mult = activeDouble ? 2 : 1;
+    const prevStreak = myPlayer.streak || 0;
+    const newStreak = isRight ? prevStreak + 1 : 0;
+    const delta = isRight ? (1000 + speedBonus + prevStreak * 100) * mult : 0;
+    activeDouble = false;
+    $('stuBattleCard').classList.remove('fx-double', 'fx-rush');
+
+    if (isRight) SFX.correct(newStreak);
+    else SFX.wrong();
+
+    const newScore = (myPlayer.score || 0) + delta;
+    const newCorr = (myPlayer.correctCount || 0) + (isRight ? 1 : 0);
+    const newAnsCnt = (myPlayer.answeredCount || 0) + 1;
+
+    await NET.updatePlayer(roomCode, myPlayer.id, {
+      score: newScore,
+      streak: newStreak,
+      maxStreak: Math.max(myPlayer.maxStreak || 0, newStreak),
+      correctCount: newCorr,
+      answeredCount: newAnsCnt,
+      lastQIdx: qIdx,
+      lastCorrect: isRight,
+      lastDelta: delta,
+      finished: roomData.paceMode === 'self' && newAnsCnt >= 10,
+      answers: { ['q' + qIdx]: { pick: pickIdx, correct: isRight, delta, ms: elapsedMs } }
+    });
+
+    $('stuQuestionArea').style.display = 'none';
+    $('stuFeedbackArea').style.display = 'block';
+    $('stuFbIcon').textContent = isRight ? (mult > 1 ? '⚡🏆' : '🎉') : (pickIdx < 0 ? '⏰' : '💡');
+    $('stuFbTitle').textContent = isRight ? (mult > 1 ? '2× 雙倍神速答對！' : '答對了！太神啦！') : (pickIdx < 0 ? '時間到！差一秒！' : '哎呀，掉進迷思陷阱囉！');
+    $('stuFbPts').textContent = isRight ? `+${delta.toLocaleString()} 分（總分 ${newScore.toLocaleString()} 分）` : `正確答案：${SYMS[q.ans]}（${q.options[q.ans]}）`;
+    $('stuFbExp').innerHTML = `<b>🍁 楓公爵解析：</b>${esc(q.explain || '記得複習這題核心觀念喔！')}`;
+
+    if (roomData.paceMode === 'self') {
+      $('stuFbWaitTxt').textContent = '';
+      $('stuNextSelfBtn').style.display = 'inline-flex';
+      $('stuNextSelfBtn').textContent = qIdx < 9 ? `下一題（第 ${qIdx + 2} 題）▶` : '🏁 完成 10 題提交戰績！';
+    } else {
+      $('stuNextSelfBtn').style.display = 'none';
+      $('stuFbWaitTxt').textContent = '✅ 已鎖定作答！等待老師揭曉並切換下一題…';
+    }
+  };
+
+  window.studentNextSelfQ = () => {
+    mySelfQIdx++;
+    renderStudentQuestion(mySelfQIdx);
+  };
+
+  function showStudentSyncReveal(qIdx) {
+    if (!myAnsweredMap[qIdx]) {
+      window.studentPick(qIdx, -1);
+    }
+    const myRankIdx = players.findIndex((p) => myPlayer && p.id === myPlayer.id);
+    if (myRankIdx >= 0) {
+      $('stuFbWaitTxt').textContent = `🏅 你目前暫居全班第 ${myRankIdx + 1} 名（共 ${players.length} 人）｜準備迎接下一題！`;
+    }
+  }
+
+  // ── 5. Grand Top-3 Olympic Podium & Confetti! ──
+  function renderPodiumView() {
+    showView('vPodium');
+    const sorted = [...players].sort((a, b) => (b.score || 0) - (a.score || 0));
+    $('podiumUnitTitle').textContent = `${selectedUnit ? selectedUnit.title : '素養搶答'}｜前 3 名榮耀榜！`;
+
+    if (role === 'student' && myPlayer) {
+      const myR = sorted.findIndex((p) => p.id === myPlayer.id) + 1;
+      $('podiumMyRank').style.display = 'block';
+      $('podiumMyRank').textContent = `🌟 ${myPlayer.nickname}，你在本場勇奪第 ${myR} 名（${(myPlayer.score || 0).toLocaleString()} 分・答對 ${myPlayer.correctCount || 0}/10 題）！`;
+    }
+
+    const fillPod = (rank, p) => {
+      const col = $('pod' + rank);
+      if (!p) { col.style.visibility = 'hidden'; return; }
+      col.style.visibility = 'visible';
+      const ch = CHARS[p.avatar] || CHARS.man;
+      $(`pod${rank}Img`).src = ch.img;
+      $(`pod${rank}Name`).textContent = p.nickname;
+      $(`pod${rank}Pts`).textContent = `${(p.score || 0).toLocaleString()} 分`;
+      $(`pod${rank}Acc`).textContent = `答對 ${p.correctCount || 0}/10 題`;
+    };
+    fillPod(1, sorted[0]); fillPod(2, sorted[1]); fillPod(3, sorted[2]);
+
+    $('podiumFullList').innerHTML = sorted.map((p, idx) => {
+      const ch = CHARS[p.avatar] || CHARS.man;
+      const medal = ['🥇', '🥈', '🥉'][idx] || `#${idx + 1}`;
+      return `<div class="lb-row ${idx < 3 ? 'top' + (idx + 1) : ''}">
+        <span style="width:28px;">${medal}</span>
+        <img src="${ch.img}" alt="">
+        <span>${esc(p.nickname)}${p.isBot ? ' 🤖' : ''}</span>
+        <span style="font-size:12px;color:#cbd5e1;margin-left:8px;">答對 ${p.correctCount || 0}/10・最高連對 🔥${p.maxStreak || 0}</span>
+        <span class="lb-score">${(p.score || 0).toLocaleString()} 分</span>
+      </div>`;
+    }).join('');
+
+    if (!podiumShown) {
+      podiumShown = true;
+      ['pod1', 'pod2', 'pod3'].forEach((id) => $(id).classList.remove('show'));
+      setTimeout(() => { $('pod3').classList.add('show'); SFX.podiumStep(3); }, 350);
+      setTimeout(() => { $('pod2').classList.add('show'); SFX.podiumStep(2); }, 1050);
+      setTimeout(() => { $('pod1').classList.add('show'); SFX.fanfare(); launchConfetti(); }, 1850);
+    }
+  }
+
+  function launchConfetti() {
+    const cv = $('confettiCanvas'), g = cv.getContext('2d');
+    cv.width = window.innerWidth; cv.height = window.innerHeight;
+    const cols = ['#facc15', '#fb7185', '#38bdf8', '#4ade80', '#c084fc', '#fb923c'];
+    const parts = Array.from({ length: 130 }, () => ({
+      x: Math.random() * cv.width, y: -20 - Math.random() * 280,
+      vx: (Math.random() - 0.5) * 5, vy: 3 + Math.random() * 5,
+      r: 5 + Math.random() * 6, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.2,
+      col: cols[Math.floor(Math.random() * cols.length)]
+    }));
+    const t0 = performance.now();
+    function tick(now) {
+      g.clearRect(0, 0, cv.width, cv.height);
+      parts.forEach((p) => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
+        g.fillStyle = p.col; g.fillRect(-p.r, -p.r * 0.5, p.r * 2, p.r);
+        g.restore();
+      });
+      if (now - t0 < 5200) requestAnimationFrame(tick);
+      else g.clearRect(0, 0, cv.width, cv.height);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  window.exportBattleCsv = () => {
+    const sorted = [...players].sort((a, b) => (b.score || 0) - (a.score || 0));
+    const header = ['名次', '暱稱', '角色', '總積分', '答對題數', '總題數', '最高連對', '單元'];
+    const rows = sorted.map((p, i) => [i + 1, p.nickname, CHARS[p.avatar]?.name || p.avatar, p.score || 0, p.correctCount || 0, 10, p.maxStreak || 0, selectedUnit?.title || '']);
+    const csv = '\uFEFF' + [header, ...rows].map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = `皮倫特搶答戰績_${roomCode || 'demo'}_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+  };
+
+  window.copyQuizRules = () => {
+    const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function isTeacher() {\n      return request.auth != null && (request.auth.token.email == '9502@tyjh.tc.edu.tw');\n    }\n    match /users/{userId} {\n      allow read: if request.auth != null && (request.auth.uid == userId || isTeacher());\n      allow write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /attempts/{attemptId} {\n      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;\n      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isTeacher());\n      allow update, delete: if isTeacher();\n    }\n    // 仿 Quizizz 素養搶答房間（學生免登入自取名稱即時連線）\n    match /quiz_rooms/{roomCode} {\n      allow read, write: if true;\n      match /players/{playerId} {\n        allow read, write: if true;\n      }\n    }\n  }\n}`;
+    navigator.clipboard.writeText(rules).then(() => alert('已複製新版 firestore.rules！請貼到 Firebase Console → Firestore → Rules 並按「發布」。'));
+  };
+
+  // ── Boot! ──
+  (async function boot() {
+    const sp = new URLSearchParams(location.search);
+    const qUnit = sp.get('unit');
+    if (qUnit) {
+      const found = BANK.units.find((u) => u.slug === qUnit);
+      if (found) selectedUnit = found;
+    }
+    renderUnitPicker();
+
+    const initRes = await NET.init();
+    const pill = $('netStatusPill');
+    if (initRes.mode === 'firebase') {
+      pill.className = 'net-pill cloud';
+      pill.textContent = `🟢 Firebase 即時連線 (${initRes.projectId})`;
+    } else {
+      pill.className = 'net-pill local';
+      pill.textContent = '🟡 本機預演模式';
+    }
+
+    const qRoom = sp.get('room');
+    if (qRoom) {
+      $('joinCodeInput').value = qRoom.replace(/\D/g, '').slice(0, 6);
+      showView('vStuJoin');
+    }
+  })();
+})();
+</script>
+</body>
+</html>
