@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3a0711">
-<title>皮倫特星球互動探究試片室 v3.0｜國一上生物 Ch1～6 全季連播 × 序幕 7 部曲</title>
-<meta name="description" content="皮倫特星球互動探究試片室 v3.0：第一季《國一上學期生物全冊劇場 Ch1～Ch6》（6 集＋18 題）與序幕篇《聽說，有一顆星球……》（7 段＋21 題），Hybrid Sprite-Rig 電影級動畫＋雙軌語音＋映後探究。">
+<title>皮倫特星球互動探究試片室 v3.1｜國一全學年生物 11 章 × 序幕 7 部曲（共 18 集）</title>
+<meta name="description" content="皮倫特星球互動探究試片室 v3.1：第二季《國一下生物 Ch1～Ch5》（5 集・15 題）、第一季《國一上生物 Ch1～Ch6》（6 集・18 題）與序幕篇《聽說，有一顆星球……》（7 段・21 題），全站 18 集動畫・54 道映後探究題。">
 <style>
 * { box-sizing: border-box; margin: 0; }
 html { background: #1c0b12; }
@@ -325,9 +325,9 @@ footer.theater-foot a { color: #f6c667; }
   <a href="https://otterlin.github.io/bio7-srl-hub/">⬅️ 回到生物總入口</a>
   <a href="../">📖 皮倫特 8 頁探究彩漫館</a>
   <a href="https://otterlin.github.io/bio7-srl-hub/history/">📜 科學史 50 經典</a>
-  <a class="active" href="./">🎬 互動試片室 v3.0（七上 Ch1～6 × 序幕 7 段）</a>
+  <a class="active" href="./">🎬 互動試片室 v3.1（國一全學年×序幕 18 集）</a>
   <div class="nav-right">
-    <button type="button" class="nav-pill" onclick="openArcModal()">🗺️ 全兩季 13 集目錄</button>
+    <button type="button" class="nav-pill" onclick="openArcModal()">🗺️ 全三季 18 集目錄</button>
     <button type="button" class="nav-pill" id="cloudNavBtn" onclick="openCloudModal()">☁️ 教師試算表 / QR</button>
     <a href="./第一段_皮倫特星古書與四寶石傳說_探究式對話腳本.md" download>📄 下載腳本</a>
   </div>
@@ -384,18 +384,17 @@ footer.theater-foot a { color: #f6c667; }
     <!-- Intro Card -->
     <div class="overlay-card" id="introCard">
       <div class="parchment">
-        <div class="kicker" id="introKicker">皮倫特星球・互動探究試片室 v3.0｜雙季 13 集・39 題映後探究</div>
-        <h1 id="introTitle">國一上學期生物全冊劇場</h1>
+        <div class="kicker" id="introKicker">皮倫特星球・互動探究試片室 v3.1｜三季 18 集・54 題國一全學年大滿貫</div>
+        <h1 id="introTitle">國一下學期生物全冊劇場</h1>
         <p id="introDesc">
-          <strong>翰林七上 Ch1～Ch6 全 15 單元核心觀念 × 高頻會考迷思破除（6 集連播 ＋ 18 題映後探究）</strong><br>
-          從綠豆變因與 <code>b→q</code> 顯微鏡、細胞滲透、酵素光合消化、維管束循環免疫、神經血糖向光性到呼吸排泄恆定——<br>
-          隨時可一鍵切換重溫 <strong>🌌 序幕篇《聽說，有一顆星球……》（全 7 段・21 題）</strong>！
+          <strong>翰林七下 Ch1～Ch5 全 19 單元核心觀念 × 高頻會考迷思破除（5 集連播 ＋ 15 題映後探究）</strong><br>
+          涵蓋細胞／減數分裂、雞蛋與生殖、孟德爾棋盤與複製羊、達爾文天擇與五界分類、抓放法能量塔生物放大到臺灣保育永續！
         </p>
       </div>
       <div class="mode-row">
-        <button type="button" class="go-btn" id="introMainPlayBtn" onclick="startPlayback('all')">▶ 國一上 Ch1→Ch6 全季連播</button>
-        <button type="button" class="go-btn alt" id="introEp1Btn" onclick="startPlayback('ep1')">🔬 從 Ch1 單集開始</button>
-        <button type="button" class="go-btn alt" id="introSwitchSeasonBtn" onclick="toggleSeason()">🌌 切換序幕篇（7 部曲）</button>
+        <button type="button" class="go-btn" id="introMainPlayBtn" onclick="startPlayback('all')">▶ 國一下 Ch1→Ch5 全季連播</button>
+        <button type="button" class="go-btn alt" id="introEp1Btn" onclick="startPlayback('ep1')">🧬 從 Ch1 單集開始</button>
+        <button type="button" class="go-btn alt" onclick="openArcModal()">🗺️ 切換七上／七下／序幕（18 集）</button>
       </div>
     </div>
 
@@ -440,10 +439,11 @@ footer.theater-foot a { color: #f6c667; }
     </div>
   </div>
 
-  <!-- Season Switcher + Dynamic Episode Bar -->
+  <!-- Season Switcher + Dynamic Episode Bar (All 3 Seasons = 18 Episodes!) -->
   <div class="theater-bar" style="margin-bottom:4px;">
-    <button type="button" class="tbtn" id="tabSeasonS1" onclick="setSeason('s1')">🧬 第一季：國一上生物 Ch1～Ch6（6 集）</button>
-    <button type="button" class="tbtn dark" id="tabSeasonS0" onclick="setSeason('s0')">🌌 序幕篇：聽說，有一顆星球（7 段）</button>
+    <button type="button" class="tbtn" id="tabSeasonS2" onclick="setSeason('s2')">🌱 第二季：國一下 Ch1～5（5 集）</button>
+    <button type="button" class="tbtn dark" id="tabSeasonS1" onclick="setSeason('s1')">🧬 第一季：國一上 Ch1～6（6 集）</button>
+    <button type="button" class="tbtn dark" id="tabSeasonS0" onclick="setSeason('s0')">🌌 序幕篇：7 部曲（7 段）</button>
     <button type="button" class="tbtn dark" id="fsBtn">📺 全螢幕</button>
     <button type="button" class="tbtn dark" onclick="openPostInquiryManual()">🔍 做本集映後探究</button>
   </div>
@@ -456,12 +456,20 @@ footer.theater-foot a { color: #f6c667; }
 
 <div class="seats"></div>
 
-<!-- Dual-Season 13-Episode Storyline Blueprint Modal -->
+<!-- Tri-Season 18-Episode Storyline Blueprint Modal -->
 <div class="modal-bg" id="arcModal" onclick="if(event.target===this) closeArcModal()">
   <div class="modal-box">
     <div class="modal-head">
-      <h2>🗺️ 皮倫特星球互動劇場｜全兩季 13 集完整目錄（39 題映後探究）</h2>
+      <h2>🗺️ 皮倫特星球互動劇場｜全三季 18 集完整目錄（54 題映後探究）</h2>
       <button type="button" class="hud-btn" onclick="closeArcModal()">✕ 關閉</button>
+    </div>
+    <h3 style="color:#a7f3d0; font-size:15px; margin:4px 0 8px;">🌱 第二季：《國一下學期生物全冊劇場》（翰林七下 Ch1～Ch5 全 5 集・15 題）</h3>
+    <div class="arc-list" style="margin-bottom:16px;">
+      <div class="arc-item live"><div><h3>Ch1｜染色體雙軌戰場：細胞分裂 vs 減數分裂與生殖密碼</h3><p>複製1次分裂1次(2n) vs 分裂2次(n)、落地生根與馬鈴薯塊莖無性生殖、雞蛋蛋黃胚盤與花粉管受精。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s2'); startPlayback('ep1');">▶ 播放 Ch1</button></div>
+      <div class="arc-item live"><div><h3>Ch2｜豌豆紫白花棋盤、生男生女機率 ＆ 生物科技大揭秘</h3><p>Tt×Tt 表現型 3:1、父親 XY 決定性別獨立 1/2、ABO 血型、生殖細胞突變、基因轉殖胰島素與複製羊桃莉。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s2'); startPlayback('ep2');">▶ 播放 Ch2</button></div>
+      <div class="arc-item live"><div><h3>Ch3｜達爾文天擇說、拉丁二名法 ＆ 五界生物超級博覽會</h3><p>先有變異後有天擇、地層化石年代、林奈屬名＋種小名七階層、病毒不屬五界、真菌無葉綠體與鯨豚哺乳類。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s2'); startPlayback('ep3');">▶ 播放 Ch3</button></div>
+      <div class="arc-item live"><div><h3>Ch4｜抓放法點名、共生掠食戰 ＆ 10% 能量塔毒物警報</h3><p>抓放法公式與族群群集生態系、互利共生／寄生／競爭／掠食、能量 10% 單向遞減與重金屬生物放大作用。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s2'); startPlayback('ep4');">▶ 播放 Ch4</button></div>
+      <div class="arc-item live"><div><h3>Ch5｜陸水域大巡航、三層多樣性 ＆ 守護臺灣地球永續</h3><p>河口紅樹林與海洋淺海區、遺傳／物種／生態系三層多樣性、外來入侵種危機與臺灣保育生物（國一全學年完封）。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s2'); startPlayback('ep5');">▶ 播放 Ch5</button></div>
     </div>
     <h3 style="color:#86efac; font-size:15px; margin:4px 0 8px;">🧬 第一季：《國一上學期生物全冊劇場》（翰林七上 Ch1～Ch6 全 6 集・18 題）</h3>
     <div class="arc-list" style="margin-bottom:16px;">
@@ -518,8 +526,10 @@ footer.theater-foot a { color: #f6c667; }
 <script src="./audio.js"></script>
 <script src="./engine.js"></script>
 <script src="./engine_s1.js"></script>
+<script src="./engine_s2.js"></script>
 <script src="./episodes_v2.js"></script>
 <script src="./episodes_s1.js"></script>
+<script src="./episodes_s2.js"></script>
 
 <script>
 (function () {
@@ -527,6 +537,15 @@ footer.theater-foot a { color: #f6c667; }
   const E = window.PIERENT_ENGINE;
   const A = window.PIERENT_AUDIO;
   const SEASONS = {
+    s2: {
+      key: 's2',
+      name: '第二季：國一下學期生物全冊劇場',
+      short: '國一下 Ch1～Ch5',
+      count: 5,
+      eps: window.PIERENT_EPISODES_S2,
+      labels: ['Ch1 分裂生殖', 'Ch2 遺傳生技', 'Ch3 演化分類', 'Ch4 生態能量', 'Ch5 多樣永續'],
+      initThemes: { 1: 'earth', 2: 'travel', 3: 'reel', 4: 'travel', 5: 'earth' }
+    },
     s1: {
       key: 's1',
       name: '第一季：國一上學期生物全冊劇場',
@@ -551,7 +570,7 @@ footer.theater-foot a { color: #f6c667; }
   const REMOTE_URL = 'https://otterlin.github.io/bio7-inquiry-comics/theater/';
 
   const initSeasonParam = new URLSearchParams(location.search).get('season');
-  let curSeasonKey = (initSeasonParam === 's0') ? 's0' : 's1';
+  let curSeasonKey = SEASONS[initSeasonParam] ? initSeasonParam : 's2';
   let currentEpId = 1;
   let playMode = 'all'; // 'all' | 'ep1'..'ep7'
   const getSeason = () => SEASONS[curSeasonKey];
@@ -562,10 +581,10 @@ footer.theater-foot a { color: #f6c667; }
 
   function showSeasonPreview(sKey) {
     E.resetAll(true);
-    if (sKey === 's1') {
-      E.S.scene = 's1_ch1_lab';
+    if (sKey === 's2' || sKey === 's1') {
+      E.S.scene = sKey === 's2' ? 's2_ch1_repro' : 's1_ch1_lab';
       E.S.cam = { x: E.TX, y: 525, w: 1860 };
-      E.S.s1Mode = 0; E.S.s1Prog = 0.85;
+      E.S.s1Mode = 0; E.S.s1Prog = 0.9; E.S.s1Prog2 = 0.9;
       ['guo', 'man', 'lian', 'maple'].forEach((k, i) => {
         const a = E.S.actors[k];
         a.x = [335, 540, 1380, 1585][i]; a.scale = 0.64; a.y = 58; a.vis = 1;
@@ -594,7 +613,7 @@ footer.theater-foot a { color: #f6c667; }
     bar.innerHTML = '';
     const allBtn = document.createElement('button');
     allBtn.type = 'button'; allBtn.className = 'tbtn';
-    allBtn.textContent = sea.key === 's1' ? '▶ Ch1→Ch6 全季連播' : '▶ 1→7 全劇連播';
+    allBtn.textContent = sea.key === 's2' ? '▶ Ch1→Ch5 全季連播' : (sea.key === 's1' ? '▶ Ch1→Ch6 全季連播' : '▶ 1→7 全劇連播');
     allBtn.onclick = () => startPlayback('all');
     bar.appendChild(allBtn);
 
@@ -627,22 +646,27 @@ footer.theater-foot a { color: #f6c667; }
     curSeasonKey = sKey;
     currentEpId = 1;
     if (stopCurrent && typeof runId === 'number') { runId++; hideBubble(); }
+    $('tabSeasonS2').className = sKey === 's2' ? 'tbtn' : 'tbtn dark';
     $('tabSeasonS1').className = sKey === 's1' ? 'tbtn' : 'tbtn dark';
     $('tabSeasonS0').className = sKey === 's0' ? 'tbtn' : 'tbtn dark';
-    if (sKey === 's1') {
+    if (sKey === 's2') {
+      $('phaseBadge').textContent = '🌱 第二季｜國一下學期生物全冊劇場（Ch1～Ch5 全 5 集）';
+      $('introTitle').textContent = '國一下學期生物全冊劇場';
+      $('introDesc').innerHTML = '<strong>翰林七下 Ch1～Ch5 全 19 單元核心觀念 × 高頻會考迷思破除（5 集連播 ＋ 15 題映後探究）</strong><br>涵蓋細胞／減數分裂、雞蛋與生殖、孟德爾棋盤與複製羊、達爾文天擇與五界分類、抓放法能量塔生物放大到臺灣保育永續！';
+      $('introMainPlayBtn').textContent = '▶ 國一下 Ch1→Ch5 全季連播';
+      $('introEp1Btn').textContent = '🧬 從 Ch1 單集開始';
+    } else if (sKey === 's1') {
       $('phaseBadge').textContent = '🧬 第一季｜國一上學期生物全冊劇場（Ch1～Ch6 全 6 集）';
       $('introTitle').textContent = '國一上學期生物全冊劇場';
-      $('introDesc').innerHTML = '<strong>翰林七上 Ch1～Ch6 全 15 單元核心觀念 × 高頻會考迷思破除（6 集連播 ＋ 18 題映後探究）</strong><br>從綠豆變因與 b→q 顯微鏡、細胞滲透、酵素光合消化、維管束循環免疫、神經血糖向光性到呼吸排泄恆定——<br>隨時可一鍵切換重溫 <strong>🌌 序幕篇《聽說，有一顆星球……》（全 7 段・21 題）</strong>！';
+      $('introDesc').innerHTML = '<strong>翰林七上 Ch1～Ch6 全 15 單元核心觀念 × 高頻會考迷思破除（6 集連播 ＋ 18 題映後探究）</strong><br>從綠豆變因與 b→q 顯微鏡、細胞滲透、酵素光合消化、維管束循環免疫、神經血糖向光性到呼吸排泄恆定！';
       $('introMainPlayBtn').textContent = '▶ 國一上 Ch1→Ch6 全季連播';
       $('introEp1Btn').textContent = '🔬 從 Ch1 單集開始';
-      $('introSwitchSeasonBtn').textContent = '🌌 切換序幕篇（7 部曲）';
     } else {
       $('phaseBadge').textContent = '🎬 序幕篇｜聽說，有一顆星球……（全 7 段・21 題）';
       $('introTitle').textContent = '聽說，有一顆星球……';
-      $('introDesc').innerHTML = '<strong>全 7 段純電影無中斷連播 ＋ 21 道映後探究題</strong><br>從皮倫特星古書出發，跨越海邊、雪地、雨中飛船廚房、三排豌豆田、35mm 膠卷長廊到深夜藤蔓點亮四寶石——<br>隨時可一鍵切換 <strong>🧬 第一季《國一上學期生物全冊劇場》（Ch1～Ch6）</strong>！';
+      $('introDesc').innerHTML = '<strong>全 7 段純電影無中斷連播 ＋ 21 道映後探究題</strong><br>從皮倫特星古書出發，跨越海邊、雪地、雨中飛船廚房、三排豌豆田、35mm 膠卷長廊到深夜藤蔓點亮四寶石！';
       $('introMainPlayBtn').textContent = '▶ 第 1→7 段全劇完整連播';
       $('introEp1Btn').textContent = '📖 從第 1 段單集開始';
-      $('introSwitchSeasonBtn').textContent = '🧬 切換國一上生物（Ch1～6）';
     }
     showSeasonPreview(sKey);
     renderEpisodeBar();
@@ -651,7 +675,6 @@ footer.theater-foot a { color: #f6c667; }
     document.body.classList.remove('on');
   }
   window.setSeason = setSeason;
-  window.toggleSeason = () => setSeason(curSeasonKey === 's1' ? 's0' : 's1');
 
   function getGasUrl() {
     const sp = new URLSearchParams(location.search);
@@ -942,12 +965,14 @@ footer.theater-foot a { color: #f6c667; }
     for (let id = 1; id <= sea.count; id++) if (pAll[progId(sea.key, id)]) doneEps++;
     const isGrandFinale = pqEpIds.length === sea.count || (pqEpIds.length === 1 && pqEpIds[0] === sea.count);
     $('pqDoneTitle').textContent = isGrandFinale
-      ? (sea.key === 's1' ? '🏆 國一上生物 Ch1～Ch6 全季完封！' : '🏆 皮倫特星七部曲完封！星際生物學家認證')
+      ? (sea.key === 's2' ? '🏆 國一下生物 Ch1～Ch5 全季完封！' : (sea.key === 's1' ? '🏆 國一上生物 Ch1～Ch6 全季完封！' : '🏆 皮倫特星七部曲完封！星際生物學家認證'))
       : (acc === 100 ? '🏆 滿分完封！星際觀察員認證' : `✨ 映後探究完成（首答正確率 ${acc}%）`);
     $('pqDoneDesc').textContent = isGrandFinale
-      ? (sea.key === 's1'
-          ? `恭喜完成 ${pqList.length} 題檢核（首答答對 ${pqFirstOk} 題｜本季累積 ${doneEps}/${sea.count} 集）！你已經貫通國一上學期顯微鏡、細胞、消化光合、運輸免疫、神經內分泌與恆定排泄全部核心觀念！`
-          : `恭喜完成 ${pqList.length} 題檢核（首答答對 ${pqFirstOk} 題｜本季累積 ${doneEps}/${sea.count} 段）！四種永恆寶石正是「能量代謝、感應恆定、生殖遺傳、休眠適應」的生命奇蹟！`)
+      ? (sea.key === 's2'
+          ? `恭喜完成 ${pqList.length} 題檢核（首答答對 ${pqFirstOk} 題｜本季累積 ${doneEps}/${sea.count} 集）！你已貫通國一下學期分裂生殖、遺傳生技、演化分類、生態能量與保育永續全五章！`
+          : (sea.key === 's1'
+              ? `恭喜完成 ${pqList.length} 題檢核（首答答對 ${pqFirstOk} 題｜本季累積 ${doneEps}/${sea.count} 集）！你已經貫通國一上學期顯微鏡、細胞、消化光合、運輸免疫、神經內分泌與恆定排泄全部核心觀念！`
+              : `恭喜完成 ${pqList.length} 題檢核（首答答對 ${pqFirstOk} 題｜本季累積 ${doneEps}/${sea.count} 段）！四種永恆寶石正是「能量代謝、感應恆定、生殖遺傳、休眠適應」的生命奇蹟！`))
       : `共完成 ${pqList.length} 題映後探究，首答答對 ${pqFirstOk} 題（本季目前已通關 ${doneEps}/${sea.count} 集）！`;
 
     const gas = getGasUrl();
@@ -972,7 +997,7 @@ footer.theater-foot a { color: #f6c667; }
 
     const bMap = document.createElement('button');
     bMap.type = 'button'; bMap.className = 'go-btn alt';
-    bMap.textContent = '🗺️ 全兩季 13 集目錄';
+    bMap.textContent = '🗺️ 全三季 18 集目錄';
     bMap.onclick = () => openArcModal();
     btns.appendChild(bMap);
   }
