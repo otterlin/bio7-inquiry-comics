@@ -106,6 +106,12 @@
     gemBloom: [0, 0, 0, 0], // 0..1 each of the 4 gem outlines blooming with light
     dawn: 0,            // 0..1 starry night -> golden rose sunrise
     endCaptionAlpha: 0, // 0..1 poetic closing caption
+    // Season 1 (Grade 7 Sem 1 Biology Ch1-Ch6) live animation parameters
+    s1Mode: 0,          // sub-stage switcher (0, 1, 2)
+    s1Prog: 0,          // 0..1 primary animated science progress
+    s1Prog2: 0,         // 0..1 secondary animated science progress
+    s1Val: 0,           // numeric gauge / temperature / angle / glucose
+    s1Highlight: 0,     // 0..1 spotlight cue
     // Polaroid filmstrip
     stripAlpha: 0,
     photoFly: 1,
@@ -161,6 +167,7 @@
     S.butterflyAlpha = 0; S.butterflyT = 0; S.seedHandAlpha = 0; S.photoFanAlpha = 0;
     S.reelPos = 0; S.reelFocus = -1;
     S.vineProg = 0; S.gemBloom = [0, 0, 0, 0]; S.dawn = 0; S.endCaptionAlpha = 0;
+    S.s1Mode = 0; S.s1Prog = 0; S.s1Prog2 = 0; S.s1Val = 0; S.s1Highlight = 0;
     S.stripAlpha = 0; S.photoFly = 1;
     if (!keepPhotos) S.photos = [];
     resetActorsFor('pit');
@@ -1689,6 +1696,11 @@
     return [((wx - left) / S.cam.w) * 100, ((wy - top) / camH) * 100];
   }
 
+  // External Scene Plugin Registry (used by Season 1 Grade 7 Biology modules!)
+  const EXTRA_SCENES = {};
+  function registerScene(name, drawFn) { EXTRA_SCENES[name] = drawFn; }
+  function getCtx() { return g; }
+
   function renderLoop(now) {
     for (let i = tweens.length - 1; i >= 0; i--) {
       const tw = tweens[i];
@@ -1710,7 +1722,8 @@
         const camH = ch / scale;
         g.setTransform(scale, 0, 0, scale, cw / 2 - S.cam.x * scale, ch / 2 - S.cam.y * scale);
 
-        if (S.scene === 'space') drawWorldSpace(now);
+        if (EXTRA_SCENES[S.scene]) EXTRA_SCENES[S.scene](now, { g, S, W, H, GY, TX, lerp, clamp, el, glow, tube, poly, drawActor, drawLeafHouse, drawCloud, drawPeaFlower, drawHangingPod });
+        else if (S.scene === 'space') drawWorldSpace(now);
         else if (S.scene === 'earth_wild') drawWorldEarthWild(now);
         else if (S.scene === 'travel_beach') drawWorldBeach(now);
         else if (S.scene === 'travel_snow') drawWorldSnow(now);
@@ -1778,6 +1791,8 @@
     restArm,
     getManPodPos,
     takeSnapshot,
-    worldToPct
+    worldToPct,
+    registerScene,
+    getCtx
   };
 })();

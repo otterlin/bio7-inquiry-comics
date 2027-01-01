@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3a0711">
-<title>聽說，有一顆星球……｜皮倫特星球互動探究試片室 v2.1（全 7 段完整版）</title>
-<meta name="description" content="依照《聽說，有一顆星球……》全 7 段故事線打造之 Hybrid Sprite-Rig 電影級互動試片室（全 7 段無中斷連播＋21 道映後探究題）。">
+<title>皮倫特星球互動探究試片室 v3.0｜國一上生物 Ch1～6 全季連播 × 序幕 7 部曲</title>
+<meta name="description" content="皮倫特星球互動探究試片室 v3.0：第一季《國一上學期生物全冊劇場 Ch1～Ch6》（6 集＋18 題）與序幕篇《聽說，有一顆星球……》（7 段＋21 題），Hybrid Sprite-Rig 電影級動畫＋雙軌語音＋映後探究。">
 <style>
 * { box-sizing: border-box; margin: 0; }
 html { background: #1c0b12; }
@@ -325,9 +325,9 @@ footer.theater-foot a { color: #f6c667; }
   <a href="https://otterlin.github.io/bio7-srl-hub/">⬅️ 回到生物總入口</a>
   <a href="../">📖 皮倫特 8 頁探究彩漫館</a>
   <a href="https://otterlin.github.io/bio7-srl-hub/history/">📜 科學史 50 經典</a>
-  <a class="active" href="./">🎬 互動探究試片室 v2.1（全 7 段）</a>
+  <a class="active" href="./">🎬 互動試片室 v3.0（七上 Ch1～6 × 序幕 7 段）</a>
   <div class="nav-right">
-    <button type="button" class="nav-pill" onclick="openArcModal()">🗺️ 全 7 段藍圖</button>
+    <button type="button" class="nav-pill" onclick="openArcModal()">🗺️ 全兩季 13 集目錄</button>
     <button type="button" class="nav-pill" id="cloudNavBtn" onclick="openCloudModal()">☁️ 教師試算表 / QR</button>
     <a href="./第一段_皮倫特星古書與四寶石傳說_探究式對話腳本.md" download>📄 下載腳本</a>
   </div>
@@ -338,12 +338,12 @@ footer.theater-foot a { color: #f6c667; }
 <div class="valance"></div>
 
 <main>
-  <div id="screen" role="region" aria-label="互動探究動畫試片室：聽說，有一顆星球……全 7 段完整版">
+  <div id="screen" role="region" aria-label="皮倫特星球互動探究試片室 v3.0：國一上生物全冊劇場 × 序幕七部曲">
     <canvas id="stageCanvas"></canvas>
 
     <!-- HUD -->
     <div class="hud-top">
-      <div class="phase-badge" id="phaseBadge">🎬 試片室 v2.1｜全 7 段精雕完整版（21 題映後探究）</div>
+      <div class="phase-badge" id="phaseBadge">🧬 第一季｜國一上學期生物全冊劇場（Ch1～Ch6 全 6 集）</div>
       <div class="hud-btns">
         <button type="button" class="hud-btn" id="paceBtn">換句：自動</button>
         <button type="button" class="hud-btn" id="sndBtn">🔊 聲音設定</button>
@@ -384,18 +384,18 @@ footer.theater-foot a { color: #f6c667; }
     <!-- Intro Card -->
     <div class="overlay-card" id="introCard">
       <div class="parchment">
-        <div class="kicker">皮倫特星球・互動探究試片室 v2.1｜官方原畫 Hybrid 骨架全 7 段完整版</div>
-        <h1>聽說，有一顆星球……</h1>
-        <p>
-          <strong>全 7 段純電影無中斷連播 ＋ 21 道映後探究題</strong><br>
-          從皮倫特星古書出發，跨越海邊、雪地、雨中飛船廚房、三排豌豆田、35mm 膠卷長廊到深夜藤蔓點亮四寶石——<br>
-          支援 <strong>雙眼凝視微表情・IK 手臂動作・拍立得底片膠卷</strong> 與 <strong>雙軌語音／獨立雙音量拉桿</strong>！
+        <div class="kicker" id="introKicker">皮倫特星球・互動探究試片室 v3.0｜雙季 13 集・39 題映後探究</div>
+        <h1 id="introTitle">國一上學期生物全冊劇場</h1>
+        <p id="introDesc">
+          <strong>翰林七上 Ch1～Ch6 全 15 單元核心觀念 × 高頻會考迷思破除（6 集連播 ＋ 18 題映後探究）</strong><br>
+          從綠豆變因與 <code>b→q</code> 顯微鏡、細胞滲透、酵素光合消化、維管束循環免疫、神經血糖向光性到呼吸排泄恆定——<br>
+          隨時可一鍵切換重溫 <strong>🌌 序幕篇《聽說，有一顆星球……》（全 7 段・21 題）</strong>！
         </p>
       </div>
       <div class="mode-row">
-        <button type="button" class="go-btn" onclick="startPlayback('all')">▶ 第 1→7 段全劇完整連播</button>
-        <button type="button" class="go-btn alt" onclick="startPlayback('ep1')">📖 從第 1 段單集開始</button>
-        <button type="button" class="go-btn alt" onclick="openArcModal()">🗺️ 選擇任一段（1～7）</button>
+        <button type="button" class="go-btn" id="introMainPlayBtn" onclick="startPlayback('all')">▶ 國一上 Ch1→Ch6 全季連播</button>
+        <button type="button" class="go-btn alt" id="introEp1Btn" onclick="startPlayback('ep1')">🔬 從 Ch1 單集開始</button>
+        <button type="button" class="go-btn alt" id="introSwitchSeasonBtn" onclick="toggleSeason()">🌌 切換序幕篇（7 部曲）</button>
       </div>
     </div>
 
@@ -440,19 +440,14 @@ footer.theater-foot a { color: #f6c667; }
     </div>
   </div>
 
-  <!-- Theater Controls & Direct Episode Switcher Bar (All 7 Segments!) -->
-  <div class="theater-bar">
-    <button type="button" class="tbtn" onclick="startPlayback('all')">▶ 1→7 全劇連播</button>
-    <button type="button" class="tbtn dark" id="btnEp1" onclick="startPlayback('ep1')">1 古書 <span class="star-chip" id="st1" style="display:none;"></span></button>
-    <button type="button" class="tbtn dark" id="btnEp2" onclick="startPlayback('ep2')">2 豌豆 <span class="star-chip" id="st2" style="display:none;"></span></button>
-    <button type="button" class="tbtn dark" id="btnEp3" onclick="startPlayback('ep3')">3 補貨 <span class="star-chip" id="st3" style="display:none;"></span></button>
-    <button type="button" class="tbtn dark" id="btnEp4" onclick="startPlayback('ep4')">4 自己種 <span class="star-chip" id="st4" style="display:none;"></span></button>
-    <button type="button" class="tbtn dark" id="btnEp5" onclick="startPlayback('ep5')">5 膠卷 <span class="star-chip" id="st5" style="display:none;"></span></button>
-    <button type="button" class="tbtn dark" id="btnEp6" onclick="startPlayback('ep6')">6 傍晚 <span class="star-chip" id="st6" style="display:none;"></span></button>
-    <button type="button" class="tbtn dark" id="btnEp7" onclick="startPlayback('ep7')">7 彩蛋 <span class="star-chip" id="st7" style="display:none;"></span></button>
+  <!-- Season Switcher + Dynamic Episode Bar -->
+  <div class="theater-bar" style="margin-bottom:4px;">
+    <button type="button" class="tbtn" id="tabSeasonS1" onclick="setSeason('s1')">🧬 第一季：國一上生物 Ch1～Ch6（6 集）</button>
+    <button type="button" class="tbtn dark" id="tabSeasonS0" onclick="setSeason('s0')">🌌 序幕篇：聽說，有一顆星球（7 段）</button>
     <button type="button" class="tbtn dark" id="fsBtn">📺 全螢幕</button>
-    <button type="button" class="tbtn dark" onclick="openPostInquiryManual()">🔍 做本段映後探究</button>
+    <button type="button" class="tbtn dark" onclick="openPostInquiryManual()">🔍 做本集映後探究</button>
   </div>
+  <div class="theater-bar" id="episodeBar" style="margin-top:6px;"></div>
 </main>
 
 <footer class="theater-foot">
@@ -461,63 +456,31 @@ footer.theater-foot a { color: #f6c667; }
 
 <div class="seats"></div>
 
-<!-- 7-Segment Storyline Blueprint Modal -->
+<!-- Dual-Season 13-Episode Storyline Blueprint Modal -->
 <div class="modal-bg" id="arcModal" onclick="if(event.target===this) closeArcModal()">
   <div class="modal-box">
     <div class="modal-head">
-      <h2>🗺️ 《聽說，有一顆星球……》全 7 段精雕互動試片室藍圖</h2>
+      <h2>🗺️ 皮倫特星球互動劇場｜全兩季 13 集完整目錄（39 題映後探究）</h2>
       <button type="button" class="hud-btn" onclick="closeArcModal()">✕ 關閉</button>
     </div>
+    <h3 style="color:#86efac; font-size:15px; margin:4px 0 8px;">🧬 第一季：《國一上學期生物全冊劇場》（翰林七上 Ch1～Ch6 全 6 集・18 題）</h3>
+    <div class="arc-list" style="margin-bottom:16px;">
+      <div class="arc-item live"><div><h3>Ch1｜顯微鏡下的神祕來客：綠豆與倒立的 b→q</h3><p>四大生命現象、綠豆單一操縱變因對照、複式顯微鏡 b→q 與偏哪移哪、解剖顯微鏡立體正立像。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s1'); startPlayback('ep1');">▶ 播放 Ch1</button></div>
+      <div class="arc-item live"><div><h3>Ch2｜細胞門衛與小黃瓜危機：植物少了哪一層？</h3><p>動植物細胞對照（洋蔥表皮有壁無葉綠體）、擴散動態平衡、紅血球泡清水脹破 vs 植物細胞壁、植物無器官系統。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s1'); startPlayback('ep2');">▶ 播放 Ch2</button></div>
+      <div class="arc-item live"><div><h3>Ch3｜葉綠體太陽能工廠 ＆ 消化道七站大冒險</h3><p>碘液／本氏液測定、酵素 0°C 可逆 vs 100°C 變性、酒精隔水加熱與保衛細胞葉綠體、肝造膽汁無酵素且食物不進肝胰。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s1'); startPlayback('ep3');">▶ 播放 Ch3</button></div>
+      <div class="arc-item live"><div><h3>Ch4｜維管束雙向高鐵、紅血球快車 ＆ 白血球防衛戰</h3><p>內木上水外韌雙向、環狀剝皮根先餓死、年輪全屬木質部、左心室最厚與肺動脈缺氧血、白血球吞噬與 Y 型專一抗體。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s1'); startPlayback('ep4');">▶ 播放 Ch4</button></div>
+      <div class="arc-item live"><div><h3>Ch5｜閃電接尺特務、血糖雙煞 ＆ 歪頭的綠豆苗</h3><p>視覺接尺屬大腦意識非反射、腦神經屬周圍神經、唯一降血糖胰島素、莖向光背光側長較快與含羞草膨壓閉合。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s1'); startPlayback('ep5');">▶ 播放 Ch5</button></div>
+      <div class="arc-item live"><div><h3>Ch6｜恆定守護神：橫膈拉風箱、發抖散熱 ＆ 肝腎淨水廠</h3><p>橫膈下降肋骨上舉吸氣、CO₂ 刺激腦幹、天熱血管擴張流汗 vs 天冷收縮顫抖、肝造尿素腎造尿液與排便屬排遺。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s1'); startPlayback('ep6');">▶ 播放 Ch6</button></div>
+    </div>
+    <h3 style="color:#fde68a; font-size:15px; margin:8px 0 8px;">🌌 序幕篇：《聽說，有一顆星球……》（全 7 段起源故事・21 題）</h3>
     <div class="arc-list">
-      <div class="arc-item live">
-        <div>
-          <h3>第 1 段｜皮倫特星：一本沒有畫清楚的古書</h3>
-          <p>雙月星夜古書光柱、四變形寶石、藍色星球全息、蓮背相機登船啟航 → 映後探究：科學方法（傳聞 vs 證據）與生命現象判準。</p>
-        </div>
-        <button type="button" class="tbtn" onclick="closeArcModal(); startPlayback('ep1');">▶ 立即播放</button>
-      </div>
-      <div class="arc-item live">
-        <div>
-          <h3>第 2 段｜第一次到地球：圓圓的、綠綠的</h3>
-          <p>飛船降落藍天草地、蔓蔓剝開 5 顆晶亮豌豆莢特寫、果果捏豆入口咀嚼＋閃光跳躍、蓮按快門現場拍立得膠卷 → 映後探究：觀察 vs 推論、養分與碘液／本氏液檢測。</p>
-        </div>
-        <button type="button" class="tbtn" onclick="closeArcModal(); startPlayback('ep2');">▶ 立即播放</button>
-      </div>
-      <div class="arc-item live">
-        <div>
-          <h3>第 3 段｜豌豆快吃完了：補貨，順便找寶石</h3>
-          <p>往返陽光海邊、松林雪人、雨中撐傘與飛船廚房（涼拌小黃瓜滲透出水面），行李堆成山決定搬去地球 → 映後探究：多元生態適應、細胞滲透作用與長期定點觀察。</p>
-        </div>
-        <button type="button" class="tbtn" onclick="closeArcModal(); startPlayback('ep3');">▶ 立即播放</button>
-      </div>
-      <div class="arc-item live">
-        <div>
-          <h3>第 4 段｜住下來：自己種</h3>
-          <p>葉子房子降落草丘、澆水催芽長出三排豌豆田、蝴蝶訪花見證紫花白花與飽滿豆莢 → 映後探究：光合作用原料、子房胚珠發育與有性生殖遺傳變異。</p>
-        </div>
-        <button type="button" class="tbtn" onclick="closeArcModal(); startPlayback('ep4');">▶ 立即播放</button>
-      </div>
-      <div class="arc-item live">
-        <div>
-          <h3>第 5 段｜膠卷：後來發生的好多故事</h3>
-          <p>展開 35mm 電影膠卷長廊，串聯顯微鏡細胞、植物無器官系統、熱鍋縮手反射與 10% 能量金字塔 → 映後探究：國中生物全冊三大核心統整。</p>
-        </div>
-        <button type="button" class="tbtn" onclick="closeArcModal(); startPlayback('ep5');">▶ 立即播放</button>
-      </div>
-      <div class="arc-item live">
-        <div>
-          <h3>第 6 段｜傍晚：還是沒有找到</h3>
-          <p>金黃夕陽下果果留種、蓮翻看拍立得照片、蔓蔓笑喊明天一定找到，眾人步入燈火溫暖的葉子屋 → 映後探究：乾燥種子休眠迷思與科學本質反思。</p>
-        </div>
-        <button type="button" class="tbtn" onclick="closeArcModal(); startPlayback('ep6');">▶ 立即播放</button>
-      </div>
-      <div class="arc-item live">
-        <div>
-          <h3>第 7 段｜沒有人看見的時候（終極彩蛋）</h3>
-          <p>深夜豌豆藤蔓悄悄爬上木箱古書，逐一點亮長明・無影・流轉・沉眠四朵光之花，破曉晨光揭曉「寶石還沒有找到。——真的嗎？」→ 映後探究：四寶石生命永續終極解碼。</p>
-        </div>
-        <button type="button" class="tbtn" onclick="closeArcModal(); startPlayback('ep7');">▶ 立即播放</button>
-      </div>
+      <div class="arc-item live"><div><h3>第 1 段｜皮倫特星：一本沒有畫清楚的古書</h3><p>雙月星夜古書光柱、四變形寶石、藍色星球全息、蓮背相機登船啟航。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s0'); startPlayback('ep1');">▶ 播放</button></div>
+      <div class="arc-item live"><div><h3>第 2 段｜第一次到地球：圓圓的、綠綠的</h3><p>飛船降落草地、蔓蔓剝開 5 顆豌豆莢特寫、果果嚼豆＋閃光跳躍、現場拍立得膠卷。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s0'); startPlayback('ep2');">▶ 播放</button></div>
+      <div class="arc-item live"><div><h3>第 3 段｜豌豆快吃完了：補貨，順便找寶石</h3><p>海邊、雪地雪人、雨中撐傘與飛船廚房（涼拌小黃瓜滲透）、行李堆成山決定搬家。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s0'); startPlayback('ep3');">▶ 播放</button></div>
+      <div class="arc-item live"><div><h3>第 4 段｜住下來：自己種</h3><p>葉子房子降落、三排豌豆田長高開花結果、蝴蝶訪花與豐收合照。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s0'); startPlayback('ep4');">▶ 播放</button></div>
+      <div class="arc-item live"><div><h3>第 5 段｜膠卷：後來發生的好多故事</h3><p>展開 35mm 電影膠卷長廊，串聯全冊國中生物精彩探究。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s0'); startPlayback('ep5');">▶ 播放</button></div>
+      <div class="arc-item live"><div><h3>第 6 段｜傍晚：還是沒有找到</h3><p>金黃夕陽下留種與翻看照片，反思乾燥種子休眠與科學本質。</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s0'); startPlayback('ep6');">▶ 播放</button></div>
+      <div class="arc-item live"><div><h3>第 7 段｜沒有人看見的時候（終極彩蛋）</h3><p>深夜豌豆藤蔓爬上古書點亮四寶石微光——「寶石還沒有找到。——真的嗎？」</p></div><button type="button" class="tbtn" onclick="closeArcModal(); setSeason('s0'); startPlayback('ep7');">▶ 播放</button></div>
     </div>
   </div>
 </div>
@@ -554,51 +517,141 @@ footer.theater-foot a { color: #f6c667; }
 <script src="./sprites/rig/rig_metrics.js"></script>
 <script src="./audio.js"></script>
 <script src="./engine.js"></script>
+<script src="./engine_s1.js"></script>
 <script src="./episodes_v2.js"></script>
+<script src="./episodes_s1.js"></script>
 
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
   const E = window.PIERENT_ENGINE;
   const A = window.PIERENT_AUDIO;
-  const EPS = window.PIERENT_EPISODES_V2;
+  const SEASONS = {
+    s1: {
+      key: 's1',
+      name: '第一季：國一上學期生物全冊劇場',
+      short: '國一上 Ch1～Ch6',
+      count: 6,
+      eps: window.PIERENT_EPISODES_S1,
+      labels: ['Ch1 顯微鏡', 'Ch2 細胞滲透', 'Ch3 光合消化', 'Ch4 運輸免疫', 'Ch5 神經感應', 'Ch6 恆定排泄'],
+      initThemes: { 1: 'earth', 2: 'travel', 3: 'earth', 4: 'travel', 5: 'reel', 6: 'dawn' }
+    },
+    s0: {
+      key: 's0',
+      name: '序幕篇：聽說，有一顆星球……',
+      short: '序幕 1～7 段',
+      count: 7,
+      eps: window.PIERENT_EPISODES_V2,
+      labels: ['1 古書', '2 豌豆', '3 補貨', '4 自己種', '5 膠卷', '6 傍晚', '7 彩蛋'],
+      initThemes: { 1: 'pit', 2: 'earth', 3: 'pit', 4: 'earth', 5: 'reel', 6: 'sunset', 7: 'night' }
+    }
+  };
   const PROG_KEY = 'pierent_theater_prog_v2';
   const GAS_KEY = 'srl_inquiry_comics_gas_url';
   const REMOTE_URL = 'https://otterlin.github.io/bio7-inquiry-comics/theater/';
 
-  // Mount Canvas Engine
-  E.mount($('stageCanvas'));
-  // Show appealing preview behind intro curtain
-  E.S.bookOpen = 0.9;
-  E.S.gemsAlpha = 0.95;
-  E.S.gemNames = [1, 1, 1, 1];
-
+  const initSeasonParam = new URLSearchParams(location.search).get('season');
+  let curSeasonKey = (initSeasonParam === 's0') ? 's0' : 's1';
   let currentEpId = 1;
   let playMode = 'all'; // 'all' | 'ep1'..'ep7'
+  const getSeason = () => SEASONS[curSeasonKey];
+  const getEPS = () => getSeason().eps;
+
+  // Mount Canvas Engine
+  E.mount($('stageCanvas'));
+
+  function showSeasonPreview(sKey) {
+    E.resetAll(true);
+    if (sKey === 's1') {
+      E.S.scene = 's1_ch1_lab';
+      E.S.cam = { x: E.TX, y: 525, w: 1860 };
+      E.S.s1Mode = 0; E.S.s1Prog = 0.85;
+      ['guo', 'man', 'lian', 'maple'].forEach((k, i) => {
+        const a = E.S.actors[k];
+        a.x = [335, 540, 1380, 1585][i]; a.scale = 0.64; a.y = 58; a.vis = 1;
+      });
+    } else {
+      E.S.scene = 'pit';
+      E.S.bookOpen = 0.9; E.S.gemsAlpha = 0.95; E.S.gemNames = [1, 1, 1, 1];
+    }
+  }
 
   // ── Progress & Optional Cloud Storage ──
   function loadProg() {
     try { return JSON.parse(localStorage.getItem(PROG_KEY) || '{}'); } catch (e) { return {}; }
   }
-  function saveProg(epId, okCount, total) {
+  function progId(sKey, epId) { return sKey === 's0' ? ('ep' + epId) : (sKey + '_ep' + epId); }
+  function saveProg(sKey, epId, okCount, total) {
     const p = loadProg();
-    p['ep' + epId] = { ok: Math.max(okCount, p['ep' + epId]?.ok || 0), total };
+    const k = progId(sKey, epId);
+    p[k] = { ok: Math.max(okCount, p[k]?.ok || 0), total };
     try { localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch (e) {}
+    refreshBadges();
+  }
+  function renderEpisodeBar() {
+    const sea = getSeason();
+    const bar = $('episodeBar');
+    bar.innerHTML = '';
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button'; allBtn.className = 'tbtn';
+    allBtn.textContent = sea.key === 's1' ? '▶ Ch1→Ch6 全季連播' : '▶ 1→7 全劇連播';
+    allBtn.onclick = () => startPlayback('all');
+    bar.appendChild(allBtn);
+
+    for (let id = 1; id <= sea.count; id++) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tbtn dark'; b.id = 'btnEp' + id;
+      b.innerHTML = `${sea.labels[id - 1]} <span class="star-chip" id="st${id}" style="display:none;"></span>`;
+      b.onclick = () => startPlayback('ep' + id);
+      bar.appendChild(b);
+    }
     refreshBadges();
   }
   function refreshBadges() {
     const p = loadProg();
-    [1, 2, 3, 4, 5, 6, 7].forEach((id) => {
+    const sea = getSeason();
+    for (let id = 1; id <= sea.count; id++) {
       const el = $('st' + id);
       const btn = $('btnEp' + id);
       if (btn) btn.classList.toggle('now', id === currentEpId);
-      if (el && p['ep' + id]) {
+      const rec = p[progId(sea.key, id)];
+      if (el && rec) {
         el.style.display = 'inline';
-        el.textContent = `★${p['ep' + id].ok}/${p['ep' + id].total}`;
+        el.textContent = `★${rec.ok}/${rec.total}`;
       }
-    });
+    }
   }
-  refreshBadges();
+
+  function setSeason(sKey, stopCurrent = true) {
+    if (!SEASONS[sKey]) return;
+    curSeasonKey = sKey;
+    currentEpId = 1;
+    if (stopCurrent && typeof runId === 'number') { runId++; hideBubble(); }
+    $('tabSeasonS1').className = sKey === 's1' ? 'tbtn' : 'tbtn dark';
+    $('tabSeasonS0').className = sKey === 's0' ? 'tbtn' : 'tbtn dark';
+    if (sKey === 's1') {
+      $('phaseBadge').textContent = '🧬 第一季｜國一上學期生物全冊劇場（Ch1～Ch6 全 6 集）';
+      $('introTitle').textContent = '國一上學期生物全冊劇場';
+      $('introDesc').innerHTML = '<strong>翰林七上 Ch1～Ch6 全 15 單元核心觀念 × 高頻會考迷思破除（6 集連播 ＋ 18 題映後探究）</strong><br>從綠豆變因與 b→q 顯微鏡、細胞滲透、酵素光合消化、維管束循環免疫、神經血糖向光性到呼吸排泄恆定——<br>隨時可一鍵切換重溫 <strong>🌌 序幕篇《聽說，有一顆星球……》（全 7 段・21 題）</strong>！';
+      $('introMainPlayBtn').textContent = '▶ 國一上 Ch1→Ch6 全季連播';
+      $('introEp1Btn').textContent = '🔬 從 Ch1 單集開始';
+      $('introSwitchSeasonBtn').textContent = '🌌 切換序幕篇（7 部曲）';
+    } else {
+      $('phaseBadge').textContent = '🎬 序幕篇｜聽說，有一顆星球……（全 7 段・21 題）';
+      $('introTitle').textContent = '聽說，有一顆星球……';
+      $('introDesc').innerHTML = '<strong>全 7 段純電影無中斷連播 ＋ 21 道映後探究題</strong><br>從皮倫特星古書出發，跨越海邊、雪地、雨中飛船廚房、三排豌豆田、35mm 膠卷長廊到深夜藤蔓點亮四寶石——<br>隨時可一鍵切換 <strong>🧬 第一季《國一上學期生物全冊劇場》（Ch1～Ch6）</strong>！';
+      $('introMainPlayBtn').textContent = '▶ 第 1→7 段全劇完整連播';
+      $('introEp1Btn').textContent = '📖 從第 1 段單集開始';
+      $('introSwitchSeasonBtn').textContent = '🧬 切換國一上生物（Ch1～6）';
+    }
+    showSeasonPreview(sKey);
+    renderEpisodeBar();
+    $('postCard').classList.add('hide');
+    $('introCard').classList.remove('hide');
+    document.body.classList.remove('on');
+  }
+  window.setSeason = setSeason;
+  window.toggleSeason = () => setSeason(curSeasonKey === 's1' ? 's0' : 's1');
 
   function getGasUrl() {
     const sp = new URLSearchParams(location.search);
@@ -758,10 +811,13 @@ footer.theater-foot a { color: #f6c667; }
     document.body.classList.add('on');
     hideBubble();
 
+    const sea = getSeason();
+    const EPS = sea.eps;
     const m = /^ep([1-7])$/.exec(mode);
-    const epSeq = m ? [Number(m[1])] : [1, 2, 3, 4, 5, 6, 7];
-    const initThemeMap = { 1: 'pit', 2: 'earth', 3: 'pit', 4: 'earth', 5: 'reel', 6: 'sunset', 7: 'night' };
-    A.startBgm(initThemeMap[epSeq[0]] || 'pit');
+    const epSeq = (m && Number(m[1]) <= sea.count)
+      ? [Number(m[1])]
+      : Array.from({ length: sea.count }, (_, i) => i + 1);
+    A.startBgm(sea.initThemes[epSeq[0]] || 'earth');
 
     const ctx = {
       E, A,
@@ -788,6 +844,8 @@ footer.theater-foot a { color: #f6c667; }
   let pqList = [], pqIdx = 0, pqEpIds = [], pqFirstOk = 0, pqFirstTry = true, pqRecords = [];
 
   function openPostInquiry(epIds) {
+    const sea = getSeason();
+    const EPS = sea.eps;
     document.body.classList.remove('on');
     pqEpIds = epIds;
     pqList = [];
@@ -796,9 +854,9 @@ footer.theater-foot a { color: #f6c667; }
     });
     pqIdx = 0; pqFirstOk = 0; pqRecords = [];
     $('pqEpLabel').textContent = epIds.length > 1
-      ? `🔍 全劇第 ${epIds[0]}～${epIds[epIds.length - 1]} 段映後探究總挑戰（共 ${pqList.length} 題）`
+      ? `🔍 ${sea.name}｜全季映後總挑戰（共 ${pqList.length} 題）`
       : `🔍 ${EPS[epIds[0]].title}｜映後探究三問`;
-    $('pqTitle').textContent = epIds.length > 1 ? '皮倫特星七部曲・星際生物學家映後檢核' : EPS[epIds[0]].subtitle;
+    $('pqTitle').textContent = epIds.length > 1 ? `${sea.short}・星際生物學家全季檢核` : EPS[epIds[0]].subtitle;
     $('pqQuizArea').style.display = 'block';
     $('pqDoneArea').style.display = 'none';
     $('postCard').classList.remove('hide');
@@ -869,23 +927,28 @@ footer.theater-foot a { color: #f6c667; }
   });
 
   function finishPostInquiry() {
+    const sea = getSeason();
+    const EPS = sea.eps;
     $('pqQuizArea').style.display = 'none';
     $('pqDoneArea').style.display = 'block';
     const acc = Math.round((pqFirstOk / pqList.length) * 100);
     // Save per-episode best score locally
     pqEpIds.forEach((id) => {
       const sub = pqRecords.filter((r) => r.ep === id);
-      saveProg(id, sub.filter((r) => r.firstTryOk).length, sub.length);
+      saveProg(sea.key, id, sub.filter((r) => r.firstTryOk).length, sub.length);
     });
     const pAll = loadProg();
-    const doneEps = [1, 2, 3, 4, 5, 6, 7].filter((id) => pAll['ep' + id]).length;
-    const isGrandFinale = pqEpIds.length === 7 || (pqEpIds.length === 1 && pqEpIds[0] === 7);
+    let doneEps = 0;
+    for (let id = 1; id <= sea.count; id++) if (pAll[progId(sea.key, id)]) doneEps++;
+    const isGrandFinale = pqEpIds.length === sea.count || (pqEpIds.length === 1 && pqEpIds[0] === sea.count);
     $('pqDoneTitle').textContent = isGrandFinale
-      ? '🏆 皮倫特星七部曲完封！星際生物學家認證'
+      ? (sea.key === 's1' ? '🏆 國一上生物 Ch1～Ch6 全季完封！' : '🏆 皮倫特星七部曲完封！星際生物學家認證')
       : (acc === 100 ? '🏆 滿分完封！星際觀察員認證' : `✨ 映後探究完成（首答正確率 ${acc}%）`);
     $('pqDoneDesc').textContent = isGrandFinale
-      ? `恭喜完成 ${pqList.length} 題映後檢核（首答答對 ${pqFirstOk} 題｜累積通關 ${doneEps}/7 段）！四種永恆寶石正是「能量代謝、感應恆定、生殖遺傳、休眠適應」的生命奇蹟！`
-      : `共完成 ${pqList.length} 題映後探究，首答答對 ${pqFirstOk} 題（目前已通關 ${doneEps}/7 段）！`;
+      ? (sea.key === 's1'
+          ? `恭喜完成 ${pqList.length} 題檢核（首答答對 ${pqFirstOk} 題｜本季累積 ${doneEps}/${sea.count} 集）！你已經貫通國一上學期顯微鏡、細胞、消化光合、運輸免疫、神經內分泌與恆定排泄全部核心觀念！`
+          : `恭喜完成 ${pqList.length} 題檢核（首答答對 ${pqFirstOk} 題｜本季累積 ${doneEps}/${sea.count} 段）！四種永恆寶石正是「能量代謝、感應恆定、生殖遺傳、休眠適應」的生命奇蹟！`)
+      : `共完成 ${pqList.length} 題映後探究，首答答對 ${pqFirstOk} 題（本季目前已通關 ${doneEps}/${sea.count} 集）！`;
 
     const gas = getGasUrl();
     $('stuUploadStrip').style.display = gas ? 'flex' : 'none';
@@ -893,7 +956,7 @@ footer.theater-foot a { color: #f6c667; }
 
     const btns = $('pqDoneBtns');
     btns.innerHTML = '';
-    if (pqEpIds.length === 1 && pqEpIds[0] < 7) {
+    if (pqEpIds.length === 1 && pqEpIds[0] < sea.count) {
       const nextId = pqEpIds[0] + 1;
       const bNext = document.createElement('button');
       bNext.type = 'button'; bNext.className = 'go-btn';
@@ -909,7 +972,7 @@ footer.theater-foot a { color: #f6c667; }
 
     const bMap = document.createElement('button');
     bMap.type = 'button'; bMap.className = 'go-btn alt';
-    bMap.textContent = '🗺️ 全 7 段選單';
+    bMap.textContent = '🗺️ 全兩季 13 集目錄';
     bMap.onclick = () => openArcModal();
     btns.appendChild(bMap);
   }
@@ -917,10 +980,12 @@ footer.theater-foot a { color: #f6c667; }
   $('btnUploadScore').addEventListener('click', async () => {
     const gas = getGasUrl();
     if (!gas) return;
+    const sea = getSeason();
+    const EPS = sea.eps;
     const payload = {
       action: 'submit_comic_unit',
-      unitId: 'theater_' + pqEpIds.join('_'),
-      unitTitle: pqEpIds.length > 1 ? `試片室第${pqEpIds[0]}-${pqEpIds[pqEpIds.length - 1]}段連播` : EPS[pqEpIds[0]].title,
+      unitId: `theater_${sea.key}_${pqEpIds.join('_')}`,
+      unitTitle: pqEpIds.length > 1 ? `${sea.short}全季連播` : EPS[pqEpIds[0]].title,
       cls: ($('stuClass').value || '').trim() || '未填',
       seat: ($('stuSeat').value || '').trim() || '00',
       name: ($('stuName').value || '').trim() || '匿名探索者',
@@ -986,11 +1051,15 @@ footer.theater-foot a { color: #f6c667; }
   };
   window.genQr = () => {
     const gas = getGasUrl();
-    const url = gas ? REMOTE_URL + '?api=' + encodeURIComponent(gas) : REMOTE_URL;
+    const base = REMOTE_URL + '?season=' + curSeasonKey;
+    const url = gas ? base + '&api=' + encodeURIComponent(gas) : base;
     $('qrUrl').textContent = url;
     $('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(url);
     $('qrBox').classList.add('open');
   };
+
+  // Initialize Default Season (Season 1 Grade 7 Sem 1 Biology, or ?season=s0 for Prologue)
+  setSeason(curSeasonKey, false);
 })();
 </script>
 </body>
