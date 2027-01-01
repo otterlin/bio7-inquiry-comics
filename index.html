@@ -343,6 +343,7 @@
   <a href="https://otterlin.github.io/maker-srl-hub/">🛠️ 創客入口</a>
   <a href="https://otterlin.github.io/phychem-srl-hub/literacy/">🧩 素養＆40題模擬</a>
   <a class="active" href="./">📖 探究式對話彩漫館</a>
+  <a href="./island/" style="background:linear-gradient(135deg,#0d9488,#0284c7); color:#fff;">🏝️ 群島登入入口（學生／老師）</a>
   <a href="./theater/" style="background:linear-gradient(135deg,#991b1b,#d97706); color:#fff;">🎬 互動試片室 v3.1（國一全學年×序幕 18 集）</a>
   <div class="nav-right">
     <button type="button" class="nav-teacher-btn" id="navTeacherBtn" onclick="toggleRoleMode()">👩‍🏫 教師自由翻頁</button>
@@ -464,6 +465,8 @@
   皮倫特星球探究式對話彩頁漫畫（志銘 × 永祥合作版 V3）｜整合於國中自然自主學習島嶼
 </footer>
 
+<script src="./theater/firebase_config.js"></script>
+<script src="./theater/firebase_sync.js"></script>
 <script src="./data_8p_scripts.js"></script>
 <script src="./data_8p_quizzes.js?v=20261230-1"></script>
 <script>
@@ -885,6 +888,26 @@ function buildUploadPayload(uid) {
 
 function maybeAutoUploadUnit(uid) {
   const ust = getUnitState(uid);
+  // Auto-save to shared Firebase Cloud Firestore / Island Passport!
+  if (window.PIERENT_FIREBASE) {
+    const pl = buildUploadPayload(uid);
+    const firstOk = pl.details.filter(d => d.firstCorrect).length;
+    const wrongTags = pl.details.filter(d => !d.firstCorrect && d.tag).map(d => d.tag);
+    window.PIERENT_FIREBASE.saveAttempt({
+      source: 'comics',
+      season: 'comics8p',
+      className: pl.className,
+      seat: pl.seat,
+      studentName: pl.name,
+      unitId: pl.unitId,
+      unitTitle: pl.unitTitle,
+      score: Math.round((firstOk / 8) * 100),
+      firstTryOk: firstOk,
+      totalQ: 8,
+      wrongTags,
+      details: pl.details
+    }).catch(() => {});
+  }
   if (ust.uploaded) return;
   if (!getGasUrl()) return;
   uploadUnitToGas(uid, false);
@@ -1261,6 +1284,7 @@ function probeCurrentEdition() {
   probeCurrentEdition();
   renderNav();
   renderUnit();
+  if (window.PIERENT_FIREBASE) window.PIERENT_FIREBASE.init();
 })();
 </script>
 </body>

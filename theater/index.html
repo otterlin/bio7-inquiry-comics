@@ -323,10 +323,11 @@ footer.theater-foot a { color: #f6c667; }
 
 <nav id="island-return-nav">
   <a href="https://otterlin.github.io/bio7-srl-hub/">⬅️ 回到生物總入口</a>
+  <a href="../island/" style="background:linear-gradient(135deg,#0d9488,#0284c7);color:#fff;border-color:transparent;">🏝️ 群島登入入口（學生／老師）</a>
   <a href="../">📖 皮倫特 8 頁探究彩漫館</a>
-  <a href="https://otterlin.github.io/bio7-srl-hub/history/">📜 科學史 50 經典</a>
   <a class="active" href="./">🎬 互動試片室 v3.1（國一全學年×序幕 18 集）</a>
   <div class="nav-right">
+    <a id="fbUserNavPill" href="../island/" style="background:rgba(22,163,74,0.22);color:#bbf7d0;border-color:rgba(134,239,172,0.5);">🔑 登入 Google 存檔</a>
     <button type="button" class="nav-pill" onclick="openArcModal()">🗺️ 全三季 18 集目錄</button>
     <button type="button" class="nav-pill" id="cloudNavBtn" onclick="openCloudModal()">☁️ 教師試算表 / QR</button>
     <a href="./第一段_皮倫特星古書與四寶石傳說_探究式對話腳本.md" download>📄 下載腳本</a>
@@ -422,6 +423,7 @@ footer.theater-foot a { color: #f6c667; }
         <div id="pqDoneArea" style="display:none; text-align:center;">
           <div style="font-size:clamp(20px,2.6vw,30px); font-weight:900; color:#15803d; margin:8px 0;" id="pqDoneTitle">🏆 映後探究完成！</div>
           <p id="pqDoneDesc"></p>
+          <div id="fbSaveBadge" style="margin:8px auto 0; max-width:560px; font-size:13px; font-weight:800; padding:7px 12px; border-radius:10px; background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe;"></div>
 
           <!-- Optional Student Cloud Upload Strip (only highlighted if GAS bound, or always optional) -->
           <div class="stu-strip" id="stuUploadStrip" style="display:none;">
@@ -522,6 +524,8 @@ footer.theater-foot a { color: #f6c667; }
 </div>
 
 <!-- Zero-Fetch Modular Scripts -->
+<script src="./firebase_config.js"></script>
+<script src="./firebase_sync.js"></script>
 <script src="./sprites/rig/rig_metrics.js"></script>
 <script src="./audio.js"></script>
 <script src="./engine.js"></script>
@@ -923,7 +927,7 @@ footer.theater-foot a { color: #f6c667; }
     if (opt.correct) {
       A.SFX.ok();
       if (pqFirstTry) pqFirstOk++;
-      pqRecords.push({ ep: q.epId, q: q.qNum, firstTryOk: pqFirstTry });
+      pqRecords.push({ ep: q.epId, q: q.qNum, firstTryOk: pqFirstTry, tag: (q.kicker || '').replace(/^[^｜]*｜/, '').trim() || `EP${q.epId}-Q${q.qNum}` });
       btn.classList.add('correct');
       $('pqOpts').querySelectorAll('.pq-opt').forEach((b) => (b.disabled = true));
       fb.className = 'pq-fb show ok';
@@ -978,6 +982,36 @@ footer.theater-foot a { color: #f6c667; }
     const gas = getGasUrl();
     $('stuUploadStrip').style.display = gas ? 'flex' : 'none';
     $('uploadState').textContent = '';
+
+    // Auto-save attempt record to Firebase Cloud Firestore (or local Island Passport)!
+    const fbBadge = $('fbSaveBadge');
+    if (window.PIERENT_FIREBASE) {
+      const wrongTags = pqRecords.filter((r) => !r.firstTryOk).map((r) => r.tag).filter(Boolean);
+      const unitId = pqEpIds.length === 1 ? `${sea.key}_ep${pqEpIds[0]}` : `${sea.key}_all`;
+      const unitTitle = pqEpIds.length === 1 ? EPS[pqEpIds[0]].title : `${sea.short} 全季連播`;
+      fbBadge.textContent = '☁️ 正在同步作答紀錄至皮倫特群島 Firebase…';
+      window.PIERENT_FIREBASE.saveAttempt({
+        source: 'theater',
+        season: sea.key,
+        unitId,
+        unitTitle,
+        score: acc,
+        firstTryOk: pqFirstOk,
+        totalQ: pqList.length,
+        wrongTags,
+        details: pqRecords
+      }).then((res) => {
+        if (res.cloud) {
+          fbBadge.style.background = '#dcfce7'; fbBadge.style.color = '#15803d'; fbBadge.style.borderColor = '#86efac';
+          fbBadge.textContent = '✅ 已自動同步儲存至 Firebase Cloud Firestore（老師控制台即時可見）！';
+        } else {
+          fbBadge.style.background = '#fef3c7'; fbBadge.style.color = '#92400e'; fbBadge.style.borderColor = '#fcd34d';
+          fbBadge.innerHTML = '💾 已記錄於本機群島護照！前往 <a href="../island/" style="color:#b45309;font-weight:900;">🏝️ 群島入口登入 Google 帳號</a> 即可雲端同步。';
+        }
+      }).catch((e) => {
+        fbBadge.textContent = '⚠️ Firebase 同步失敗（本機進度已保留）：' + e.message;
+      });
+    }
 
     const btns = $('pqDoneBtns');
     btns.innerHTML = '';
@@ -1083,8 +1117,23 @@ footer.theater-foot a { color: #f6c667; }
     $('qrBox').classList.add('open');
   };
 
-  // Initialize Default Season (Season 1 Grade 7 Sem 1 Biology, or ?season=s0 for Prologue)
+  // Initialize Default Season (Season 2 Grade 7 Sem 2 Biology, or ?season=s1 / s0)
   setSeason(curSeasonKey, false);
+
+  // Boot shared Firebase Auth & Firestore status pill
+  if (window.PIERENT_FIREBASE) {
+    window.PIERENT_FIREBASE.onChange((st) => {
+      const pill = $('fbUserNavPill');
+      if (!pill) return;
+      if (st.user) {
+        const who = st.profile?.studentName || st.user.displayName || '探索者';
+        pill.textContent = (st.mode === 'firebase' && !st.user.isGuest ? '☁️ ' : '🪪 ') + who;
+      } else {
+        pill.textContent = '🔑 登入 Google 存檔';
+      }
+    });
+    window.PIERENT_FIREBASE.init();
+  }
 })();
 </script>
 </body>

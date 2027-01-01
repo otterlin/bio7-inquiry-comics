@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 教師白名單函式（請依需要增補協同教師 Google Email）
+    function isTeacher() {
+      return request.auth != null && (
+        request.auth.token.email == '9502@tyjh.tc.edu.tw'
+      );
+    }
+
+    // 使用者個人探險護照：學生只能讀寫自己的，老師可讀取全班
+    match /users/{userId} {
+      allow read: if request.auth != null && (request.auth.uid == userId || isTeacher());
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // 作答紀錄集合：登入學生可新增並查詢自己的作答，老師可即時讀取全班作答明細與分析
+    match /attempts/{attemptId} {
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isTeacher());
+      allow update, delete: if isTeacher();
+    }
+  }
+}
