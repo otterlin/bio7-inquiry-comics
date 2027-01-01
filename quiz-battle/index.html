@@ -187,8 +187,45 @@ body {
 
 .scenario-pill {
   background: rgba(56, 189, 248, 0.16); border-left: 4px solid #38bdf8;
-  border-radius: 10px; padding: 9px 12px; font-size: 13.5px; color: #e0f2fe; line-height: 1.5; margin-bottom: 10px;
+  border-radius: 10px; padding: 9px 12px; font-size: 13.5px; color: #e0f2fe; line-height: 1.55; margin-bottom: 10px;
 }
+/* Experiment Data Table & Auto Visual Chart Box */
+.exp-data-box {
+  background: rgba(15, 23, 42, 0.72); border: 1.5px solid rgba(253, 224, 71, 0.45);
+  border-radius: 14px; padding: 11px 13px; margin-bottom: 12px;
+  box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.1);
+}
+.exp-cap {
+  font-size: 13px; font-weight: 900; color: #fde047; margin-bottom: 7px;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.exp-tbl-wrap { overflow-x: auto; border-radius: 9px; }
+table.exp-tbl {
+  width: 100%; border-collapse: collapse; font-size: clamp(12px, 1.25vw, 13.8px);
+  background: rgba(255, 255, 255, 0.96); color: #0f172a;
+}
+table.exp-tbl th {
+  background: linear-gradient(90deg, #312e81, #4c1d95); color: #fef3c7;
+  padding: 7px 9px; text-align: left; font-weight: 900; border: 1px solid #cbd5e1; white-space: nowrap;
+}
+table.exp-tbl td {
+  padding: 6px 9px; border: 1px solid #cbd5e1; font-weight: 700; line-height: 1.4;
+}
+table.exp-tbl tr:nth-child(even) td { background: #f5f3ff; }
+.exp-chart-box {
+  margin-top: 9px; padding-top: 9px; border-top: 1px dashed rgba(255, 255, 255, 0.24);
+}
+.exp-chart-title {
+  font-size: 12px; font-weight: 900; color: #7dd3fc; margin-bottom: 6px;
+}
+.exp-bar-row {
+  display: grid; grid-template-columns: minmax(76px, 128px) 1fr auto;
+  align-items: center; gap: 8px; margin-bottom: 5px; font-size: 12.2px; font-weight: 800;
+}
+.exp-bar-lbl { color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exp-bar-track { height: 14px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
+.exp-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+.exp-bar-val { color: #fde68a; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .q-stem-big {
   font-size: clamp(18px, 2.3vw, 26px); font-weight: 900; line-height: 1.45; color: #fff;
   margin-bottom: 14px; text-shadow: 0 2px 10px rgba(0,0,0,0.35);
@@ -450,6 +487,7 @@ footer a { color: #fde68a; }
           </div>
 
           <div id="hostScenario" class="scenario-pill" style="display:none;"></div>
+          <div id="hostTableWrap" style="display:none;"></div>
           <div id="hostStem" class="q-stem-big"></div>
           <div id="hostOpts" class="opt-grid"></div>
           <div id="hostRevealBox" style="display:none;margin-top:12px;padding:12px 15px;border-radius:14px;background:rgba(22,163,74,0.22);border:1.5px solid #4ade80;font-size:14.5px;line-height:1.55;"></div>
@@ -595,6 +633,7 @@ footer a { color: #fde68a; }
             <div class="fog-pill" id="fogPillTxt">🌫️ 遭老師派送【迷霧模糊干擾】！<br>快速連點或滑動螢幕擦開迷霧（0 / 4）</div>
           </div>
           <div id="stuScenario" class="scenario-pill" style="display:none;"></div>
+          <div id="stuTableWrap" style="display:none;"></div>
           <div id="stuStem" class="q-stem-big"></div>
           <div id="stuOpts" class="opt-grid"></div>
         </div>
@@ -667,7 +706,7 @@ footer a { color: #fde68a; }
 </footer>
 
 <script src="../theater/firebase_config.js"></script>
-<script src="./questions_59x10.js"></script>
+<script src="./questions_59x10.js?v=1.1"></script>
 <script src="./battle_audio.js"></script>
 <script src="./battle_net.js"></script>
 <script>
@@ -714,6 +753,54 @@ footer a { color: #fde68a; }
 
   function esc(s) {
     return String(s || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function renderExperimentVisuals(tableId) {
+    const dt = (BANK.tables && tableId) ? BANK.tables[tableId] : null;
+    if (!dt || !Array.isArray(dt.headers) || !Array.isArray(dt.rows) || !dt.rows.length) return '';
+    const ths = dt.headers.map((h) => `<th>${esc(h)}</th>`).join('');
+    const trs = dt.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+    // Auto-extract numeric experimental series (scan right-to-left for measurement column)
+    let chartHtml = '';
+    const barColors = [
+      'linear-gradient(90deg,#38bdf8,#2563eb)',
+      'linear-gradient(90deg,#4ade80,#16a34a)',
+      'linear-gradient(90deg,#fbbf24,#ea580c)',
+      'linear-gradient(90deg,#f472b6,#db2777)',
+      'linear-gradient(90deg,#c084fc,#7c3aed)',
+      'linear-gradient(90deg,#2dd4bf,#0d9488)'
+    ];
+    for (let ci = dt.headers.length - 1; ci >= 1; ci--) {
+      const parsed = dt.rows.map((r) => {
+        const raw = String(r[ci] || '');
+        const m = raw.match(/-?\d+(?:\.\d+)?/);
+        return { lbl: String(r[0] || ''), raw, val: m ? parseFloat(m[0]) : NaN };
+      });
+      const valid = parsed.filter((x) => !Number.isNaN(x.val) && x.val >= 0);
+      if (valid.length >= 2) {
+        const maxV = Math.max(...valid.map((x) => x.val), 0.0001);
+        const rowsHtml = parsed.map((x, idx) => {
+          const pct = Number.isNaN(x.val) ? 0 : Math.max(4, Math.round((x.val / maxV) * 100));
+          return `<div class="exp-bar-row">
+            <span class="exp-bar-lbl" title="${esc(x.lbl)}">${esc(x.lbl)}</span>
+            <div class="exp-bar-track"><div class="exp-bar-fill" style="width:${pct}%;background:${barColors[idx % barColors.length]};"></div></div>
+            <span class="exp-bar-val">${esc(x.raw)}</span>
+          </div>`;
+        }).join('');
+        chartHtml = `<div class="exp-chart-box">
+          <div class="exp-chart-title">📈 實驗數據視覺對照圖（${esc(dt.headers[ci])}）</div>
+          ${rowsHtml}
+        </div>`;
+        break;
+      }
+    }
+
+    return `<div class="exp-data-box">
+      <div class="exp-cap">📊 ${esc(dt.caption || '實驗紀錄數據表')}</div>
+      <div class="exp-tbl-wrap"><table class="exp-tbl"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>
+      ${chartHtml}
+    </div>`;
   }
   function showView(id) {
     document.querySelectorAll('.view').forEach((v) => v.classList.remove('show'));
@@ -937,6 +1024,10 @@ footer a { color: #fde68a; }
 
     if (q.scenario) { $('hostScenario').style.display = 'block'; $('hostScenario').textContent = q.scenario; }
     else $('hostScenario').style.display = 'none';
+
+    const hTblHtml = renderExperimentVisuals(q.tableId);
+    if (hTblHtml) { $('hostTableWrap').style.display = 'block'; $('hostTableWrap').innerHTML = hTblHtml; }
+    else { $('hostTableWrap').style.display = 'none'; $('hostTableWrap').innerHTML = ''; }
 
     $('hostStem').textContent = q.stem;
     $('hostOpts').innerHTML = q.options.map((op, i) => `
@@ -1281,6 +1372,10 @@ footer a { color: #fde68a; }
 
     if (q.scenario) { $('stuScenario').style.display = 'block'; $('stuScenario').textContent = q.scenario; }
     else $('stuScenario').style.display = 'none';
+
+    const sTblHtml = renderExperimentVisuals(q.tableId);
+    if (sTblHtml) { $('stuTableWrap').style.display = 'block'; $('stuTableWrap').innerHTML = sTblHtml; }
+    else { $('stuTableWrap').style.display = 'none'; $('stuTableWrap').innerHTML = ''; }
 
     $('stuStem').textContent = q.stem;
     $('stuOpts').innerHTML = q.options.map((op, i) => `
