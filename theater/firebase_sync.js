@@ -66,7 +66,12 @@
   }
 
   function isValidConfig(c) {
-    return !!(c && typeof c === 'object' && c.apiKey && c.projectId && String(c.apiKey).trim().length > 8);
+    if (!c || typeof c !== 'object') return false;
+    const key = String(c.apiKey || '').trim();
+    const pid = String(c.projectId || '').trim();
+    if (!key || !pid || key.length < 15) return false;
+    if (/請至|YOUR_|REPLACE|填入/i.test(key) || /請至|YOUR_|REPLACE|填入/i.test(String(c.appId || ''))) return false;
+    return true;
   }
 
   function resolveConfig() {

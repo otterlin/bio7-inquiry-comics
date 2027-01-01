@@ -635,20 +635,20 @@ footer a { color: #fde68a; }
       <button type="button" class="btn btn-soft" onclick="closeSetupModal()">✕ 關閉</button>
     </div>
     <ol style="font-size:13.5px;color:#334155;line-height:1.75;padding-left:20px;margin-bottom:12px;">
-      <li>前往 <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console</a> 建立專案 → 新增 <b>網頁應用程式 (&lt;/&gt;)</b>，複製 <code>firebaseConfig</code> 物件。</li>
-      <li>左側 <b>Authentication → Sign-in method</b> 啟用 <b>Google 登入</b>，並在 <b>Settings → Authorized domains</b> 加入 <code>otterlin.github.io</code>。</li>
-      <li>左側 <b>Firestore Database</b> 建立資料庫，並將下方安全規則貼到 <b>Rules</b> 頁籤按發布。</li>
-      <li>將 <code>firebaseConfig</code> 直接貼入下方框內儲存，立即啟用 Google 登入與雲端即時同步（並可產生免設定 QR Code 派發全班）！</li>
+      <li>前往 <a href="https://console.firebase.google.com/project/otterlin-bedbc/settings/general" target="_blank" rel="noopener">Firebase 專案設定（otterlin-bedbc）</a> 下拉到「您的應用程式」，新增或開啟 <b>網頁應用程式 (&lt;/&gt;)</b>，複製含 <code>apiKey</code> 與 <code>appId</code> 的完整 <code>firebaseConfig</code>。</li>
+      <li>前往 <a href="https://console.firebase.google.com/project/otterlin-bedbc/authentication/providers" target="_blank" rel="noopener">Authentication 登入方式</a> 啟用 <b>Google</b>，並到 <a href="https://console.firebase.google.com/project/otterlin-bedbc/authentication/settings" target="_blank" rel="noopener">授權網域</a> 加入 <code>otterlin.github.io</code>。</li>
+      <li>前往 <a href="https://console.firebase.google.com/project/otterlin-bedbc/firestore/rules" target="_blank" rel="noopener">Firestore 安全規則</a> 建立資料庫並貼上發布下方規則。</li>
+      <li>將完整 <code>firebaseConfig</code> 貼入下方框內儲存，立即啟用 Google 登入與全班雲端同步！</li>
     </ol>
 
-    <label style="font-weight:800;font-size:13.5px;">貼上您的 <code>firebaseConfig</code>（直接貼整段 JS 或 JSON 皆可）：</label>
+    <label style="font-weight:800;font-size:13.5px;">貼上您的 <code>firebaseConfig</code>（已預填 otterlin-bedbc，補上 apiKey 與 appId 即可）：</label>
     <textarea id="fbConfigInput" placeholder='{
   "apiKey": "AIzaSy...",
-  "authDomain": "your-project.firebaseapp.com",
-  "projectId": "your-project",
-  "storageBucket": "your-project.appspot.com",
-  "messagingSenderId": "123456789",
-  "appId": "1:123456789:web:abcdef"
+  "authDomain": "otterlin-bedbc.firebaseapp.com",
+  "projectId": "otterlin-bedbc",
+  "storageBucket": "otterlin-bedbc.firebasestorage.app",
+  "messagingSenderId": "11539457019",
+  "appId": "1:11539457019:web:..."
 }'></textarea>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
       <button type="button" class="btn btn-blue" onclick="saveFbConfig()">💾 儲存並重整啟用 Firebase</button>

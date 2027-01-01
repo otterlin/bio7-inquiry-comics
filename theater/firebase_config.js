@@ -3,12 +3,12 @@
 // 或免改程式碼，直接在「👩‍🏫 老師控制台 → ⚙️ Firebase 連線設定」貼上設定 JSON 並產生學生免設定 QR Code！
 
 window.PIERENT_FIREBASE_CONFIG = {
-  // 範例格式（留空時系統自動啟用本機體驗模式，貼入真實金鑰立即切換 Google 登入＋Cloud Firestore 雲端同步）：
+  // 已預填老師的專案 otterlin-bedbc；待填入真實 apiKey (AIzaSy...) 與 appId (1:11539457019:web:...) 即自動啟用雲端同步：
   apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
+  authDomain: "otterlin-bedbc.firebaseapp.com",
+  projectId: "otterlin-bedbc",
+  storageBucket: "otterlin-bedbc.firebasestorage.app",
+  messagingSenderId: "11539457019",
   appId: ""
 };
 
