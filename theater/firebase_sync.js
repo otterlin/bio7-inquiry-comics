@@ -406,7 +406,7 @@
     Object.keys(extraParams).forEach((k) => {
       if (extraParams[k]) u.searchParams.set(k, extraParams[k]);
     });
-    if (isValidConfig(state.config)) {
+    if (isValidConfig(state.config) && (!isValidConfig(window.PIERENT_FIREBASE_CONFIG) || state.config.projectId !== window.PIERENT_FIREBASE_CONFIG.projectId)) {
       u.searchParams.set('fb', encodeFbParam(state.config));
     }
     return u.toString();
