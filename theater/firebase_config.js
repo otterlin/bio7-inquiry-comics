@@ -13,5 +13,6 @@ window.PIERENT_FIREBASE_CONFIG = {
 
 // 預設授權教師 Google 帳號白名單（可於老師控制台隨時新增協同教師 Email）
 window.PIERENT_TEACHER_EMAILS = [
-  "9502@tyjh.tc.edu.tw"
+  "9502@tyjh.tc.edu.tw",
+  "yongsianglin1206@gmail.com"
 ];

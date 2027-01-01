@@ -4,7 +4,8 @@ service cloud.firestore {
     // 教師白名單函式（請依需要增補協同教師 Google Email）
     function isTeacher() {
       return request.auth != null && (
-        request.auth.token.email == '9502@tyjh.tc.edu.tw'
+        request.auth.token.email == '9502@tyjh.tc.edu.tw' ||
+        request.auth.token.email == 'yongsianglin1206@gmail.com'
       );
     }
 
