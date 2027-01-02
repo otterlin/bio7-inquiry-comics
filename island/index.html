@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b3b5c">
-<title>皮倫特生物探險群島｜學生登島 × 老師控制台（Google 登入 ＆ Firebase 雲端作答）</title>
-<meta name="description" content="以島嶼群島形式呈現之國中生物自主學習總入口：支援 Google 帳號登入、學生個人探險護照、老師即時 Firebase Firestore 全班成績與迷思分析儀表板。">
+<title>皮倫特生物探險群島｜3D 動態群島 × 學生登島 × 老師控制台（Google 登入 ＆ Firebase）</title>
+<meta name="description" content="以 Three.js 3D 動態島嶼群島形式呈現之國中生物自主學習總入口：支援 Google 帳號登入、學生個人探險護照、老師即時 Firebase Firestore 全班成績與迷思分析儀表板。">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
 * { box-sizing: border-box; margin: 0; }
 :root {
@@ -189,6 +190,83 @@ body {
 /* Sailing Routes SVG behind islands */
 .routes-svg {
   position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0.55;
+}
+
+/* Interactive Three.js 3D Living Archipelago Stage */
+.arch3d-box {
+  position: relative; z-index: 3;
+  width: 100%; height: clamp(390px, 54svh, 540px);
+  border-radius: 22px; overflow: hidden; margin-bottom: 18px;
+  border: 2.5px solid rgba(253, 230, 138, 0.52);
+  box-shadow: 0 20px 48px rgba(3, 16, 30, 0.55);
+  background: radial-gradient(circle at 50% 40%, #0e7490, #082f49);
+}
+#arch3dCanvasWrap {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+#arch3dCanvasWrap canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#arch3dLabels {
+  position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: hidden;
+}
+.i3d-label {
+  position: absolute; top: 0; left: 0; pointer-events: auto;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 5px 11px; border-radius: 13px; border: 2px solid #fde047;
+  background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(6px);
+  color: #fff; font-family: inherit; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.42); transition: background 0.16s, box-shadow 0.16s;
+  white-space: nowrap;
+}
+.i3d-label:hover, .i3d-label.active {
+  background: rgba(124, 58, 237, 0.94);
+  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.85), 0 12px 28px rgba(0,0,0,0.55);
+}
+.i3d-l-name { font-size: 13px; font-weight: 900; letter-spacing: 0.3px; }
+.i3d-l-sub { font-size: 11px; font-weight: 800; color: #fde68a; }
+.arch3d-toolbar {
+  position: absolute; top: 10px; right: 10px; z-index: 6;
+  display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; max-width: 72%;
+}
+.a3d-btn {
+  padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(8px);
+  color: #f8fafc; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.15s;
+}
+.a3d-btn:hover { background: rgba(30, 58, 138, 0.92); border-color: #fde68a; }
+.a3d-btn.on { background: linear-gradient(135deg, #f59e0b, #ea580c); border-color: transparent; color: #fff; }
+.arch3d-hint {
+  position: absolute; top: 10px; left: 10px; z-index: 6;
+  padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+  background: rgba(15, 23, 42, 0.72); color: #e0f2fe; border: 1px solid rgba(186, 230, 253, 0.35);
+  pointer-events: none;
+}
+.i3d-inspect-card {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 7;
+  background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px);
+  border: 2px solid rgba(253, 224, 71, 0.65); border-radius: 18px; padding: 13px 16px;
+  display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+}
+.i3d-inspect-card.show { display: flex; }
+.i3d-card-info { flex: 1 1 280px; }
+.i3d-card-tag {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 900; color: #fff; margin-bottom: 4px;
+}
+.i3d-card-info h3 { font-size: 18px; color: #fde68a; margin-bottom: 3px; }
+.i3d-card-info p { font-size: 12.8px; color: #e2e8f0; line-height: 1.5; }
+.i3d-card-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.i3d-go-btn {
+  padding: 10px 18px; border-radius: 12px; color: #fff; font-weight: 900; font-size: 14.5px;
+  text-decoration: none; box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+}
+.i3d-close-btn {
+  padding: 9px 13px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.12); color: #f8fafc; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer;
+}
+@media (max-width: 680px) {
+  .arch3d-hint { display: none; }
+  .arch3d-toolbar { max-width: 100%; }
 }
 
 /* Floating Animated Islands Grid */
@@ -403,8 +481,25 @@ footer a { color: #fde68a; }
     <!-- Interactive 4-Island Archipelago Map -->
     <section class="archipelago-stage">
       <div class="arch-header">
-        <h2>🧭 選擇一座島嶼，揚帆展開國中生物探索！</h2>
+        <h2>🧭 互動 3D 動態群島地圖：拖曳海面旋轉、點擊任一座 3D 島嶼揚帆登島！</h2>
         <div class="passport-pill" id="archStarSummary">⭐ 累計通關進度：計算中…</div>
+      </div>
+
+      <!-- Three.js Interactive Living 3D Archipelago Stage -->
+      <div class="arch3d-box" id="arch3dBox">
+        <div id="arch3dCanvasWrap">
+          <div style="height:100%;display:flex;align-items:center;justify-content:center;color:#fde68a;font-weight:800;">🌊 正在啟動 Three.js 動態 3D 五島海洋舞台…</div>
+        </div>
+        <div id="arch3dLabels"></div>
+        <div class="arch3d-hint">🖱️ 拖曳旋轉 360°・滾輪縮放・點擊 3D 島嶼飛往登島（雙擊直接進入）</div>
+        <div class="arch3d-toolbar">
+          <button type="button" class="a3d-btn" id="btn3dReset">🧭 總覽視角</button>
+          <button type="button" class="a3d-btn on" id="btn3dSpin">🔄 自動巡航：開</button>
+          <button type="button" class="a3d-btn on" data-atmo="day">☀️ 陽光</button>
+          <button type="button" class="a3d-btn" data-atmo="night">🌙 星空</button>
+          <button type="button" class="a3d-btn" data-atmo="paper">📖 紙雕</button>
+        </div>
+        <div class="i3d-inspect-card" id="arch3dInspectCard"></div>
       </div>
 
       <!-- Dotted Compass Sailing Routes -->
@@ -828,6 +923,13 @@ service cloud.firestore {
     $('ctaS2').textContent = `⛵ 登島啟航（${s2Done.size}/5 集）`;
     const tot = s0Done.size + s1Done.size + s2Done.size;
     $('archStarSummary').textContent = `⭐ 累計通關進度：${tot} / 18 集劇場`;
+    if (window.PIERENT_ARCH_3D) {
+      window.PIERENT_ARCH_3D.updateProgress({
+        s0: `${s0Done.size}/7 段`,
+        s1: `${s1Done.size}/6 集`,
+        s2: `${s2Done.size}/5 集`
+      });
+    }
 
     // Carry ?fb=... into island destination links when Firebase is configured
     $('linkS0').href = FB.buildShareUrl('../theater/', { season: 's0' });
@@ -1093,6 +1195,34 @@ service cloud.firestore {
   switchRoleView(curRoleView);
   FB.init();
 })();
+</script>
+<script type="module">
+import { initPierentArchipelago3D } from './archipelago_3d.js?v=1.0';
+
+const arch = initPierentArchipelago3D({
+  containerId: 'arch3dCanvasWrap',
+  labelsId: 'arch3dLabels',
+  cardId: 'arch3dInspectCard'
+});
+if (arch) {
+  window.PIERENT_ARCH_3D = arch;
+  const btnReset = document.getElementById('btn3dReset');
+  const btnSpin = document.getElementById('btn3dSpin');
+  if (btnReset) btnReset.onclick = () => arch.resetOverview();
+  if (btnSpin) {
+    btnSpin.onclick = () => {
+      const on = arch.toggleAutoRotate();
+      btnSpin.classList.toggle('on', on);
+      btnSpin.textContent = on ? '🔄 自動巡航：開' : '⏸️ 自動巡航：關';
+    };
+  }
+  document.querySelectorAll('[data-atmo]').forEach((b) => {
+    b.onclick = () => {
+      arch.setAtmosphere(b.dataset.atmo);
+      document.querySelectorAll('[data-atmo]').forEach((x) => x.classList.toggle('on', x === b));
+    };
+  });
+}
 </script>
 </body>
 </html>
