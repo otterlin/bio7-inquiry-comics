@@ -321,15 +321,42 @@
   .toast.show { display: block; }
 
   .lightbox {
-    position: fixed; inset: 0; background: rgba(10, 20, 28, 0.9); display: none;
-    align-items: center; justify-content: center; z-index: 10000; padding: 18px;
+    position: fixed; inset: 0; background: rgba(10, 20, 28, 0.94); display: none;
+    flex-direction: column; align-items: center; justify-content: flex-start;
+    z-index: 10000; padding: 62px 12px 24px; overflow: auto; -webkit-overflow-scrolling: touch;
   }
   .lightbox.open { display: flex; }
-  .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 8px; }
-  .lb-close {
-    position: fixed; top: 16px; right: 20px; background: #fff; color: var(--navy); border: none;
-    border-radius: 999px; width: 40px; height: 40px; font-size: 22px; font-weight: 800; cursor: pointer;
+  .lightbox img { max-width: 96vw; height: auto; border-radius: 8px; transition: width 0.2s; }
+  .lightbox img.zoom-150 { width: 150vw; max-width: none; }
+  .lightbox img.zoom-200 { width: 200vw; max-width: none; }
+  .lb-bar {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 10002;
+    display: flex; gap: 6px; align-items: center; background: rgba(15,23,42,0.88);
+    padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);
   }
+  .lb-zbtn {
+    border: none; background: rgba(255,255,255,0.16); color: #fff; font: inherit;
+    font-size: 12.5px; font-weight: 800; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  }
+  .lb-zbtn.on { background: #f59e0b; color: #1e1b4b; }
+  .lb-close {
+    position: fixed; top: 12px; right: 14px; z-index: 10002; background: #fff; color: var(--navy); border: none;
+    border-radius: 999px; width: 38px; height: 38px; font-size: 22px; font-weight: 800; cursor: pointer;
+  }
+  /* Mobile Larger Dialogue & Large Reading Mode (Issue #3) */
+  @media (max-width: 680px) {
+    .gate-q { font-size: 17px !important; line-height: 1.55 !important; }
+    .gate-opt { font-size: 15.5px !important; padding: 12px 13px !important; }
+    .gate-feedback { font-size: 15px !important; line-height: 1.65 !important; }
+    .bubble-text { font-size: 16px !important; line-height: 1.6 !important; }
+  }
+  body.large-read-mode .comic-grid { grid-template-columns: 1fr !important; max-width: 960px; margin: 0 auto 18px; }
+  body.large-read-mode .gate-q { font-size: 19px !important; }
+  body.large-read-mode .gate-opt { font-size: 17px !important; padding: 13px 15px !important; }
+  body.large-read-mode .gate-feedback { font-size: 16px !important; }
+  body.large-read-mode .bubble-text { font-size: 17.5px !important; line-height: 1.65 !important; }
+  body.large-read-mode .comic-img-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  body.large-read-mode .comic-img-wrap img { min-width: 580px; }
   footer { background: #102a36; color: #cbd5e1; text-align: center; padding: 18px 14px; font-size: 13px; border-top: 2px solid var(--gold); }
   footer a { color: #fde68a; }
 </style>
@@ -356,16 +383,16 @@
   <div class="hero-inner">
     <div>
       <h1>皮倫特星球・探究式對話彩頁漫畫館</h1>
-      <p>依四大官方角色性格（蔓蔓提生活迷思 → 蓮邏輯質疑做實驗 → 果果聯結生活給靈感 → 楓公爵階梯反問引導），內建 <strong>8 頁深度探究連載（全 8 單元共 64 頁・64 題每頁迷思闖關鎖頁）</strong>，答對或看懂解析即解鎖下一頁，通關自動彙整至教師 Google Sheet！</p>
+      <p>依四大官方角色性格（蔓蔓提生活迷思 → 蓮邏輯質疑做實驗 → 果果聯結生活給靈感 → 楓公爵階梯反問引導），提供兩種清楚標示之版本：<strong>① 完整探究連載版（8 單元 × 8 頁＝64 頁漫畫・64 題過關快檢，答對解鎖下一頁；PDF 合輯含封面與角色表共 66 頁）</strong>，與 <strong>② 速覽精華版（每單元 2 頁精簡速覽，14 頁已完稿）</strong>！</p>
     </div>
     <div class="hero-stats">
-      <div class="stat-pill"><strong>64 頁</strong><span>每頁 1 題闖關</span></div>
+      <div class="stat-pill"><strong>64 頁</strong><span>8 單元完整連載・64 題</span></div>
       <div class="stat-pill"><strong id="readyCount">--</strong><span id="readyLabel">彩頁進度</span></div>
       <a class="stat-pill" href="./自然1上_前兩章_皮倫特星球8頁深度探究彩漫全集(64頁).pdf" download style="text-decoration:none;background:linear-gradient(135deg,rgba(212,160,36,0.42),rgba(234,88,12,0.38));border-color:#fde68a;">
-        <strong>📥 64頁全彩 PDF</strong><span>8單元完整合輯</span>
+        <strong>📥 完整版 66 頁 PDF</strong><span>64頁漫畫＋封面角色表</span>
       </a>
       <a class="stat-pill" href="./自然1上_前兩章_皮倫特星球探究式對話彩頁漫畫合輯.pdf" download style="text-decoration:none;background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.35);">
-        <strong>📥 精華版 PDF</strong><span>2頁速覽合輯</span>
+        <strong>📥 速覽精華版 PDF</strong><span>每單元 2 頁重點濃縮</span>
       </a>
     </div>
   </div>
@@ -394,7 +421,7 @@
       <small>現象導入 → 提假說 → 設計實驗 → 數據證據 → 迷思衝突 → 概念深化 → 素養挑戰 → 共創歸納（含 64 題首答迷思診斷！）</small>
     </button>
     <button class="ed-btn" id="edBtn2p" onclick="setEdition('2p')">
-      ⚡ 2 頁精華濃縮全彩版（14 / 16 頁 A4 全彩速覽）
+      ⚡ 速覽精華濃縮版（每單元 2 頁｜現已完稿 14 頁，與 64 頁連載版獨立）
       <small>適合課前 3 分鐘快速預習與段考重點總覽，含高解析全彩 PNG 與合輯 PDF</small>
     </button>
   </div>
@@ -456,6 +483,11 @@
 <div class="toast" id="toast"></div>
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lb-bar" onclick="event.stopPropagation()">
+    <button type="button" class="lb-zbtn on" id="lbZ100" onclick="setLbZoom(100)">100%</button>
+    <button type="button" class="lb-zbtn" id="lbZ150" onclick="setLbZoom(150)">🔍 150% 大字對白</button>
+    <button type="button" class="lb-zbtn" id="lbZ200" onclick="setLbZoom(200)">🔎 200% 特寫</button>
+  </div>
   <button class="lb-close" onclick="closeLightbox()" aria-label="關閉">×</button>
   <img id="lbImg" src="" alt="彩頁放大檢視" onclick="event.stopPropagation()" />
 </div>
@@ -703,11 +735,13 @@ function buildGateHtml(u, pg) {
   const lastCorrect = hasAnswered && st.lastChoice === q.ans;
   const isLastPage = pg.p === 8;
 
+  const wrongCount = (st && st.wrongCount) || 0;
+  const wrongPicks = (st && Array.isArray(st.wrongPicks)) ? st.wrongPicks : [];
   const optsHtml = q.opts.map((opt, oi) => {
     let cls = "";
     if (hasAnswered) {
-      if (oi === q.ans && (cleared || lastCorrect)) cls = "is-correct";
-      else if (oi === st.lastChoice && oi !== q.ans) cls = "is-wrong";
+      if (oi === q.ans && cleared) cls = "is-correct";
+      else if (wrongPicks.includes(oi) || (oi === st.lastChoice && oi !== q.ans)) cls = "is-wrong";
     }
     return `<button type="button" class="gate-opt ${cls}" onclick="answerGate('${u.id}', ${pg.p}, ${oi})">
       <span class="opt-key">${LETTERS[oi]}</span>
@@ -720,26 +754,29 @@ function buildGateHtml(u, pg) {
     if (lastCorrect) {
       fbHtml = `
         <div class="gate-feedback show ok">
-          <strong>✅ 答對了！${st.firstCorrect ? "（首答精熟 ⭐）" : "（修正答對 👍）"}</strong>
+          <strong>✅ 答對了！${st.firstCorrect ? "（首答精熟 ⭐）" : "（修正答對，概念確認通過 👍）"}</strong>
           <div>🍁 楓公爵解析：${esc(q.exp)}</div>
+          <div style="margin-top:6px;font-size:12.5px;color:#5b21b6;font-weight:800;">🏷️ 本頁迷思診斷標籤：#${esc(q.tag)}</div>
           <div class="gate-next-row">
             ${!isLastPage
               ? `<button type="button" class="btn-unlock" onclick="goUnlockedNext('${u.id}', ${pg.p})">🚀 進入第 ${pg.p + 1} 頁 ▶</button>`
               : `<button type="button" class="btn-unlock" onclick="scrollToCert()">🏆 查看本單元通關證書 ＆ 迷思診斷</button>`}
           </div>
         </div>`;
-    } else {
+    } else if (wrongCount === 1) {
+      // Issue #7 & #9: Tier 1 clue on 1st wrong answer without spoiling answer or auto-unlocking!
       fbHtml = `
         <div class="gate-feedback show warn">
-          <strong>💡 差一點喔！這是大考常見迷思（正確答案為 ${LETTERS[q.ans]}）：</strong>
+          <strong>💡 第 1 次思考線索：先別急！這個選項藏著常見迷思喔！</strong>
+          <div>🧭 請再回頭看一次上方漫畫對白中的關鍵實驗證據，排除掉這個選項後，<strong>重新點選正確答案即可解鎖下一頁</strong>！</div>
+        </div>`;
+    } else {
+      // Issue #7 & #9: Tier 2 full explanation on 2nd+ wrong answer, STILL requiring clicking the correct answer to verify understanding & unlock!
+      fbHtml = `
+        <div class="gate-feedback show warn">
+          <strong>📖 第 2 次完整解析提示（需親自點選正確選項確認理解才解鎖下一頁）：</strong>
           <div>🍁 楓公爵解析：${esc(q.exp)}</div>
-          <div class="gate-next-row">
-            ${!cleared
-              ? `<button type="button" class="btn-unlock btn-ack" onclick="acknowledgeAndUnlock('${u.id}', ${pg.p})">💡 我看懂解析了，解鎖${isLastPage ? "通關證書" : `第 ${pg.p + 1} 頁`} ▶</button>`
-              : (!isLastPage
-                  ? `<button type="button" class="btn-unlock" onclick="goUnlockedNext('${u.id}', ${pg.p})">🚀 進入第 ${pg.p + 1} 頁 ▶</button>`
-                  : `<button type="button" class="btn-unlock" onclick="scrollToCert()">🏆 查看本單元通關證書</button>`)}
-          </div>
+          <div style="margin-top:6px;font-size:12.5px;color:#5b21b6;font-weight:800;">🏷️ 本頁迷思診斷標籤：#${esc(q.tag)}｜請點選上方正確答案以解鎖${isLastPage ? "通關證書" : `第 ${pg.p + 1} 頁`}！</div>
         </div>`;
     }
   }
@@ -747,8 +784,8 @@ function buildGateHtml(u, pg) {
   return `
     <div class="gate-card ${cleared ? "cleared" : ""}" id="gate-${u.id}-${pg.p}">
       <div class="gate-head">
-        <span class="gate-badge">${cleared ? `✅ 第 ${pg.p} 頁已解鎖通關` : `🔒 第 ${pg.p} 頁過關快檢（答題解鎖下一頁）`}</span>
-        <span class="gate-tag">迷思診斷標籤：#${esc(q.tag)}</span>
+        <span class="gate-badge">${cleared ? `✅ 第 ${pg.p} 頁已解鎖通關` : `🔒 第 ${pg.p} 頁過關快檢（答對解鎖下一頁）`}</span>
+        ${(cleared || wrongCount >= 2) ? `<span class="gate-tag">🏷️ 迷思診斷：#${esc(q.tag)}</span>` : `<span class="gate-tag">🔒 作答後揭曉迷思診斷標籤</span>`}
       </div>
       <div class="gate-q">Q${pg.p}. ${esc(q.q)}</div>
       <div class="gate-opts">${optsHtml}</div>
@@ -797,50 +834,46 @@ function answerGate(uid, pNo, choiceIdx) {
   const qList = QUIZZES_8P[uid] || [];
   const q = qList[pNo - 1];
   if (!q) return;
+  const savedY = window.scrollY;
   const ust = getUnitState(uid);
   const prev = ust.pages[pNo];
   const isRight = (choiceIdx === q.ans);
   const nextSt = prev ? { ...prev } : {
     firstChoice: choiceIdx,
     firstCorrect: isRight,
+    wrongCount: 0,
+    wrongPicks: [],
     unlocked: false
   };
   nextSt.lastChoice = choiceIdx;
-  if (isRight) nextSt.unlocked = true;
+  if (isRight) {
+    nextSt.unlocked = true;
+  } else {
+    nextSt.wrongCount = (nextSt.wrongCount || 0) + 1;
+    nextSt.wrongPicks = Array.from(new Set([...(nextSt.wrongPicks || []), choiceIdx]));
+  }
   ust.pages[pNo] = nextSt;
   saveGateState();
 
   renderNav();
   renderUnit();
+  // Issue #2: Preserve scroll position cleanly (never jump back to top!)
+  requestAnimationFrame(() => {
+    const gateEl = document.getElementById(`gate-${uid}-${pNo}`);
+    if (gateEl) gateEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    else window.scrollTo(0, savedY);
+  });
 
   if (isRight) {
-    if (pNo < 8) showToast(`✅ 答對了！第 ${pNo + 1} 頁已解鎖！`);
+    if (pNo < 8) showToast(`✅ 答對了！第 ${pNo + 1} 頁已解鎖，點按鈕直接捲至新頁！`);
     else {
       showToast("🏆 恭喜通關本單元全部 8 頁深度探究！");
       maybeAutoUploadUnit(uid);
     }
+  } else if (nextSt.wrongCount === 1) {
+    showToast("💡 給你一個思考線索！請再重看漫畫對白並重新作答");
   } else {
-    showToast("💡 已記錄迷思診斷！請閱讀解析後點按鈕解鎖下一頁");
-  }
-}
-
-function acknowledgeAndUnlock(uid, pNo) {
-  const ust = getUnitState(uid);
-  if (ust.pages[pNo]) {
-    ust.pages[pNo].unlocked = true;
-    saveGateState();
-  }
-  renderNav();
-  if (pNo < 8) {
-    currentPageIdx = pNo; // move to next page (0-based index pNo = page pNo+1)
-    renderUnit();
-    showToast(`🔓 已解鎖第 ${pNo + 1} 頁，繼續探究！`);
-    window.scrollTo({ top: 300, behavior: "smooth" });
-  } else {
-    renderUnit();
-    showToast("🏆 恭喜完成本單元全部 8 頁探究！");
-    maybeAutoUploadUnit(uid);
-    scrollToCert();
+    showToast("📖 已展開完整解析！請點選正確答案確認理解以解鎖下一頁");
   }
 }
 
@@ -848,12 +881,10 @@ function goUnlockedNext(uid, pNo) {
   if (pNo < 8) {
     currentPageIdx = pNo;
     renderUnit();
-    if (viewMode === "flip") {
-      window.scrollTo({ top: 300, behavior: "smooth" });
-    } else {
-      const el = document.getElementById(`page-${uid}-${pNo + 1}`);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    requestAnimationFrame(() => {
+      const targetEl = document.getElementById(`page-${uid}-${pNo + 1}`) || document.getElementById("unitStage");
+      if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 }
 
@@ -1052,6 +1083,7 @@ function renderUnit() {
       <div class="view-controls">
         <button class="ctrl-btn ${viewMode === "flip" ? "active" : ""}" onclick="setViewMode('flip')">📖 單頁闖關翻頁</button>
         <button class="ctrl-btn ${viewMode === "all" ? "active" : ""}" onclick="setViewMode('all')">📚 ${isGated ? "已解鎖頁一覽" : "全 8 頁展開覽"}</button>
+        <button class="ctrl-btn ${document.body.classList.contains('large-read-mode') ? "active" : ""}" onclick="toggleLargeReadMode()">🔍 放大閱讀模式</button>
       </div>
     </div>
     ${stepperHtml}
@@ -1075,9 +1107,39 @@ function renderUnit() {
 function onImgLoad(file) {
   if (readyMap[file] !== true) {
     readyMap[file] = true;
+    // Issue #2: Do NOT call renderUnit() here (prevents scroll jumping back to top!)
     renderNav();
-    renderUnit();
+    const u = UNITS_8P.find(x => x.id === currentUnitId);
+    if (u) {
+      getPagesForUnit(u).forEach(pg => {
+        if (pg.file === file) {
+          const act = document.getElementById(`act-${u.id}-${pg.p}`);
+          if (act) act.innerHTML = `<button class="mini-link" onclick="openLightbox('${pg.file}')">🔍 放大看對白</button> <a class="mini-link" href="${pg.file}" download>下載 PNG</a>`;
+          const wrap = document.getElementById(`wrap-${u.id}-${pg.p}`);
+          if (wrap) wrap.onclick = () => openLightbox(pg.file);
+        }
+      });
+    }
   }
+}
+
+function toggleLargeReadMode() {
+  const on = document.body.classList.toggle("large-read-mode");
+  if (on && viewMode !== "flip") viewMode = "flip";
+  renderUnit();
+  showToast(on ? "🔍 已開啟大字放大閱讀模式（左右滑動或點圖可 150%／200% 特寫）" : "📖 已還原標準閱讀檢視");
+}
+
+function setLbZoom(pct) {
+  const img = document.getElementById("lbImg");
+  if (!img) return;
+  img.classList.remove("zoom-150", "zoom-200");
+  if (pct === 150) img.classList.add("zoom-150");
+  else if (pct === 200) img.classList.add("zoom-200");
+  [100, 150, 200].forEach(v => {
+    const b = document.getElementById("lbZ" + v);
+    if (b) b.classList.toggle("on", v === pct);
+  });
 }
 
 function onImgError(unitId, pNo, file) {
@@ -1127,7 +1189,10 @@ function jumpToPage(idx) {
   currentPageIdx = idx;
   if (viewMode === "flip") {
     renderUnit();
-    window.scrollTo({ top: 300, behavior: "smooth" });
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`page-${currentUnitId}-${idx + 1}`) || document.getElementById("unitStage");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   } else {
     const el = document.getElementById(`page-${currentUnitId}-${idx + 1}`);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1139,7 +1204,7 @@ function stepPage(delta) {
   if (!u) return;
   const target = currentPageIdx + delta;
   if (delta > 0 && !isPageAccessible(currentUnitId, target)) {
-    showToast(`🔒 請先完成第 ${currentPageIdx + 1} 頁下方的 1 題過關快檢喔！`);
+    showToast(`🔒 請先答對第 ${currentPageIdx + 1} 頁下方的 1 題過關快檢喔！`);
     const gEl = document.getElementById(`gate-${currentUnitId}-${currentPageIdx + 1}`);
     if (gEl) gEl.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
@@ -1147,7 +1212,10 @@ function stepPage(delta) {
   const maxIdx = getPagesForUnit(u).length - 1;
   currentPageIdx = Math.max(0, Math.min(maxIdx, target));
   renderUnit();
-  window.scrollTo({ top: 300, behavior: "smooth" });
+  requestAnimationFrame(() => {
+    const el = document.getElementById(`page-${currentUnitId}-${currentPageIdx + 1}`) || document.getElementById("unitStage");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 /* ---------- Teacher Admin Modal & QR Code ---------- */
@@ -1246,6 +1314,7 @@ function resetCurrentUnitProgress() {
 
 function openLightbox(src) {
   document.getElementById("lbImg").src = src;
+  setLbZoom(window.innerWidth < 640 ? 150 : 100);
   document.getElementById("lightbox").classList.add("open");
 }
 function closeLightbox() {

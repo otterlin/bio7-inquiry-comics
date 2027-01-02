@@ -304,6 +304,8 @@
       firstTryOk: Number(payload.firstTryOk || 0),
       totalQ: Number(payload.totalQ || 0),
       wrongTags: Array.isArray(payload.wrongTags) ? payload.wrongTags : [],
+      reflection: String(payload.reflection || '').trim().slice(0, 400),
+      completed: payload.completed !== false,
       details: Array.isArray(payload.details) ? payload.details : [],
       clientTime: new Date().toISOString()
     };
@@ -427,6 +429,14 @@
     isTeacherEmail,
     saveConfigText,
     clearConfig,
-    buildShareUrl
+    buildShareUrl,
+    clearLocalData: () => {
+      try {
+        [LOCAL_ATTEMPTS_KEY, GUEST_KEY, PROF_KEY, 'pierent_theater_prog_v2', 'pierent_8p_gate_state_v1', 'pierent_8p_student_profile_v1'].forEach((k) => localStorage.removeItem(k));
+      } catch (e) {}
+      state.user = null;
+      state.profile = { className: '', seat: '', studentName: '', role: 'student' };
+      emit();
+    }
   };
 })();

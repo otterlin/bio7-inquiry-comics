@@ -432,16 +432,24 @@ body.papercraft-mode footer { background: #4e342e; color: #fef3c7; border-top: 3
     <div class="hero-bar">
       <div>
         <h1>⚡ 皮倫特星球素養搶答大作戰 v2.0（仿 Quizizz）</h1>
-        <p style="color:#e9d5ff;font-size:14px;margin-top:4px;">全站 <strong>191 場素養戰場（共 1,910 題・含完整實驗圖表）</strong>：📖 國中 33 大章節 × 4 回連戰（132 場）＋ 🎯 59 單元精準戰（59 場）｜皮倫特四角色出題＋老師即時干擾！</p>
+        <p style="color:#e9d5ff;font-size:14px;margin-top:4px;">全站 <strong>191 場對戰（每場 10 題＝1,910 題）</strong>＝ 📖 <strong>33 大章節 × 4 回連戰（132 場）</strong>＋ 🎯 <strong>59 單一單元（59 場）</strong>｜四位皮倫特人物出題＋完整實驗圖表！</p>
       </div>
       <button type="button" class="btn btn-pink" onclick="showView('vStuJoin')">🎮 我是學生：輸入房號進場</button>
     </div>
 
     <div class="glass-panel">
-      <!-- Track Switcher: Hanlin 33 Chapters (132 decks) vs 59 Units (59 decks) -->
+      <!-- Unified Cross-191 Search + Pinned / Recent Strip (Issue #14) -->
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+        <input class="search-box" id="globalKw" style="flex:1 1 280px;font-size:14.5px;padding:9px 14px;" placeholder="🔎 跨 191 場極速搜尋（輸入單元、章節代碼如 B1-Ch2、細胞、光合、密度、3D…）" oninput="renderUnitPicker()">
+        <span id="deckCountBadge" style="font-size:12.5px;font-weight:900;color:#fde68a;background:rgba(255,255,255,0.12);padding:5px 11px;border-radius:999px;">共 191 場</span>
+        <button type="button" class="btn btn-soft" style="padding:7px 12px;font-size:12.5px;" onclick="togglePinSelected()" id="btnPinDeck">📌 釘選目前戰場</button>
+      </div>
+      <div id="quickPinnedStrip" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font-size:12px;"></div>
+
+      <!-- Track Switcher: 33 Chapters (132 decks) vs 59 Units (59 decks) -->
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.16);">
         <div class="seg-toggle">
-          <button type="button" id="trkChap" class="on" onclick="setTrack('chapter')">📖 國中 33 大章節・4 回連戰（132 場・1,320 題）</button>
+          <button type="button" id="trkChap" class="on" onclick="setTrack('chapter')">📖 33 大章節・4 回連戰（132 場・1,320 題）</button>
           <button type="button" id="trkUnit" onclick="setTrack('unit')">🎯 單一單元精準對戰（59 場・590 題）</button>
         </div>
         <button type="button" class="btn btn-soft" style="padding:7px 14px;font-size:13px;" onclick="pickRandomDeck()">🎲 隨機抽一場對戰</button>
@@ -974,7 +982,62 @@ body.papercraft-mode footer { background: #4e342e; color: #fef3c7; border-top: 3
     $('mSelf').classList.toggle('on', m === 'self');
   };
 
+  // ── Pinned (Teacher Designated) & Recent Decks (Issue #14) ──
+  const PIN_KEY = 'pierent_qb_pinned_v1';
+  const REC_KEY = 'pierent_qb_recent_v1';
+  function getPinnedSlugs() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PIN_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length) return saved;
+    } catch (e) {}
+    return ['B1-Ch1-r1', 'cell', 'B2-Ch1-r1'];
+  }
+  function savePinnedSlugs(arr) {
+    try { localStorage.setItem(PIN_KEY, JSON.stringify(arr.slice(0, 8))); } catch (e) {}
+  }
+  function getRecentSlugs() {
+    try { return JSON.parse(localStorage.getItem(REC_KEY) || '[]'); } catch (e) { return []; }
+  }
+  function pushRecentSlug(slug) {
+    const arr = [slug, ...getRecentSlugs().filter((s) => s !== slug)].slice(0, 5);
+    try { localStorage.setItem(REC_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  window.togglePinSelected = () => {
+    if (!selectedUnit) return;
+    const cur = getPinnedSlugs();
+    const exists = cur.includes(selectedUnit.slug);
+    const next = exists ? cur.filter((s) => s !== selectedUnit.slug) : [selectedUnit.slug, ...cur];
+    savePinnedSlugs(next);
+    renderUnitPicker();
+  };
+
+  function renderQuickPinnedStrip() {
+    const el = $('quickPinnedStrip');
+    if (!el) return;
+    const pins = getPinnedSlugs().map((sl) => BANK.units.find((u) => u.slug === sl)).filter(Boolean);
+    const recs = getRecentSlugs().filter((sl) => !pins.some((p) => p.slug === sl)).map((sl) => BANK.units.find((u) => u.slug === sl)).filter(Boolean);
+    let html = '<span style="font-weight:900;color:#fde68a;">⭐ 老師指定置頂：</span>';
+    html += pins.map((u) => `<button type="button" class="chip ${selectedUnit?.slug === u.slug ? 'active' : ''}" style="font-size:11.5px;padding:4px 9px;" onclick="pickUnit('${u.slug}')">⭐ ${esc(u.chapterCode || '#' + u.unitId)} ${esc(u.title.slice(0, 14))}</button>`).join('');
+    if (recs.length) {
+      html += '<span style="font-weight:900;color:#7dd3fc;margin-left:6px;">🕒 最近使用：</span>';
+      html += recs.map((u) => `<button type="button" class="chip ${selectedUnit?.slug === u.slug ? 'active' : ''}" style="font-size:11.5px;padding:4px 9px;" onclick="pickUnit('${u.slug}')">🕒 ${esc(u.chapterCode || '#' + u.unitId)} ${esc(u.title.slice(0, 14))}</button>`).join('');
+    }
+    el.innerHTML = html;
+    const pinBtn = $('btnPinDeck');
+    if (pinBtn && selectedUnit) {
+      const isPin = getPinnedSlugs().includes(selectedUnit.slug);
+      pinBtn.textContent = isPin ? '⭐ 取消置頂此戰場' : '📌 釘選為老師指定置頂';
+    }
+  }
+
   function getFilteredDecks() {
+    const gkw = ($('globalKw') ? $('globalKw').value : '').trim().toLowerCase();
+    if (gkw) {
+      // Cross-track global search across ALL 191 decks!
+      return BANK.units.filter((d) =>
+        (d.title + ' ' + d.chapter + ' ' + (d.chapterCode || '') + ' ' + (d.book || '') + ' ' + d.slug).toLowerCase().includes(gkw)
+      );
+    }
     if (curTrack === 'chapter') {
       const kw = ($('chapKw') ? $('chapKw').value : '').trim().toLowerCase();
       return CHAP_DECKS.filter((d) => {
@@ -1005,6 +1068,8 @@ body.papercraft-mode footer { background: #4e342e; color: #fef3c7; border-top: 3
 
   function renderUnitPicker() {
     const list = getFilteredDecks();
+    const badgeEl = $('deckCountBadge');
+    if (badgeEl) badgeEl.textContent = `符合 ${list.length} / ${BANK.units.length} 場`;
     const grid = $('unitGrid');
     grid.innerHTML = list.map((u) => {
       const sel = selectedUnit && selectedUnit.slug === u.slug ? 'selected' : '';
@@ -1017,6 +1082,7 @@ body.papercraft-mode footer { background: #4e342e; color: #fef3c7; border-top: 3
       </button>`;
     }).join('') || '<div style="padding:14px;color:#e9d5ff;">找不到符合條件的章節或單元。</div>';
     updateSelectedDeckBanner();
+    renderQuickPinnedStrip();
   }
   window.renderUnitPicker = renderUnitPicker;
   window.pickUnit = (slug) => {
@@ -1034,6 +1100,8 @@ body.papercraft-mode footer { background: #4e342e; color: #fef3c7; border-top: 3
   // ── 2. Host Room Creation & Waiting Lobby ──
   window.hostCreateRoom = async () => {
     if (!selectedUnit) { alert('請先選擇一個單元！'); return; }
+    pushRecentSlug(selectedUnit.slug);
+    renderQuickPinnedStrip();
     role = 'host';
     podiumShown = false;
     const dur = Number($('secSel').value || 25);

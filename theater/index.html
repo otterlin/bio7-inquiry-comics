@@ -221,28 +221,66 @@ main {
 .go-btn:hover { background: #fff5d6; transform: translateY(-2px); }
 .go-btn.alt { background: #f7efe2; color: #3b2656; box-shadow: 0 4px 0 #9f90b8; }
 
-/* Post-Screening 3-Question Inquiry Panel */
-#postCard .parchment { text-align: left; }
+/* Post-Screening 3-Question Inquiry Panel (Full-Screen Scrollable Modal for Zero Mobile Clipping!) */
+#postCard {
+  position: fixed; inset: 0; z-index: 1200;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: max(14px, env(safe-area-inset-top)) 12px 32px;
+  background: rgba(14, 7, 26, 0.88); backdrop-filter: blur(8px);
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  transition: opacity 0.35s, visibility 0s;
+}
+#postCard.hide { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+#postCard .parchment { text-align: left; margin: auto; max-width: 780px; width: 100%; }
 .pq-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .pq-prog { font-size: 13px; font-weight: 900; color: #7c3aed; background: #ede9fe; padding: 3px 10px; border-radius: 999px; }
-.pq-q { font-size: clamp(15px, 1.75vw, 21px); font-weight: 900; color: #2e1d47; margin: 6px 0 12px; line-height: 1.45; }
-.pq-opts { display: flex; flex-direction: column; gap: 8px; }
+.pq-q { font-size: clamp(16px, 1.85vw, 21px); font-weight: 900; color: #2e1d47; margin: 6px 0 12px; line-height: 1.5; }
+.pq-opts { display: flex; flex-direction: column; gap: 9px; }
 .pq-opt {
   text-align: left; width: 100%; font: inherit; font-weight: 800;
-  font-size: clamp(13px, 1.35vw, 16.5px);
+  font-size: clamp(14.5px, 1.4vw, 17px);
   color: #3a2320; background: #fde68a; border: 2px solid #f59e0b; border-radius: 12px;
-  padding: 9px 14px; cursor: pointer; transition: 0.14s;
+  padding: 11px 14px; cursor: pointer; transition: 0.14s; line-height: 1.45;
 }
 .pq-opt:hover:not(:disabled) { background: #fef3c7; transform: translateX(3px); }
 .pq-opt.correct { background: #16a34a; color: #fff; border-color: #86efac; }
 .pq-opt.wrong { background: #e11d48; color: #fff; border-color: #fda4af; opacity: 0.88; }
 .pq-fb {
-  margin-top: 10px; padding: 10px 14px; border-radius: 12px; font-size: 14px; font-weight: 700;
-  display: none; line-height: 1.5;
+  margin-top: 10px; padding: 11px 14px; border-radius: 12px; font-size: 14.5px; font-weight: 700;
+  display: none; line-height: 1.55;
 }
 .pq-fb.show { display: block; }
 .pq-fb.ok { background: #dcfce7; color: #14532d; border: 1.5px solid #4ade80; }
 .pq-fb.bad { background: #ffe4e6; color: #881337; border: 1.5px solid #fb7185; }
+.pq-fb.clue { background: #fef3c7; color: #78350f; border: 1.5px solid #f59e0b; }
+.reason-box {
+  display: none; margin-top: 9px; padding: 10px 12px; border-radius: 12px;
+  background: #f5f3ff; border: 1.5px dashed #8b5cf6;
+}
+.reason-box.show { display: block; }
+.reason-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.reason-chip {
+  font: inherit; font-size: 13px; font-weight: 800; padding: 6px 11px; border-radius: 999px;
+  background: #fff; color: #4c1d95; border: 1.5px solid #a78bfa; cursor: pointer;
+}
+.reason-chip:hover, .reason-chip.picked { background: #7c3aed; color: #fff; border-color: #5b21b6; }
+.reflect-box {
+  display: none; background: #f8fafc; border: 2px solid #93c5fd; border-radius: 14px; padding: 14px; margin-top: 8px;
+}
+.reflect-box.show { display: block; }
+.reflect-box textarea {
+  width: 100%; min-height: 82px; padding: 10px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+  font: inherit; font-size: 14.5px; margin: 8px 0; resize: vertical;
+}
+.reflect-starters { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.reflect-starter {
+  font: inherit; font-size: 12.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+  background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; cursor: pointer;
+}
+.pq-mis-tag {
+  display: inline-block; margin-top: 7px; padding: 2px 9px; border-radius: 999px;
+  background: rgba(124, 58, 237, 0.14); color: #5b21b6; font-size: 12px; font-weight: 900;
+}
 .pq-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
 .stu-strip {
@@ -386,10 +424,10 @@ footer.theater-foot a { color: #f6c667; }
     <!-- Intro Card -->
     <div class="overlay-card" id="introCard">
       <div class="parchment">
-        <div class="kicker" id="introKicker">皮倫特星球・互動探究試片室 v3.1｜三季 18 集・54 題國一全學年大滿貫</div>
+        <div class="kicker" id="introKicker">皮倫特星球・互動探究試片室｜三季共 18 集動畫（54 道映後探究題＋開放探究筆記）</div>
         <h1 id="introTitle">國一下學期生物全冊劇場</h1>
         <p id="introDesc">
-          <strong>七下 Ch1～Ch5 全 19 單元核心觀念 × 高頻會考迷思破除（5 集連播 ＋ 15 題映後探究）</strong><br>
+          <strong>第二季共 5 集（涵蓋七下 Ch1–Ch5 核心觀念 × 15 道映後探究題）</strong><br>
           涵蓋細胞／減數分裂、雞蛋與生殖、孟德爾棋盤與複製羊、達爾文天擇與五界分類、抓放法能量塔生物放大到臺灣保育永續！
         </p>
       </div>
@@ -399,56 +437,87 @@ footer.theater-foot a { color: #f6c667; }
         <button type="button" class="go-btn alt" onclick="openArcModal()">🗺️ 切換七上／七下／序幕（18 集）</button>
       </div>
     </div>
+  </div>
 
-    <!-- Post-Screening 3-Question Inquiry Card -->
-    <div class="overlay-card hide" id="postCard">
-      <div class="parchment">
-        <div class="pq-head">
-          <div>
-            <div class="kicker" id="pqEpLabel">🔍 映後探究三問</div>
-            <h2 id="pqTitle" style="font-size:clamp(17px,2.2vw,24px); color:#3b2656;"></h2>
-          </div>
+  <!-- Post-Screening Inquiry Modal (Outside 16:9 Stage! Scrollable & Never Clipped on Mobile!) -->
+  <div class="hide" id="postCard" role="dialog" aria-modal="true" aria-label="映後探究挑戰">
+    <div class="parchment">
+      <div class="pq-head">
+        <div>
+          <div class="kicker" id="pqEpLabel">🔍 映後探究三問</div>
+          <h2 id="pqTitle" style="font-size:clamp(17px,2.2vw,24px); color:#3b2656;"></h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
           <span class="pq-prog" id="pqProg">第 1 / 3 題</span>
+          <button type="button" class="tbtn dark" style="color:#475569;background:#e2e8f0;padding:4px 10px;font-size:12px;" onclick="closePostCard()">✕ 返回影片</button>
         </div>
+      </div>
 
-        <div id="pqQuizArea">
-          <div class="pq-q" id="pqQuestion"></div>
-          <div class="pq-opts" id="pqOpts"></div>
-          <div class="pq-fb" id="pqFb"></div>
-          <div class="pq-foot">
-            <span id="pqHintNote" style="font-size:12.5px; color:#6b5a84;">💡 選對後即可推進下一題，答錯會有角色暖心提示！</span>
-            <button type="button" class="go-btn" id="pqNextBtn" style="display:none; font-size:15px;">下一題 ▶</button>
+      <div id="pqQuizArea">
+        <div class="pq-q" id="pqQuestion"></div>
+        <div class="pq-opts" id="pqOpts"></div>
+        <div class="pq-fb" id="pqFb"></div>
+        <!-- Tier-1 Wrong Answer Self-Check Reason Selector (Issue #7) -->
+        <div class="reason-box" id="pqReasonBox">
+          <div style="font-size:13.5px;font-weight:900;color:#4c1d95;">🧭 第一次答錯別氣餒！先選一下剛才的思考盲點，再重新作答：</div>
+          <div class="reason-chips" id="pqReasonChips">
+            <button type="button" class="reason-chip" onclick="pickWrongReason('沒看清題幹變因或條件',this)">🔍 沒看清變因或條件</button>
+            <button type="button" class="reason-chip" onclick="pickWrongReason('混淆相似生物名詞概念',this)">🧩 混淆相似概念名詞</button>
+            <button type="button" class="reason-chip" onclick="pickWrongReason('憑生活直覺未用證據推理',this)">💭 憑生活直覺未驗證據</button>
           </div>
         </div>
-
-        <div id="pqDoneArea" style="display:none; text-align:center;">
-          <div style="font-size:clamp(20px,2.6vw,30px); font-weight:900; color:#15803d; margin:8px 0;" id="pqDoneTitle">🏆 映後探究完成！</div>
-          <p id="pqDoneDesc"></p>
-          <div id="fbSaveBadge" style="margin:8px auto 0; max-width:560px; font-size:13px; font-weight:800; padding:7px 12px; border-radius:10px; background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe;"></div>
-
-          <!-- Optional Student Cloud Upload Strip (only highlighted if GAS bound, or always optional) -->
-          <div class="stu-strip" id="stuUploadStrip" style="display:none;">
-            <span>☁️ 教師試算表已綁定（選填上傳）：</span>
-            <input id="stuClass" placeholder="班級(701)" maxlength="10">
-            <input id="stuSeat" placeholder="座號" maxlength="6">
-            <input id="stuName" placeholder="姓名(選填)" maxlength="14">
-            <button type="button" class="tbtn" id="btnUploadScore" style="padding:4px 12px; font-size:12.5px;">⬆️ 上傳作答結果</button>
-            <span id="uploadState" style="color:#15803d;"></span>
-          </div>
-
-          <div class="mode-row" style="margin-top:14px;" id="pqDoneBtns"></div>
+        <div class="pq-foot">
+          <span id="pqHintNote" style="font-size:12.5px; color:#6b5a84;">💡 第一次答錯會先給線索並邀你反思後改選；第二次才揭曉完整解析與迷思標籤！</span>
+          <button type="button" class="go-btn" id="pqNextBtn" style="display:none; font-size:15px;">下一題 ▶</button>
         </div>
+      </div>
+
+      <!-- Open-Ended Inquiry Task per Episode (Issue #6) -->
+      <div class="reflect-box" id="pqReflectArea">
+        <div style="font-size:16px;font-weight:900;color:#1e3a8a;">🧪 最後一步：本集開放探究任務（存入護照，供老師抽查！）</div>
+        <div id="pqReflectPrompt" style="font-size:13.5px;color:#334155;margin-top:4px;line-height:1.55;">
+          請從下方擇一方式，寫下至少 10 字的科學探究紀錄（寫一句假說／指出操縱與控制變因／或 30 字本集反思）：
+        </div>
+        <div class="reflect-starters">
+          <button type="button" class="reflect-starter" onclick="insertStarter('我的科學假說是：如果＿＿，那麼＿＿，因為＿＿。')">💡 寫一句假說</button>
+          <button type="button" class="reflect-starter" onclick="insertStarter('本集實驗的操縱變因是＿＿，控制變因需保持＿＿一致，才能公平比較。')">⚖️ 寫變因與理由</button>
+          <button type="button" class="reflect-starter" onclick="insertStarter('看完本集我修正了原本以為「＿＿」的迷思，原來關鍵證據是＿＿。')">📝 寫 30 字反思</button>
+        </div>
+        <textarea id="pqReflectInput" maxlength="300" placeholder="請寫下你的假說、變因理由或學習反思（至少 10 字，例：看完本集我發現複式顯微鏡成倒立像，物像偏右上要往右上移動玻片）…"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span id="pqReflectMsg" style="font-size:12.5px;font-weight:800;color:#64748b;">已輸入 0 字（建議 10～60 字）</span>
+          <button type="button" class="go-btn" style="font-size:15px;" onclick="submitReflectionAndFinish()">✅ 提交探究筆記並結算星級 🏆</button>
+        </div>
+      </div>
+
+      <div id="pqDoneArea" style="display:none; text-align:center;">
+        <div style="font-size:clamp(20px,2.6vw,30px); font-weight:900; color:#15803d; margin:8px 0;" id="pqDoneTitle">🏆 映後探究完成！</div>
+        <p id="pqDoneDesc"></p>
+        <div id="pqDoneReflectPreview" style="display:none;margin:8px auto;max-width:600px;text-align:left;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:8px 12px;font-size:13px;color:#334155;"></div>
+        <div id="fbSaveBadge" style="margin:8px auto 0; max-width:560px; font-size:13px; font-weight:800; padding:7px 12px; border-radius:10px; background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe;"></div>
+
+        <!-- Optional Student Cloud Upload Strip (only highlighted if GAS bound, or always optional) -->
+        <div class="stu-strip" id="stuUploadStrip" style="display:none;">
+          <span>☁️ 教師試算表已綁定（選填上傳）：</span>
+          <input id="stuClass" placeholder="班級(701)" maxlength="10">
+          <input id="stuSeat" placeholder="座號" maxlength="6">
+          <input id="stuName" placeholder="姓名(選填)" maxlength="14">
+          <button type="button" class="tbtn" id="btnUploadScore" style="padding:4px 12px; font-size:12.5px;">⬆️ 上傳作答結果</button>
+          <span id="uploadState" style="color:#15803d;"></span>
+        </div>
+
+        <div class="mode-row" style="margin-top:14px;" id="pqDoneBtns"></div>
       </div>
     </div>
   </div>
 
   <!-- Season Switcher + Dynamic Episode Bar (All 3 Seasons = 18 Episodes!) -->
   <div class="theater-bar" style="margin-bottom:4px;">
-    <button type="button" class="tbtn" id="tabSeasonS2" onclick="setSeason('s2')">🌱 第二季：國一下 Ch1～5（5 集）</button>
-    <button type="button" class="tbtn dark" id="tabSeasonS1" onclick="setSeason('s1')">🧬 第一季：國一上 Ch1～6（6 集）</button>
-    <button type="button" class="tbtn dark" id="tabSeasonS0" onclick="setSeason('s0')">🌌 序幕篇：7 部曲（7 段）</button>
+    <button type="button" class="tbtn" id="tabSeasonS2" onclick="setSeason('s2')">🌱 第二季：5 集（涵蓋七下 Ch1–5）</button>
+    <button type="button" class="tbtn dark" id="tabSeasonS1" onclick="setSeason('s1')">🧬 第一季：6 集（涵蓋七上 Ch1–6）</button>
+    <button type="button" class="tbtn dark" id="tabSeasonS0" onclick="setSeason('s0')">🌌 序幕篇：7 段起源故事</button>
     <button type="button" class="tbtn dark" id="fsBtn">📺 全螢幕</button>
-    <button type="button" class="tbtn dark" onclick="openPostInquiryManual()">🔍 做本集映後探究</button>
+    <button type="button" class="tbtn dark" id="btnManualInquiry" onclick="openPostInquiryManual()">🔒 看完本集解鎖映後探究</button>
   </div>
   <div class="theater-bar" id="episodeBar" style="margin-top:6px;"></div>
 </main>
@@ -611,10 +680,27 @@ footer.theater-foot a { color: #f6c667; }
     try { return JSON.parse(localStorage.getItem(PROG_KEY) || '{}'); } catch (e) { return {}; }
   }
   function progId(sKey, epId) { return sKey === 's0' ? ('ep' + epId) : (sKey + '_ep' + epId); }
-  function saveProg(sKey, epId, okCount, total) {
+  function isEpCompletedRec(rec) { return !!(rec && rec.total > 0 && rec.completed !== false); }
+  function markEpStarted(sKey, epId) {
     const p = loadProg();
     const k = progId(sKey, epId);
-    p[k] = { ok: Math.max(okCount, p[k]?.ok || 0), total };
+    if (!isEpCompletedRec(p[k])) {
+      p[k] = { ...(p[k] || {}), inProgress: true, completed: false, total: 0 };
+      try { localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch (e) {}
+    }
+    refreshBadges();
+  }
+  function saveProg(sKey, epId, okCount, total, reflectionText = '') {
+    const p = loadProg();
+    const k = progId(sKey, epId);
+    p[k] = {
+      ok: Math.max(okCount, p[k]?.ok || 0),
+      total,
+      completed: true,
+      inProgress: false,
+      reflection: reflectionText || p[k]?.reflection || '',
+      completedAt: new Date().toISOString()
+    };
     try { localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch (e) {}
     refreshBadges();
   }
@@ -645,10 +731,27 @@ footer.theater-foot a { color: #f6c667; }
       const btn = $('btnEp' + id);
       if (btn) btn.classList.toggle('now', id === currentEpId);
       const rec = p[progId(sea.key, id)];
-      if (el && rec) {
+      if (el && isEpCompletedRec(rec)) {
         el.style.display = 'inline';
+        el.style.background = 'rgba(34, 197, 94, 0.22)';
+        el.style.color = '#86efac';
         el.textContent = `★${rec.ok}/${rec.total}`;
+      } else if (el && rec && rec.inProgress) {
+        el.style.display = 'inline';
+        el.style.background = 'rgba(250, 204, 21, 0.22)';
+        el.style.color = '#fde047';
+        el.textContent = '進行中';
+      } else if (el) {
+        el.style.display = 'none';
       }
+    }
+    // Issue #10: Only allow skipping directly to inquiry if current episode was already completed (replay / 3★)!
+    const curRec = p[progId(sea.key, currentEpId)];
+    const canSkip = isEpCompletedRec(curRec);
+    const skipBtn = $('btnManualInquiry');
+    if (skipBtn) {
+      skipBtn.textContent = canSkip ? '⏭️ 重玩快速通道：直進映後探究' : '🔒 看完本集解鎖映後探究';
+      skipBtn.style.opacity = canSkip ? '1' : '0.78';
     }
   }
 
@@ -661,21 +764,21 @@ footer.theater-foot a { color: #f6c667; }
     $('tabSeasonS1').className = sKey === 's1' ? 'tbtn' : 'tbtn dark';
     $('tabSeasonS0').className = sKey === 's0' ? 'tbtn' : 'tbtn dark';
     if (sKey === 's2') {
-      $('phaseBadge').textContent = '🌱 第二季｜國一下學期生物全冊劇場（Ch1～Ch5 全 5 集）';
+      $('phaseBadge').textContent = '🌱 第二季｜5 集劇場（涵蓋七下 Ch1～Ch5・15 題）';
       $('introTitle').textContent = '國一下學期生物全冊劇場';
-      $('introDesc').innerHTML = '<strong>七下 Ch1～Ch5 全 19 單元核心觀念 × 高頻會考迷思破除（5 集連播 ＋ 15 題映後探究）</strong><br>涵蓋細胞／減數分裂、雞蛋與生殖、孟德爾棋盤與複製羊、達爾文天擇與五界分類、抓放法能量塔生物放大到臺灣保育永續！';
+      $('introDesc').innerHTML = '<strong>第二季共 5 集（涵蓋七下 Ch1–Ch5 核心觀念 × 15 道映後探究題）</strong><br>涵蓋細胞／減數分裂、雞蛋與生殖、孟德爾棋盤與複製羊、達爾文天擇與五界分類、抓放法能量塔生物放大到臺灣保育永續！';
       $('introMainPlayBtn').textContent = '▶ 國一下 Ch1→Ch5 全季連播';
       $('introEp1Btn').textContent = '🧬 從 Ch1 單集開始';
     } else if (sKey === 's1') {
-      $('phaseBadge').textContent = '🧬 第一季｜國一上學期生物全冊劇場（Ch1～Ch6 全 6 集）';
+      $('phaseBadge').textContent = '🧬 第一季｜6 集劇場（涵蓋七上 Ch1～Ch6・18 題）';
       $('introTitle').textContent = '國一上學期生物全冊劇場';
-      $('introDesc').innerHTML = '<strong>七上 Ch1～Ch6 全 15 單元核心觀念 × 高頻會考迷思破除（6 集連播 ＋ 18 題映後探究）</strong><br>從綠豆變因與 b→q 顯微鏡、細胞滲透、酵素光合消化、維管束循環免疫、神經血糖向光性到呼吸排泄恆定！';
+      $('introDesc').innerHTML = '<strong>第一季共 6 集（涵蓋七上 Ch1–Ch6 核心觀念 × 18 道映後探究題）</strong><br>從綠豆變因與 b→q 顯微鏡、細胞滲透、酵素光合消化、維管束循環免疫、神經血糖向光性到呼吸排泄恆定！';
       $('introMainPlayBtn').textContent = '▶ 國一上 Ch1→Ch6 全季連播';
       $('introEp1Btn').textContent = '🔬 從 Ch1 單集開始';
     } else {
       $('phaseBadge').textContent = '🎬 序幕篇｜聽說，有一顆星球……（全 7 段・21 題）';
       $('introTitle').textContent = '聽說，有一顆星球……';
-      $('introDesc').innerHTML = '<strong>全 7 段純電影無中斷連播 ＋ 21 道映後探究題</strong><br>從皮倫特星古書出發，跨越海邊、雪地、雨中飛船廚房、三排豌豆田、35mm 膠卷長廊到深夜藤蔓點亮四寶石！';
+      $('introDesc').innerHTML = '<strong>序幕篇共 7 段起源動畫 ＋ 21 道映後探究題</strong><br>從皮倫特星古書出發，跨越海邊、雪地、雨中飛船廚房、三排豌豆田、35mm 膠卷長廊到深夜藤蔓點亮四寶石！';
       $('introMainPlayBtn').textContent = '▶ 第 1→7 段全劇完整連播';
       $('introEp1Btn').textContent = '📖 從第 1 段單集開始';
     }
@@ -863,7 +966,7 @@ footer.theater-foot a { color: #f6c667; }
     try {
       for (const id of epSeq) {
         currentEpId = id;
-        refreshBadges();
+        markEpStarted(sea.key, id);
         await EPS[id].play(ctx);
       }
       hideBubble();
@@ -874,8 +977,13 @@ footer.theater-foot a { color: #f6c667; }
   }
   window.startPlayback = startPlayback;
 
-  // ── Post-Screening Inquiry Reflections (Zero-Friction + Optional GAS Upload!) ──
-  let pqList = [], pqIdx = 0, pqEpIds = [], pqFirstOk = 0, pqFirstTry = true, pqRecords = [];
+  // ── Post-Screening Inquiry Reflections (Tiered Feedback + Open Reflection Task!) ──
+  let pqList = [], pqIdx = 0, pqEpIds = [], pqFirstOk = 0, pqFirstTry = true, pqWrongCount = 0, pqAwaitingReason = false, pqRecords = [], pqLastWrongReasons = [], pqReflectionText = '';
+
+  window.closePostCard = () => {
+    A.stopTTS();
+    $('postCard').classList.add('hide');
+  };
 
   function openPostInquiry(epIds) {
     const sea = getSeason();
@@ -886,32 +994,49 @@ footer.theater-foot a { color: #f6c667; }
     epIds.forEach((id) => {
       EPS[id].inquiry.forEach((q, qi) => pqList.push({ ...q, epId: id, qNum: qi + 1 }));
     });
-    pqIdx = 0; pqFirstOk = 0; pqRecords = [];
+    pqIdx = 0; pqFirstOk = 0; pqRecords = []; pqReflectionText = '';
     $('pqEpLabel').textContent = epIds.length > 1
       ? `🔍 ${sea.name}｜全季映後總挑戰（共 ${pqList.length} 題）`
       : `🔍 ${EPS[epIds[0]].title}｜映後探究三問`;
     $('pqTitle').textContent = epIds.length > 1 ? `${sea.short}・星際生物學家全季檢核` : EPS[epIds[0]].subtitle;
     $('pqQuizArea').style.display = 'block';
+    $('pqReflectArea').classList.remove('show');
     $('pqDoneArea').style.display = 'none';
     $('postCard').classList.remove('hide');
+    $('postCard').scrollTop = 0;
     renderPostQ();
   }
 
   window.openPostInquiryManual = () => {
+    const p = loadProg();
+    const curRec = p[progId(getSeason().key, currentEpId)];
+    if (!isEpCompletedRec(curRec)) {
+      alert('🎬 首次觀看本集需完整看完劇情，系統會自動開啟映後探究！（完賽或取得星級後，重玩即可使用快速通道跳過劇情）');
+      return;
+    }
     A.ensure();
     runId++;
     hideBubble();
     openPostInquiry([currentEpId]);
   };
 
+  function getMisconceptionTag(q) {
+    return (q.kicker || '').replace(/^[^｜]*｜/, '').trim() || `EP${q.epId}-Q${q.qNum}`;
+  }
+
   function renderPostQ() {
     const q = pqList[pqIdx];
     pqFirstTry = true;
+    pqWrongCount = 0;
+    pqAwaitingReason = false;
+    pqLastWrongReasons = [];
     $('pqProg').textContent = `第 ${pqIdx + 1} / ${pqList.length} 題`;
     $('pqQuestion').textContent = q.question;
     const fb = $('pqFb');
     fb.className = 'pq-fb';
-    fb.textContent = '';
+    fb.innerHTML = '';
+    $('pqReasonBox').classList.remove('show');
+    $('pqReasonChips').querySelectorAll('.reason-chip').forEach((c) => c.classList.remove('picked'));
     $('pqNextBtn').style.display = 'none';
 
     const box = $('pqOpts');
@@ -920,45 +1045,123 @@ footer.theater-foot a { color: #f6c667; }
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pq-opt';
+      btn.dataset.idx = idx;
       btn.textContent = opt.label;
       btn.onclick = () => handlePostPick(q, idx, btn);
       box.appendChild(btn);
     });
   }
 
+  window.pickWrongReason = (reasonTxt, el) => {
+    pqAwaitingReason = false;
+    pqLastWrongReasons.push(reasonTxt);
+    $('pqReasonChips').querySelectorAll('.reason-chip').forEach((c) => c.classList.toggle('picked', c === el));
+    $('pqOpts').querySelectorAll('.pq-opt').forEach((b) => {
+      if (!b.classList.contains('wrong')) b.disabled = false;
+    });
+    const fb = $('pqFb');
+    fb.className = 'pq-fb show clue';
+    fb.innerHTML += `<div style="margin-top:6px;color:#5b21b6;">✅ 已記錄反思（${reasonTxt}），現在請重新點選上方其餘選項！</div>`;
+  };
+
   function handlePostPick(q, idx, btn) {
+    if (pqAwaitingReason) return;
     A.ensure();
     const opt = q.options[idx];
     const fb = $('pqFb');
     const whoName = E.CHAR_UI[opt.who]?.name || '楓公爵';
+    const mTag = getMisconceptionTag(q);
+
     if (opt.correct) {
       A.SFX.ok();
       if (pqFirstTry) pqFirstOk++;
-      pqRecords.push({ ep: q.epId, q: q.qNum, firstTryOk: pqFirstTry, tag: (q.kicker || '').replace(/^[^｜]*｜/, '').trim() || `EP${q.epId}-Q${q.qNum}` });
+      pqRecords.push({ ep: q.epId, q: q.qNum, firstTryOk: pqFirstTry, tag: mTag, wrongReasons: pqLastWrongReasons });
       btn.classList.add('correct');
       $('pqOpts').querySelectorAll('.pq-opt').forEach((b) => (b.disabled = true));
+      $('pqReasonBox').classList.remove('show');
       fb.className = 'pq-fb show ok';
-      fb.textContent = `✅ ${whoName}：「${opt.reply}」`;
+      fb.innerHTML = `✅ ${whoName}：「${opt.reply}」<br><span class="pq-mis-tag">🏷️ 迷思診斷標籤：#${mTag}</span>`;
       if (A.state.voiceMode === 'tts') A.speakTTS(opt.who, opt.reply);
       $('pqNextBtn').style.display = 'inline-flex';
-      $('pqNextBtn').textContent = pqIdx < pqList.length - 1 ? '下一題 ▶' : '查看通關成績 🏆';
+      $('pqNextBtn').textContent = pqIdx < pqList.length - 1 ? '下一題 ▶' : '進入本集開放探究任務 📝';
     } else {
       pqFirstTry = false;
+      pqWrongCount++;
       A.SFX.hint();
       btn.classList.add('wrong');
       btn.disabled = true;
-      fb.className = 'pq-fb show bad';
-      fb.textContent = `💡 ${whoName}：「${opt.reply}」`;
-      if (A.state.voiceMode === 'tts') A.speakTTS(opt.who, opt.reply);
+
+      if (pqWrongCount === 1) {
+        // Tier 1 Feedback (Issue #7): Give clue WITHOUT spoiling final answer; require choosing reason before retry!
+        pqAwaitingReason = true;
+        $('pqOpts').querySelectorAll('.pq-opt').forEach((b) => (b.disabled = true));
+        fb.className = 'pq-fb show clue';
+        fb.innerHTML = `💡 線索提示（第 1 次思考）｜${whoName}：「${opt.reply}」<br><small>先別急！請在下方勾選一個剛才的思考盲點，就能重新挑戰剩餘選項！</small>`;
+        $('pqReasonBox').classList.add('show');
+        if (A.state.voiceMode === 'tts') A.speakTTS(opt.who, opt.reply);
+      } else {
+        // Tier 2 Feedback (Issue #7): Reveal correct answer, full explanation & misconception tag!
+        $('pqReasonBox').classList.remove('show');
+        const rightIdx = q.options.findIndex((o) => o.correct);
+        const rightOpt = q.options[rightIdx];
+        $('pqOpts').querySelectorAll('.pq-opt').forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === rightIdx) b.classList.add('correct');
+        });
+        pqRecords.push({ ep: q.epId, q: q.qNum, firstTryOk: false, tag: mTag, wrongReasons: pqLastWrongReasons });
+        fb.className = 'pq-fb show bad';
+        fb.innerHTML = `📖 完整解析揭曉｜${whoName}：「${opt.reply}」<br><strong>✅ 正確觀念：</strong>${rightOpt ? rightOpt.label : ''}（${rightOpt ? rightOpt.reply : ''}）<br><span class="pq-mis-tag">🏷️ 迷思診斷標籤：#${mTag}</span>`;
+        if (A.state.voiceMode === 'tts' && rightOpt) A.speakTTS(rightOpt.who, rightOpt.reply);
+        $('pqNextBtn').style.display = 'inline-flex';
+        $('pqNextBtn').textContent = pqIdx < pqList.length - 1 ? '下一題 ▶' : '進入本集開放探究任務 📝';
+      }
     }
   }
 
   $('pqNextBtn').addEventListener('click', () => {
     A.stopTTS();
     pqIdx++;
-    if (pqIdx < pqList.length) renderPostQ();
-    else finishPostInquiry();
+    if (pqIdx < pqList.length) {
+      renderPostQ();
+      $('postCard').scrollTop = 0;
+    } else {
+      openReflectionStep();
+    }
   });
+
+  function openReflectionStep() {
+    $('pqQuizArea').style.display = 'none';
+    $('pqReflectArea').classList.add('show');
+    $('pqProg').textContent = '開放探究任務 📝';
+    $('pqReflectInput').value = '';
+    $('pqReflectMsg').textContent = '已輸入 0 字（至少 10 字即可存入護照與教師看板）';
+    $('pqReflectMsg').style.color = '#64748b';
+    $('postCard').scrollTop = 0;
+  }
+  window.insertStarter = (txt) => {
+    const ta = $('pqReflectInput');
+    ta.value = txt;
+    ta.focus();
+    updateReflectCounter();
+  };
+  function updateReflectCounter() {
+    const len = ($('pqReflectInput').value || '').trim().length;
+    $('pqReflectMsg').textContent = len >= 10 ? `✅ 已輸入 ${len} 字，符合探究紀錄標準！` : `已輸入 ${len} 字（還差 ${10 - len} 字）`;
+    $('pqReflectMsg').style.color = len >= 10 ? '#15803d' : '#b45309';
+  }
+  $('pqReflectInput').addEventListener('input', updateReflectCounter);
+
+  window.submitReflectionAndFinish = () => {
+    const txt = ($('pqReflectInput').value || '').trim();
+    if (txt.length < 10) {
+      $('pqReflectMsg').textContent = '⚠️ 請至少寫 10 個字（可點上方引導句型按鈕快速起頭喔！）';
+      $('pqReflectMsg').style.color = '#dc2626';
+      return;
+    }
+    pqReflectionText = txt;
+    $('pqReflectArea').classList.remove('show');
+    finishPostInquiry();
+  };
 
   function finishPostInquiry() {
     const sea = getSeason();
@@ -966,14 +1169,20 @@ footer.theater-foot a { color: #f6c667; }
     $('pqQuizArea').style.display = 'none';
     $('pqDoneArea').style.display = 'block';
     const acc = Math.round((pqFirstOk / pqList.length) * 100);
-    // Save per-episode best score locally
+    // Save per-episode best score locally (ONLY completed episodes count!)
     pqEpIds.forEach((id) => {
       const sub = pqRecords.filter((r) => r.ep === id);
-      saveProg(sea.key, id, sub.filter((r) => r.firstTryOk).length, sub.length);
+      saveProg(sea.key, id, sub.filter((r) => r.firstTryOk).length, sub.length, pqReflectionText);
     });
     const pAll = loadProg();
     let doneEps = 0;
-    for (let id = 1; id <= sea.count; id++) if (pAll[progId(sea.key, id)]) doneEps++;
+    for (let id = 1; id <= sea.count; id++) if (isEpCompletedRec(pAll[progId(sea.key, id)])) doneEps++;
+    if (pqReflectionText) {
+      $('pqDoneReflectPreview').style.display = 'block';
+      $('pqDoneReflectPreview').innerHTML = `<b>📝 我的開放探究筆記（已存入護照）：</b><br>${pqReflectionText.replace(/[<>&]/g, (m) => ({ '<':'&lt;','>':'&gt;','&':'&amp;' }[m]))}`;
+    } else {
+      $('pqDoneReflectPreview').style.display = 'none';
+    }
     const isGrandFinale = pqEpIds.length === sea.count || (pqEpIds.length === 1 && pqEpIds[0] === sea.count);
     $('pqDoneTitle').textContent = isGrandFinale
       ? (sea.key === 's2' ? '🏆 國一下生物 Ch1～Ch5 全季完封！' : (sea.key === 's1' ? '🏆 國一上生物 Ch1～Ch6 全季完封！' : '🏆 皮倫特星七部曲完封！星際生物學家認證'))
@@ -1006,6 +1215,8 @@ footer.theater-foot a { color: #f6c667; }
         firstTryOk: pqFirstOk,
         totalQ: pqList.length,
         wrongTags,
+        reflection: pqReflectionText,
+        completed: true,
         details: pqRecords
       }).then((res) => {
         if (res.cloud) {
