@@ -369,22 +369,59 @@ footer a { color: #fde68a; }
   <section id="vHostSetup" class="view show">
     <div class="hero-bar">
       <div>
-        <h1>⚡ 皮倫特星球素養搶答大作戰（仿 Quizizz）</h1>
-        <p style="color:#e9d5ff;font-size:14px;margin-top:4px;">全站 59 單元 × 每單元 10 題素養題（590 題）｜四位皮倫特星人物輪番出題｜老師即時派送⚡加倍・⏱️限時・🌫️迷霧干擾！</p>
+        <h1>⚡ 皮倫特星球素養搶答大作戰 v2.0（仿 Quizizz）</h1>
+        <p style="color:#e9d5ff;font-size:14px;margin-top:4px;">全站 <strong>191 場素養戰場（共 1,910 題・含完整實驗圖表）</strong>：📖 翰林 33 大章節 × 4 回連戰（132 場）＋ 🎯 59 單元精準戰（59 場）｜皮倫特四角色出題＋老師即時干擾！</p>
       </div>
       <button type="button" class="btn btn-pink" onclick="showView('vStuJoin')">🎮 我是學生：輸入房號進場</button>
     </div>
 
     <div class="glass-panel">
-      <div class="chip-row">
-        <button type="button" class="chip active" onclick="filterSubj('all',this)">全部 (59)</button>
-        <button type="button" class="chip" onclick="filterSubj('bio',this)">🧬 生物 (34)</button>
-        <button type="button" class="chip" onclick="filterSubj('phychem',this)">⚛️ 理化 (16)</button>
-        <button type="button" class="chip" onclick="filterSubj('earth',this)">🌍 地科 (5)</button>
-        <button type="button" class="chip" onclick="filterSubj('maker',this)">🛠️ 創客 (4)</button>
-        <input class="search-box" id="unitKw" placeholder="搜尋單元名稱或章節（如：細胞、光合、光學、3D）…" oninput="renderUnitPicker()">
+      <!-- Track Switcher: Hanlin 33 Chapters (132 decks) vs 59 Units (59 decks) -->
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.16);">
+        <div class="seg-toggle">
+          <button type="button" id="trkChap" class="on" onclick="setTrack('chapter')">📖 翰林 33 大章節・4 回連戰（132 場・1,320 題）</button>
+          <button type="button" id="trkUnit" onclick="setTrack('unit')">🎯 單一單元精準對戰（59 場・590 題）</button>
+        </div>
+        <button type="button" class="btn btn-soft" style="padding:7px 14px;font-size:13px;" onclick="pickRandomDeck()">🎲 隨機抽一場對戰</button>
       </div>
+
+      <!-- Hanlin Book & Round Chips -->
+      <div id="chapFilterWrap">
+        <div class="chip-row" style="margin-bottom:8px;">
+          <button type="button" class="chip active" data-bk="all" onclick="filterBook('all',this)">全部翰林章節 (132)</button>
+          <button type="button" class="chip" data-bk="b1" onclick="filterBook('b1',this)">📘 七上第1冊 (24)</button>
+          <button type="button" class="chip" data-bk="b2" onclick="filterBook('b2',this)">📗 七下第2冊 (20)</button>
+          <button type="button" class="chip" data-bk="b3" onclick="filterBook('b3',this)">📙 八上第3冊 (24)</button>
+          <button type="button" class="chip" data-bk="b4" onclick="filterBook('b4',this)">📕 八下第4冊 (20)</button>
+          <button type="button" class="chip" data-bk="b5" onclick="filterBook('b5',this)">🚀 九上第5冊 (24)</button>
+          <button type="button" class="chip" data-bk="b6" onclick="filterBook('b6',this)">🧲 九下第6冊 (16)</button>
+          <button type="button" class="chip" data-bk="mk" onclick="filterBook('mk',this)">🛠️ 創客綜合 (4)</button>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="chip active" data-rn="0" onclick="filterRound(0,this)">全部 4 回</button>
+          <button type="button" class="chip" data-rn="1" onclick="filterRound(1,this)">第 1 回・初探實戰</button>
+          <button type="button" class="chip" data-rn="2" onclick="filterRound(2,this)">第 2 回・實驗數據</button>
+          <button type="button" class="chip" data-rn="3" onclick="filterRound(3,this)">第 3 回・迷思破關</button>
+          <button type="button" class="chip" data-rn="4" onclick="filterRound(4,this)">第 4 回・會考魔王</button>
+          <input class="search-box" id="chapKw" placeholder="搜尋章節代碼或主題（如：B1-Ch3、光合、波動、板塊）…" oninput="renderUnitPicker()">
+        </div>
+      </div>
+
+      <!-- 59-Unit Subject Chips -->
+      <div id="unitFilterWrap" style="display:none;">
+        <div class="chip-row">
+          <button type="button" class="chip active" data-subj="all" onclick="filterSubj('all',this)">全部單元 (59)</button>
+          <button type="button" class="chip" data-subj="bio" onclick="filterSubj('bio',this)">🧬 生物 (34)</button>
+          <button type="button" class="chip" data-subj="phychem" onclick="filterSubj('phychem',this)">⚛️ 理化 (16)</button>
+          <button type="button" class="chip" data-subj="earth" onclick="filterSubj('earth',this)">🌍 地科 (5)</button>
+          <button type="button" class="chip" data-subj="maker" onclick="filterSubj('maker',this)">🛠️ 創客 (4)</button>
+          <input class="search-box" id="unitKw" placeholder="搜尋單元名稱或章節（如：細胞、光合、光學、3D）…" oninput="renderUnitPicker()">
+        </div>
+      </div>
+
       <div class="unit-grid" id="unitGrid"></div>
+
+      <div id="selectedDeckBanner" style="margin-top:10px;padding:8px 12px;border-radius:11px;background:rgba(250,204,21,0.16);border:1px solid rgba(250,204,21,0.5);font-size:13.5px;font-weight:900;color:#fef08a;"></div>
 
       <div class="cfg-bar">
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
@@ -706,13 +743,21 @@ footer a { color: #fde68a; }
 </footer>
 
 <script src="../theater/firebase_config.js"></script>
-<script src="./questions_59x10.js?v=1.1"></script>
+<script src="./questions_59x10.js?v=2.0"></script>
+<script src="./questions_hanlin33x4.js?v=2.0"></script>
 <script src="./battle_audio.js"></script>
 <script src="./battle_net.js"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const BANK = window.PIERENT_QUIZ_BATTLE_BANK || { units: [] };
+  const UNIT_BANK = window.PIERENT_QUIZ_BATTLE_BANK || { units: [], tables: {} };
+  const CHAP_BANK = window.PIERENT_HANLIN_CHAPTER_BANK || { decks: [], tables: {} };
+  const UNIT_DECKS = (UNIT_BANK.units || []).map((u) => ({ ...u, kind: 'unit' }));
+  const CHAP_DECKS = (CHAP_BANK.decks || []).map((d) => ({ ...d, kind: 'chapter' }));
+  const BANK = {
+    units: [...CHAP_DECKS, ...UNIT_DECKS],
+    tables: { ...(UNIT_BANK.tables || {}), ...(CHAP_BANK.tables || {}) }
+  };
   const SFX = window.BATTLE_AUDIO;
   const NET = window.BATTLE_NET;
   const REMOTE_BASE = 'https://otterlin.github.io/bio7-inquiry-comics/quiz-battle/';
@@ -727,8 +772,11 @@ footer a { color: #fde68a; }
   const SUBJ_LBL = { bio: '🧬 生物', phychem: '⚛️ 理化', earth: '🌍 地科', maker: '🛠️ 創客' };
 
   // App State
+  let curTrack = 'chapter'; // 'chapter' (132 Hanlin decks) | 'unit' (59 unit decks)
+  let curBook = 'all';
+  let curRound = 0; // 0 = all, 1..4
   let curSubj = 'all';
-  let selectedUnit = BANK.units[0] || null;
+  let selectedUnit = CHAP_DECKS[0] || UNIT_DECKS[0] || null;
   let paceMode = 'sync'; // 'sync' | 'self'
   let effectTarget = 'all'; // 'all' | 'top3'
   let role = 'host'; // 'host' | 'student'
@@ -816,11 +864,31 @@ footer a { color: #fde68a; }
   };
   window.openJoinModal = () => showView('vStuJoin');
 
-  // ── 1. Teacher Setup Picker ──
+  // ── 1. Teacher Setup Picker (Dual Track: Hanlin 33 Chapters x 4 Rounds + 59 Units) ──
+  window.setTrack = (trk) => {
+    curTrack = trk;
+    $('trkChap').classList.toggle('on', trk === 'chapter');
+    $('trkUnit').classList.toggle('on', trk === 'unit');
+    $('chapFilterWrap').style.display = trk === 'chapter' ? 'block' : 'none';
+    $('unitFilterWrap').style.display = trk === 'unit' ? 'block' : 'none';
+    renderUnitPicker();
+  };
+  window.filterBook = (bk, el) => {
+    curBook = bk;
+    document.querySelectorAll('#chapFilterWrap [data-bk]').forEach((c) => c.classList.remove('active'));
+    if (el) el.classList.add('active');
+    renderUnitPicker();
+  };
+  window.filterRound = (rn, el) => {
+    curRound = rn;
+    document.querySelectorAll('#chapFilterWrap [data-rn]').forEach((c) => c.classList.remove('active'));
+    if (el) el.classList.add('active');
+    renderUnitPicker();
+  };
   window.filterSubj = (s, el) => {
     curSubj = s;
-    document.querySelectorAll('#vHostSetup .chip').forEach((c) => c.classList.remove('active'));
-    el.classList.add('active');
+    document.querySelectorAll('#unitFilterWrap [data-subj]').forEach((c) => c.classList.remove('active'));
+    if (el) el.classList.add('active');
     renderUnitPicker();
   };
   window.setPaceMode = (m) => {
@@ -829,26 +897,61 @@ footer a { color: #fde68a; }
     $('mSelf').classList.toggle('on', m === 'self');
   };
 
-  function renderUnitPicker() {
-    const kw = ($('unitKw').value || '').trim().toLowerCase();
-    const list = BANK.units.filter((u) => {
+  function getFilteredDecks() {
+    if (curTrack === 'chapter') {
+      const kw = ($('chapKw') ? $('chapKw').value : '').trim().toLowerCase();
+      return CHAP_DECKS.filter((d) => {
+        if (curBook !== 'all' && d.bookKey !== curBook) return false;
+        if (curRound !== 0 && d.roundNo !== curRound) return false;
+        if (kw && !(d.title + ' ' + d.chapter + ' ' + d.chapterCode + ' ' + d.book + ' ' + d.slug).toLowerCase().includes(kw)) return false;
+        return true;
+      });
+    }
+    const kw = ($('unitKw') ? $('unitKw').value : '').trim().toLowerCase();
+    return UNIT_DECKS.filter((u) => {
       if (curSubj !== 'all' && u.subject !== curSubj) return false;
       if (kw && !(u.title + ' ' + u.chapter + ' ' + u.slug).toLowerCase().includes(kw)) return false;
       return true;
     });
+  }
+
+  function updateSelectedDeckBanner() {
+    const el = $('selectedDeckBanner');
+    if (!el) return;
+    if (!selectedUnit) { el.textContent = '請點選上方任一戰場！'; return; }
+    const badge = selectedUnit.kind === 'chapter'
+      ? `📖 翰林大章節・${selectedUnit.bookLabel || selectedUnit.book}｜${selectedUnit.chapter}`
+      : `🎯 單一單元 #${String(selectedUnit.unitId).padStart(2,'0')}｜${selectedUnit.chapter}`;
+    const tblCnt = (selectedUnit.questions || []).filter((q) => q.tableId).length;
+    el.textContent = `✅ 已選定開房戰場：【${badge}】${selectedUnit.title}（10 題・含 ${tblCnt} 題實驗圖表）`;
+  }
+
+  function renderUnitPicker() {
+    const list = getFilteredDecks();
     const grid = $('unitGrid');
     grid.innerHTML = list.map((u) => {
       const sel = selectedUnit && selectedUnit.slug === u.slug ? 'selected' : '';
+      const tag = u.kind === 'chapter'
+        ? `${u.bookLabel || ''}｜${esc(u.chapterCode)} 第${u.roundNo}回（10 題）`
+        : `${SUBJ_LBL[u.subject] || ''} #${String(u.unitId).padStart(2,'0')}｜${esc(u.chapter)}（10 題）`;
       return `<button type="button" class="unit-opt ${sel}" onclick="pickUnit('${u.slug}')">
-        <div class="utag">${SUBJ_LBL[u.subject] || ''} #${String(u.unitId).padStart(2,'0')}｜${esc(u.chapter)}（10 題）</div>
+        <div class="utag">${tag}</div>
         <div class="utitle">${esc(u.title)}</div>
       </button>`;
-    }).join('') || '<div style="padding:14px;color:#e9d5ff;">找不到符合關鍵字的單元。</div>';
+    }).join('') || '<div style="padding:14px;color:#e9d5ff;">找不到符合條件的章節或單元。</div>';
+    updateSelectedDeckBanner();
   }
   window.renderUnitPicker = renderUnitPicker;
   window.pickUnit = (slug) => {
     selectedUnit = BANK.units.find((u) => u.slug === slug) || selectedUnit;
     renderUnitPicker();
+  };
+  window.pickRandomDeck = () => {
+    const list = getFilteredDecks();
+    if (!list.length) return;
+    selectedUnit = list[Math.floor(Math.random() * list.length)];
+    renderUnitPicker();
+    SFX.join();
   };
 
   // ── 2. Host Room Creation & Waiting Lobby ──
@@ -876,7 +979,9 @@ footer a { color: #fde68a; }
     $('lobbyQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=' + encodeURIComponent(joinUrl);
     $('openStuTabBtn').href = joinUrl;
     $('lobbyModeTag').textContent = (paceMode === 'sync' ? '🎯 同步控場模式' : '🚀 各自衝刺模式') + `｜每題 ${dur} 秒｜共 10 道素養題`;
-    $('lobbyUnitTitle').textContent = `#${String(selectedUnit.unitId).padStart(2,'0')} ${selectedUnit.title}`;
+    $('lobbyUnitTitle').textContent = selectedUnit.kind === 'chapter'
+      ? `${selectedUnit.chapterCode}｜${selectedUnit.title}`
+      : `#${String(selectedUnit.unitId).padStart(2,'0')} ${selectedUnit.title}`;
     $('hostRoomMini').textContent = '房號：' + roomCode;
 
     if (unsub) unsub();
@@ -1562,8 +1667,15 @@ footer a { color: #fde68a; }
     const sp = new URLSearchParams(location.search);
     const qUnit = sp.get('unit');
     if (qUnit) {
-      const found = BANK.units.find((u) => u.slug === qUnit);
-      if (found) selectedUnit = found;
+      const found = BANK.units.find((u) => u.slug === qUnit) || BANK.units.find((u) => u.slug === qUnit + '-r1');
+      if (found) {
+        selectedUnit = found;
+        curTrack = found.kind === 'unit' ? 'unit' : 'chapter';
+        $('trkChap').classList.toggle('on', curTrack === 'chapter');
+        $('trkUnit').classList.toggle('on', curTrack === 'unit');
+        $('chapFilterWrap').style.display = curTrack === 'chapter' ? 'block' : 'none';
+        $('unitFilterWrap').style.display = curTrack === 'unit' ? 'block' : 'none';
+      }
     }
     renderUnitPicker();
 
