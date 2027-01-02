@@ -269,6 +269,104 @@ body {
   .arch3d-toolbar { max-width: 100%; }
 }
 
+/* ========================================================================= */
+/* ✂️ HANDCRAFTED ORIGAMI / POP-UP BOOK PAPERCRAFT MODE (body.papercraft-mode) */
+/* ========================================================================= */
+body.papercraft-mode {
+  background: radial-gradient(circle at 20% 10%, #fdf6e3 0%, #f3e5c4 52%, #e6d1a4 100%);
+  color: #3e2723;
+}
+body.papercraft-mode #oceanBg { opacity: 0.14; }
+body.papercraft-mode .top-nav {
+  background: rgba(253, 246, 227, 0.96);
+  border-bottom: 2.5px solid #5d4037;
+  box-shadow: 0 4px 0 rgba(93, 64, 55, 0.16);
+}
+body.papercraft-mode .top-nav a,
+body.papercraft-mode .top-nav button.np {
+  background: #fffbeb; color: #3e2723; border: 2px solid #8d6e63;
+  box-shadow: 2px 2px 0 rgba(62, 39, 35, 0.22);
+}
+body.papercraft-mode .top-nav a.active {
+  background: linear-gradient(135deg, #d97706, #b45309); color: #fffbeb; border-color: #451a03;
+}
+body.papercraft-mode .hero-badge {
+  background: #fef3c7; color: #78350f; border: 2px solid #b45309;
+  box-shadow: 3px 3px 0 rgba(120, 53, 15, 0.18);
+}
+body.papercraft-mode .hero h1 { color: #3e2723; text-shadow: 2px 2px 0 #fffbeb; }
+body.papercraft-mode .hero p { color: #5d4037; font-weight: 600; }
+body.papercraft-mode .role-tab {
+  background: #fffbeb; color: #4e342e; border: 2.5px solid #6d4c41;
+  box-shadow: 4px 4px 0 rgba(62, 39, 35, 0.22);
+}
+body.papercraft-mode .role-tab.active.student {
+  background: #15803d; color: #fffbeb; border-color: #14532d;
+}
+body.papercraft-mode .role-tab.active.teacher {
+  background: #c2410c; color: #fffbeb; border-color: #7c2d12;
+}
+body.papercraft-mode .dock-card,
+body.papercraft-mode .panel,
+body.papercraft-mode .island-node {
+  background: #fffcf2; color: #3e2723;
+  border: 2.5px solid #5d4037;
+  box-shadow: 6px 6px 0 rgba(93, 64, 55, 0.22);
+}
+body.papercraft-mode .archipelago-stage {
+  background: linear-gradient(180deg, #f9efd6 0%, #efdec0 100%);
+  border: 3px solid #5d4037;
+  box-shadow: 8px 8px 0 rgba(93, 64, 55, 0.24), inset 0 0 40px rgba(180, 120, 50, 0.12);
+}
+body.papercraft-mode .arch-header h2 { color: #3e2723; text-shadow: 1px 1px 0 #fffbeb; }
+body.papercraft-mode .passport-pill {
+  background: #fffbeb; color: #78350f; border: 2px solid #92400e;
+  box-shadow: 3px 3px 0 rgba(120, 53, 15, 0.2);
+}
+body.papercraft-mode .arch3d-box {
+  border: 3.5px solid #4e342e;
+  box-shadow: 8px 8px 0 rgba(62, 39, 35, 0.26);
+  background: #f5e8c8;
+}
+/* Subtle Tilt-Shift Macro Lens Warm Vignette in Papercraft Mode */
+body.papercraft-mode .arch3d-box::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  box-shadow: inset 0 0 55px rgba(120, 68, 20, 0.34);
+  background: linear-gradient(180deg, rgba(253,246,227,0.18) 0%, transparent 18%, transparent 82%, rgba(120,68,20,0.18) 100%);
+}
+body.papercraft-mode .i3d-label {
+  background: #fffcf2; color: #3e2723; border: 2.5px solid #5d4037;
+  box-shadow: 3px 4px 0 rgba(62, 39, 35, 0.28);
+}
+body.papercraft-mode .i3d-l-sub { color: #b45309; }
+body.papercraft-mode .i3d-label:hover,
+body.papercraft-mode .i3d-label.active {
+  background: #fef3c7; border-color: #c2410c;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.35), 4px 5px 0 rgba(62, 39, 35, 0.32);
+}
+body.papercraft-mode .a3d-btn {
+  background: #fffcf2; color: #3e2723; border: 2px solid #6d4c41;
+  box-shadow: 2px 2px 0 rgba(62, 39, 35, 0.2);
+}
+body.papercraft-mode .a3d-btn.on {
+  background: #c2410c; color: #fffbeb; border-color: #431407;
+}
+body.papercraft-mode .arch3d-hint {
+  background: rgba(255, 252, 242, 0.92); color: #5d4037; border: 2px solid #8d6e63;
+}
+body.papercraft-mode .i3d-inspect-card {
+  background: #fffcf2; color: #3e2723; border: 3px solid #5d4037;
+  box-shadow: 6px 6px 0 rgba(62, 39, 35, 0.3);
+}
+body.papercraft-mode .i3d-card-info h3 { color: #7c2d12; }
+body.papercraft-mode .i3d-card-info p { color: #4e342e; }
+body.papercraft-mode .i3d-close-btn {
+  background: #fef3c7; color: #5d4037; border: 2px solid #8d6e63;
+}
+body.papercraft-mode footer {
+  background: #4e342e; color: #fef3c7; border-top: 3px solid #d97706;
+}
+
 /* Floating Animated Islands Grid */
 .islands-grid {
   position: relative; z-index: 2;
@@ -410,6 +508,7 @@ footer a { color: #fde68a; }
   <a href="../">📖 64 頁探究彩漫館</a>
   <a href="../quiz-battle/" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border-color:transparent;">⚡ 素養搶答大作戰</a>
   <div class="nav-right">
+    <button type="button" class="np" id="navPaperBtn" style="background:linear-gradient(135deg,#d97706,#b45309);color:#fffbeb;border-color:#fde68a;">✂️ 摺紙風格：開</button>
     <button type="button" class="fb-pill local" id="fbModePill" onclick="openSetupModal()">🟡 本機體驗模式・設定 Firebase</button>
     <div class="user-chip" id="userChip">
       <img id="userAvatar" src="" alt="" style="display:none;">
@@ -495,9 +594,10 @@ footer a { color: #fde68a; }
         <div class="arch3d-toolbar">
           <button type="button" class="a3d-btn" id="btn3dReset">🧭 總覽視角</button>
           <button type="button" class="a3d-btn on" id="btn3dSpin">🔄 自動巡航：開</button>
-          <button type="button" class="a3d-btn on" data-atmo="day">☀️ 陽光</button>
-          <button type="button" class="a3d-btn" data-atmo="night">🌙 星空</button>
-          <button type="button" class="a3d-btn" data-atmo="paper">📖 紙雕</button>
+          <button type="button" class="a3d-btn on" data-atmo="paper">✂️ 摺紙立體書</button>
+          <button type="button" class="a3d-btn" data-atmo="day">☀️ 陽光海景</button>
+          <button type="button" class="a3d-btn" data-atmo="night">🌙 星空夜航</button>
+          <button type="button" class="a3d-btn" id="btn3dReplayFold">📖 重播摺紙展開</button>
         </div>
         <div class="i3d-inspect-card" id="arch3dInspectCard"></div>
       </div>
@@ -1197,17 +1297,33 @@ service cloud.firestore {
 })();
 </script>
 <script type="module">
-import { initPierentArchipelago3D } from './archipelago_3d.js?v=1.0';
+import { initPierentArchipelago3D } from './archipelago_3d.js?v=2.0';
 
+const STYLE_KEY = 'pierent_island_atmo_v2';
 const arch = initPierentArchipelago3D({
   containerId: 'arch3dCanvasWrap',
   labelsId: 'arch3dLabels',
   cardId: 'arch3dInspectCard'
 });
+
+function applyPageAtmosphere(mode, triggerFold = true) {
+  const isPaper = mode === 'paper';
+  document.body.classList.toggle('papercraft-mode', isPaper);
+  try { localStorage.setItem(STYLE_KEY, mode); } catch (e) {}
+  document.querySelectorAll('[data-atmo]').forEach((x) => x.classList.toggle('on', x.dataset.atmo === mode));
+  const navPaperBtn = document.getElementById('navPaperBtn');
+  if (navPaperBtn) navPaperBtn.textContent = isPaper ? '✂️ 摺紙風格：開' : '✂️ 切換摺紙風格';
+  const replayBtn = document.getElementById('btn3dReplayFold');
+  if (replayBtn) replayBtn.style.display = isPaper ? 'inline-block' : 'none';
+  if (arch) arch.setAtmosphere(mode, triggerFold);
+}
+
 if (arch) {
   window.PIERENT_ARCH_3D = arch;
   const btnReset = document.getElementById('btn3dReset');
   const btnSpin = document.getElementById('btn3dSpin');
+  const btnReplay = document.getElementById('btn3dReplayFold');
+  const navPaperBtn = document.getElementById('navPaperBtn');
   if (btnReset) btnReset.onclick = () => arch.resetOverview();
   if (btnSpin) {
     btnSpin.onclick = () => {
@@ -1216,12 +1332,29 @@ if (arch) {
       btnSpin.textContent = on ? '🔄 自動巡航：開' : '⏸️ 自動巡航：關';
     };
   }
+  if (btnReplay) btnReplay.onclick = () => arch.replayPaperFold();
   document.querySelectorAll('[data-atmo]').forEach((b) => {
-    b.onclick = () => {
-      arch.setAtmosphere(b.dataset.atmo);
-      document.querySelectorAll('[data-atmo]').forEach((x) => x.classList.toggle('on', x === b));
-    };
+    b.onclick = () => applyPageAtmosphere(b.dataset.atmo, true);
   });
+  if (navPaperBtn) {
+    navPaperBtn.onclick = () => {
+      const next = arch.getTheme() === 'paper' ? 'day' : 'paper';
+      applyPageAtmosphere(next, true);
+    };
+  }
+  // Boot with Papercraft / Origami 3D Pop-Up style by default (or saved/URL preference)
+  const sp = new URLSearchParams(location.search);
+  const urlStyle = sp.get('style');
+  let initAtmo = 'paper';
+  if (urlStyle === 'day' || urlStyle === 'night' || urlStyle === 'paper') {
+    initAtmo = urlStyle;
+  } else {
+    try {
+      const saved = localStorage.getItem(STYLE_KEY);
+      if (saved === 'day' || saved === 'night' || saved === 'paper') initAtmo = saved;
+    } catch (e) {}
+  }
+  applyPageAtmosphere(initAtmo, true);
 }
 </script>
 </body>

@@ -344,6 +344,67 @@ footer {
   background: rgba(12, 4, 24, 0.72); position: relative; z-index: 5;
 }
 footer a { color: #fde68a; }
+
+/* ✂️ Handcrafted Origami / Papercraft Cardstock Theme for Quiz Battle */
+body.papercraft-mode {
+  background: radial-gradient(circle at 20% 10%, #fdf6e3 0%, #f3e4c3 55%, #e5cfa0 100%);
+  color: #3e2723;
+}
+body.papercraft-mode .top-nav {
+  background: rgba(253, 246, 227, 0.96); border-bottom: 2.5px solid #5d4037;
+}
+body.papercraft-mode .top-nav a,
+body.papercraft-mode .top-nav button.np {
+  background: #fffbeb; color: #3e2723; border: 2px solid #8d6e63;
+  box-shadow: 2px 2px 0 rgba(62, 39, 35, 0.22);
+}
+body.papercraft-mode .top-nav a.active {
+  background: #c2410c; color: #fffbeb; border-color: #431407;
+}
+body.papercraft-mode .hero-bar h1 { color: #3e2723; text-shadow: 2px 2px 0 #fffbeb; }
+body.papercraft-mode .hero-bar p { color: #5d4037 !important; font-weight: 700; }
+body.papercraft-mode .glass-panel,
+body.papercraft-mode .sabotage-deck {
+  background: #fffcf2; color: #3e2723;
+  border: 2.5px solid #5d4037; box-shadow: 7px 7px 0 rgba(93, 64, 55, 0.24);
+}
+body.papercraft-mode .chip,
+body.papercraft-mode .unit-opt {
+  background: #fdf6e3; color: #3e2723; border: 2px solid #8d6e63;
+  box-shadow: 2px 2px 0 rgba(62, 39, 35, 0.16);
+}
+body.papercraft-mode .chip.active,
+body.papercraft-mode .unit-opt.selected {
+  background: #fef08a; color: #451a03; border-color: #b45309;
+  box-shadow: 3px 3px 0 rgba(180, 83, 9, 0.3);
+}
+body.papercraft-mode .unit-opt .utag { color: #9a3412; }
+body.papercraft-mode .seg-toggle { background: #ede0c4; border: 2px solid #8d6e63; }
+body.papercraft-mode .seg-toggle button { color: #5d4037; }
+body.papercraft-mode .seg-toggle button.on { background: #c2410c; color: #fffbeb; }
+body.papercraft-mode .search-box { background: #fffbeb; color: #3e2723; border: 2px solid #8d6e63; }
+body.papercraft-mode .pierent-host-bar {
+  background: #fef3c7; border: 2.5px solid #b45309; box-shadow: 4px 4px 0 rgba(180, 83, 9, 0.22);
+}
+body.papercraft-mode .host-speech { color: #3e2723; }
+body.papercraft-mode .scenario-pill {
+  background: #eff6ff; color: #1e3a8a; border-left: 5px solid #2563eb; border: 2px solid #93c5fd; border-left-width: 5px;
+}
+body.papercraft-mode .q-stem-big { color: #27150f; text-shadow: none; }
+body.papercraft-mode .exp-data-box {
+  background: #fdf6e3; border: 2.5px solid #8d6e63; box-shadow: 4px 4px 0 rgba(93, 64, 55, 0.18);
+}
+body.papercraft-mode .exp-cap { color: #9a3412; }
+body.papercraft-mode .exp-chart-title { color: #0369a1; }
+body.papercraft-mode .exp-bar-lbl { color: #3e2723; }
+body.papercraft-mode .exp-bar-val { color: #9a3412; }
+body.papercraft-mode .exp-bar-track { background: #e5d5b5; }
+body.papercraft-mode .q-tile { border: 3px solid #3e2723; box-shadow: 4px 5px 0 rgba(62, 39, 35, 0.32); }
+body.papercraft-mode .lb-row { background: #fdf6e3; color: #3e2723; border: 1.5px solid #a1887f; }
+body.papercraft-mode .lb-score,
+body.papercraft-mode .timer-num { color: #b45309; }
+body.papercraft-mode #selectedDeckBanner { background: #fef3c7; color: #78350f; border: 2px solid #b45309; }
+body.papercraft-mode footer { background: #4e342e; color: #fef3c7; border-top: 3px solid #d97706; }
 </style>
 </head>
 <body>
@@ -357,6 +418,7 @@ footer a { color: #fde68a; }
   <a class="active" href="./">⚡ 素養搶答大作戰</a>
   <div class="nav-right">
     <span class="net-pill local" id="netStatusPill">連線初始化中…</span>
+    <button type="button" class="np" id="qbPaperBtn" onclick="toggleQbPaper()">✂️ 摺紙風格</button>
     <button type="button" class="np" id="muteBtn" onclick="toggleMute()">🔊 音效：開</button>
     <button type="button" class="np" onclick="openJoinModal()">🎮 學生輸房號加入</button>
   </div>
@@ -862,6 +924,21 @@ footer a { color: #fde68a; }
     SFX.setMuted(nxt);
     $('muteBtn').textContent = nxt ? '🔇 音效：關' : '🔊 音效：開';
   };
+  const QB_PAPER_KEY = 'pierent_qb_paper_v1';
+  function setQbPaper(on) {
+    document.body.classList.toggle('papercraft-mode', on);
+    const btn = $('qbPaperBtn');
+    if (btn) btn.textContent = on ? '✂️ 摺紙風格：開' : '✂️ 摺紙風格';
+    try { localStorage.setItem(QB_PAPER_KEY, on ? '1' : '0'); } catch (e) {}
+  }
+  window.toggleQbPaper = () => {
+    setQbPaper(!document.body.classList.contains('papercraft-mode'));
+    SFX.join();
+  };
+  try {
+    const spPaper = new URLSearchParams(location.search).get('style');
+    if (spPaper === 'papercraft' || localStorage.getItem(QB_PAPER_KEY) === '1') setQbPaper(true);
+  } catch (e) {}
   window.openJoinModal = () => showView('vStuJoin');
 
   // ── 1. Teacher Setup Picker (Dual Track: Hanlin 33 Chapters x 4 Rounds + 59 Units) ──
