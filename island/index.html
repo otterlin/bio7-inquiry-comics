@@ -211,18 +211,18 @@ body {
 .i3d-label {
   position: absolute; top: 0; left: 0; pointer-events: auto;
   display: inline-flex; flex-direction: column; align-items: center; gap: 1px;
-  padding: 5px 11px; border-radius: 13px; border: 2px solid #fde047;
-  background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(6px);
+  padding: 4px 10px; border-radius: 11px; border: 1.5px solid #fde047;
+  background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(8px);
   color: #fff; font-family: inherit; cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.42); transition: background 0.16s, box-shadow 0.16s;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.34); transition: background 0.16s, box-shadow 0.16s;
   white-space: nowrap;
 }
 .i3d-label:hover, .i3d-label.active {
   background: rgba(124, 58, 237, 0.94);
-  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.85), 0 12px 28px rgba(0,0,0,0.55);
+  box-shadow: 0 0 0 2.5px rgba(253, 224, 71, 0.85), 0 10px 24px rgba(0,0,0,0.48);
 }
-.i3d-l-name { font-size: 13px; font-weight: 900; letter-spacing: 0.3px; }
-.i3d-l-sub { font-size: 11px; font-weight: 800; color: #fde68a; }
+.i3d-l-name { font-size: 12.5px; font-weight: 800; letter-spacing: 0.4px; }
+.i3d-l-sub { font-size: 10.5px; font-weight: 700; color: #fde68a; }
 .arch3d-toolbar {
   position: absolute; top: 10px; right: 10px; z-index: 6;
   display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; max-width: 72%;
@@ -324,19 +324,21 @@ body.papercraft-mode .passport-pill {
   box-shadow: 3px 3px 0 rgba(120, 53, 15, 0.2);
 }
 body.papercraft-mode .arch3d-box {
-  border: 3.5px solid #4e342e;
-  box-shadow: 8px 8px 0 rgba(62, 39, 35, 0.26);
-  background: #f5e8c8;
+  border: 2px solid #6d4c41;
+  outline: 1px solid rgba(253, 246, 227, 0.85);
+  outline-offset: -5px;
+  box-shadow: 0 14px 32px rgba(62, 39, 35, 0.22), 5px 5px 0 rgba(93, 64, 55, 0.18);
+  background: #f6ead0;
 }
 /* Subtle Tilt-Shift Macro Lens Warm Vignette in Papercraft Mode */
 body.papercraft-mode .arch3d-box::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
-  box-shadow: inset 0 0 55px rgba(120, 68, 20, 0.34);
-  background: linear-gradient(180deg, rgba(253,246,227,0.18) 0%, transparent 18%, transparent 82%, rgba(120,68,20,0.18) 100%);
+  box-shadow: inset 0 0 42px rgba(120, 68, 20, 0.24);
+  background: linear-gradient(180deg, rgba(253,246,227,0.14) 0%, transparent 16%, transparent 84%, rgba(120,68,20,0.12) 100%);
 }
 body.papercraft-mode .i3d-label {
-  background: #fffcf2; color: #3e2723; border: 2.5px solid #5d4037;
-  box-shadow: 3px 4px 0 rgba(62, 39, 35, 0.28);
+  background: rgba(255, 253, 247, 0.94); color: #3e2723; border: 1.5px solid #6d4c41;
+  box-shadow: 0 4px 10px rgba(62, 39, 35, 0.18), 2px 2px 0 rgba(93, 64, 55, 0.18);
 }
 body.papercraft-mode .i3d-l-sub { color: #b45309; }
 body.papercraft-mode .i3d-label:hover,
@@ -1297,7 +1299,7 @@ service cloud.firestore {
 })();
 </script>
 <script type="module">
-import { initPierentArchipelago3D } from './archipelago_3d.js?v=2.0';
+import { initPierentArchipelago3D } from './archipelago_3d.js?v=3.0';
 
 const STYLE_KEY = 'pierent_island_atmo_v2';
 const arch = initPierentArchipelago3D({
