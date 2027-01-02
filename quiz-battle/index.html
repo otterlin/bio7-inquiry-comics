@@ -406,6 +406,7 @@ body.papercraft-mode .timer-num { color: #b45309; }
 body.papercraft-mode #selectedDeckBanner { background: #fef3c7; color: #78350f; border: 2px solid #b45309; }
 body.papercraft-mode footer { background: #4e342e; color: #fef3c7; border-top: 3px solid #d97706; }
 </style>
+  <script src="../qr_local.js"></script>
 </head>
 <body>
 
@@ -1121,7 +1122,7 @@ body.papercraft-mode footer { background: #4e342e; color: #fef3c7; border-top: 3
     const joinUrl = (location.protocol.startsWith('http') ? location.origin + location.pathname : REMOTE_BASE) + '?room=' + roomCode;
     $('lobbyCode').textContent = roomCode.slice(0, 3) + ' ' + roomCode.slice(3);
     $('lobbyUrlTxt').textContent = joinUrl;
-    $('lobbyQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=' + encodeURIComponent(joinUrl);
+    $('lobbyQrImg').src = window.makeQrDataUri(joinUrl, 240);
     $('openStuTabBtn').href = joinUrl;
     $('lobbyModeTag').textContent = (paceMode === 'sync' ? '🎯 同步控場模式' : '🚀 各自衝刺模式') + `｜每題 ${dur} 秒｜共 10 道素養題`;
     $('lobbyUnitTitle').textContent = selectedUnit.kind === 'chapter'

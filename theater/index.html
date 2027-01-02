@@ -356,6 +356,7 @@ footer.theater-foot a { color: #f6c667; }
   #bub { font-size: 14px; max-width: 92%; }
 }
 </style>
+  <script src="../qr_local.js"></script>
 </head>
 <body>
 
@@ -1331,7 +1332,7 @@ footer.theater-foot a { color: #f6c667; }
     const base = REMOTE_URL + '?season=' + curSeasonKey;
     const url = gas ? base + '&api=' + encodeURIComponent(gas) : base;
     $('qrUrl').textContent = url;
-    $('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(url);
+    $('qrImg').src = window.makeQrDataUri(url, 220);
     $('qrBox').classList.add('open');
   };
 

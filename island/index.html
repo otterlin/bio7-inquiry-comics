@@ -540,6 +540,7 @@ footer a { color: #fde68a; }
   .mis-label { flex: 0 0 135px; }
 }
 </style>
+  <script src="../qr_local.js"></script>
 </head>
 <body>
 
@@ -1497,7 +1498,7 @@ service cloud.firestore {
     else if (t === 'quiz') url = REMOTE_ROOT + 'quiz-battle/';
     currentQrUrl = FB.buildShareUrl(url, {});
     $('teacherQrUrl').textContent = currentQrUrl;
-    $('teacherQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(currentQrUrl);
+    $('teacherQrImg').src = window.makeQrDataUri(currentQrUrl, 220);
     $('teacherQrBox').style.display = 'flex';
   };
   window.copyTeacherQrUrl = () => {
