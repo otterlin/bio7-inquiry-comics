@@ -370,7 +370,7 @@ footer a { color: #fde68a; }
     <div class="hero-bar">
       <div>
         <h1>⚡ 皮倫特星球素養搶答大作戰 v2.0（仿 Quizizz）</h1>
-        <p style="color:#e9d5ff;font-size:14px;margin-top:4px;">全站 <strong>191 場素養戰場（共 1,910 題・含完整實驗圖表）</strong>：📖 翰林 33 大章節 × 4 回連戰（132 場）＋ 🎯 59 單元精準戰（59 場）｜皮倫特四角色出題＋老師即時干擾！</p>
+        <p style="color:#e9d5ff;font-size:14px;margin-top:4px;">全站 <strong>191 場素養戰場（共 1,910 題・含完整實驗圖表）</strong>：📖 國中 33 大章節 × 4 回連戰（132 場）＋ 🎯 59 單元精準戰（59 場）｜皮倫特四角色出題＋老師即時干擾！</p>
       </div>
       <button type="button" class="btn btn-pink" onclick="showView('vStuJoin')">🎮 我是學生：輸入房號進場</button>
     </div>
@@ -379,7 +379,7 @@ footer a { color: #fde68a; }
       <!-- Track Switcher: Hanlin 33 Chapters (132 decks) vs 59 Units (59 decks) -->
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.16);">
         <div class="seg-toggle">
-          <button type="button" id="trkChap" class="on" onclick="setTrack('chapter')">📖 翰林 33 大章節・4 回連戰（132 場・1,320 題）</button>
+          <button type="button" id="trkChap" class="on" onclick="setTrack('chapter')">📖 國中 33 大章節・4 回連戰（132 場・1,320 題）</button>
           <button type="button" id="trkUnit" onclick="setTrack('unit')">🎯 單一單元精準對戰（59 場・590 題）</button>
         </div>
         <button type="button" class="btn btn-soft" style="padding:7px 14px;font-size:13px;" onclick="pickRandomDeck()">🎲 隨機抽一場對戰</button>
@@ -388,7 +388,7 @@ footer a { color: #fde68a; }
       <!-- Hanlin Book & Round Chips -->
       <div id="chapFilterWrap">
         <div class="chip-row" style="margin-bottom:8px;">
-          <button type="button" class="chip active" data-bk="all" onclick="filterBook('all',this)">全部翰林章節 (132)</button>
+          <button type="button" class="chip active" data-bk="all" onclick="filterBook('all',this)">全部大章節 (132)</button>
           <button type="button" class="chip" data-bk="b1" onclick="filterBook('b1',this)">📘 七上第1冊 (24)</button>
           <button type="button" class="chip" data-bk="b2" onclick="filterBook('b2',this)">📗 七下第2冊 (20)</button>
           <button type="button" class="chip" data-bk="b3" onclick="filterBook('b3',this)">📙 八上第3冊 (24)</button>
@@ -920,7 +920,7 @@ footer a { color: #fde68a; }
     if (!el) return;
     if (!selectedUnit) { el.textContent = '請點選上方任一戰場！'; return; }
     const badge = selectedUnit.kind === 'chapter'
-      ? `📖 翰林大章節・${selectedUnit.bookLabel || selectedUnit.book}｜${selectedUnit.chapter}`
+      ? `📖 自然大章節・${selectedUnit.bookLabel || selectedUnit.book}｜${selectedUnit.chapter}`
       : `🎯 單一單元 #${String(selectedUnit.unitId).padStart(2,'0')}｜${selectedUnit.chapter}`;
     const tblCnt = (selectedUnit.questions || []).filter((q) => q.tableId).length;
     el.textContent = `✅ 已選定開房戰場：【${badge}】${selectedUnit.title}（10 題・含 ${tblCnt} 題實驗圖表）`;
