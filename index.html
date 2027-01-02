@@ -503,7 +503,8 @@
   </div>
 </footer>
 
-<script src="./theater/firebase_config.js"></script>
+<script src="./qr_local.js?v=20270102"></script>
+  <script src="./theater/firebase_config.js"></script>
 <script src="./theater/firebase_sync.js"></script>
 <script src="./data_8p_scripts.js"></script>
 <script src="./data_8p_quizzes.js?v=20261230-1"></script>
@@ -1232,7 +1233,7 @@ function renderAdminQrs() {
   const base = "https://otterlin.github.io/bio7-inquiry-comics/";
   const stuUrl = `${base}?unit=${encodeURIComponent(currentUnitId)}${api ? "&api=" + encodeURIComponent(api) : ""}`;
   const tchUrl = `${base}?unit=${encodeURIComponent(currentUnitId)}#teacher`;
-  const mkQr = u => "https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=" + encodeURIComponent(u);
+  const mkQr = u => window.makeQrDataUri(u, 200);
   document.getElementById("adminQrGrid").innerHTML = `
     <div class="qr-panel">
       <strong>🔒 學生闖關鎖頁 QR（目前單元 ${esc(currentUnitId)}）</strong>
