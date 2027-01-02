@@ -883,7 +883,7 @@ footer a { color: #fde68a; }
         目前尚未登入授權教師 Google 帳號。為避免學生於公用電腦／平板誤開本機作答明細，請登入教師 Google 帳號，或輸入教師預覽 PIN 碼（預設 <code>9502</code>）解鎖檢視：
       </p>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;">
-        <input id="teaPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="輸入教師 PIN（預設 9502）" style="padding:9px 12px;border-radius:10px;border:2px solid #f59e0b;font:inherit;font-weight:800;width:210px;text-align:center;">
+        <input id="teaPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="輸入教師 PIN（提示：0928 教師節）" style="padding:9px 12px;border-radius:10px;border:2px solid #f59e0b;font:inherit;font-weight:800;width:210px;text-align:center;">
         <button type="button" class="btn btn-amber" onclick="unlockTeacherPreview()">🔓 解鎖預覽看板</button>
         <button type="button" class="btn btn-danger" onclick="clearDeviceLocalData()">🧹 清除本機所有紀錄</button>
       </div>
@@ -1255,7 +1255,7 @@ service cloud.firestore {
     $('teacherDashBody').style.display = showDash ? 'block' : 'none';
   }
   window.unlockTeacherPreview = () => {
-    const expected = localStorage.getItem(TEA_PIN_KEY) || '9502';
+    const expected = localStorage.getItem(TEA_PIN_KEY) || '0928';
     const val = ($('teaPinInput').value || '').trim();
     if (val === expected) {
       teaPinUnlocked = true;
@@ -1263,7 +1263,7 @@ service cloud.firestore {
       updateTeacherGateVisibility();
       startTeacherSubscription();
     } else {
-      $('teaPinErr').textContent = '❌ PIN 碼不正確（預設為 9502，或請改用授權教師 Google 帳號登入）。';
+      $('teaPinErr').textContent = '❌ PIN 碼不正確（提示：預設為 0928 教師節，或請改用授權教師 Google 帳號登入）。';
     }
   };
   window.clearDeviceLocalData = () => {
